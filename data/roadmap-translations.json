@@ -110,6 +110,11 @@
       "hash": "3435eae3d0cde6976afde635a6d4819c26263899ce7aa106bb4c6855b826deed",
       "title": "Användare skapar och uppdaterar sina egna Skills med hjälp av personlig chatt",
       "summary": "Att skriva en bra Skill för hand är svårt. Beskrivningen avgör när chatten använder den, och instruktionerna behöver typade länkar till andra Skills, funktioner och verktyg. De flesta kommer aldrig så långt. Detta epic lägger till **Skill-skaparen** i den personliga chatten. En person aktiverar den för en konversation och berättar vad de vill, till exempel \"skapa en Skill av hur vi skrev detta svar\". Chatten svarar med högst en fråga och visar hela Skillen på ett kort, och personen sparar den med ett klick. Chatten utformar och föreslår; endast personen sparar, med sina egna rättigheter och samma regler som i Skill-formuläret."
+    },
+    "1553": {
+      "hash": "c125dfc65f8211b55b17006999ee9c3096a5d4a634652e7a5af317a7d3ce06a5",
+      "title": "Säkerhetsnivå för användare, via användargrupper och en standard för organisationen",
+      "summary": "En administratör kan ge användare en säkerhetsnivå: på en användargrupp eller som standard för organisationen. Nivån är en av organisationens säkerhetsklassificeringar och fungerar som en lägstanivå. I användarens personliga utrymme erbjuds och används endast modeller och MCP-servrar som klassificerats på den nivån eller högre, och ett delat utrymme som användaren skapar startar på den nivån.\n\nIdag kan en klassificering endast sättas på ett delat utrymme. Den personliga chatten och personliga assistenter har ingen lägstanivå (#772), ett nytt delat utrymme startar utan klassificering, och en administratör kan inte ange att en enhet arbetar på nivå X eller högre.\n\nInget ändras vid uppgradering. Alla nivåer är tomma tills en administratör sätter en."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T02:19:22.627Z",
+  "generatedAt": "2026-12-03T07:11:17.441Z",
   "source": {
     "owner": "eneo-ai",
     "project": "5",
@@ -166,6 +166,20 @@
       "startDate": "",
       "targetDate": "",
       "sponsor": "",
+      "group": "later"
+    },
+    {
+      "number": 1553,
+      "url": "https://github.com/eneo-ai/eneo/issues/1553",
+      "title": "Säkerhetsnivå för användare, via användargrupper och en standard för organisationen",
+      "summary": "En administratör kan ge användare en säkerhetsnivå: på en användargrupp eller som standard för organisationen. Nivån är en av organisationens säkerhetsklassificeringar och fungerar som en lägstanivå. I användarens personliga utrymme erbjuds och används endast modeller och MCP-servrar som klassificerats på den nivån eller högre, och ett delat utrymme som användaren skapar startar på den nivån.\n\nIdag kan en klassificering endast sättas på ett delat utrymme. Den personliga chatten och personliga assistenter har ingen lägstanivå (#772), ett nytt delat utrymme startar utan klassificering, och en administratör kan inte ange att en enhet arbetar på nivå X eller högre.\n\nInget ändras vid uppgradering. Alla nivåer är tomma tills en administratör sätter en.",
+      "status": "Todo",
+      "roadmapVersion": "Unscheduled",
+      "area": "Security",
+      "priority": "P2",
+      "startDate": "_No response_",
+      "targetDate": "_No response_",
+      "sponsor": "Orebro",
       "group": "later"
     },
     {
