@@ -534,31 +534,53 @@ def build_gift(i, g):
 
 # ── Delningsbilder 1200×630 (PNG, renderade med headless Chromium) ──
 LOGO = re.search(r'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172".*?</svg>', TOP, re.S).group(0)
-LOGO = re.sub(r'style="[^"]*"', 'style="height:44px;width:auto;fill-rule:evenodd;clip-rule:evenodd"', LOGO, count=1).replace('class="logo-text"', 'fill="#e4e9f0"')
+# Delningsbilden är ett ljust dagslandskap, så logotypens text är mörk
+LOGO = re.sub(r'style="[^"]*"', 'style="height:46px;width:auto;fill-rule:evenodd;clip-rule:evenodd"', LOGO, count=1).replace('class="logo-text"', 'fill="#13233d"')
+
+# Dagsfärgerna från jul-med-eneo.css (ljust tema), så att skogen ser ut som på sidan
+OG_COLORS = ("--jul-far-1:#9fcdbd;--jul-far-2:#aed7c8;--jul-far-3:#bce0d2;--jul-trunk-far:#b7a48f;"
+             "--jul-mid-1:#5fa68f;--jul-mid-2:#6db39b;--jul-mid-3:#7cc0a8;--jul-trunk-mid:#8f7a66;"
+             "--jul-tree-snow:#f4f8fc;--jul-snow:#f6fafd;--jul-snow-back:#e6f1fa")
 
 
 def og_html(label, title):
-    size = 76 if len(title) <= 26 else 62 if len(title) <= 36 else 54
+    """Delningsbild 1200×630: vinterlandskap med skogen och julgranen, texten till vänster mot ren himmel."""
+    size = 78 if len(title) <= 22 else 66 if len(title) <= 30 else 56
     fonts = (repo / "public/fonts").as_uri()
     return f"""<!DOCTYPE html><html lang="sv"><head><meta charset="UTF-8"><style>
 @font-face {{ font-family: 'Newsreader'; src: url('{fonts}/newsreader-latin.woff2') format('woff2'); font-weight: 200 800; }}
 @font-face {{ font-family: 'Plus Jakarta Sans'; src: url('{fonts}/plus-jakarta-sans-latin.woff2') format('woff2'); font-weight: 200 800; }}
+:root {{ {OG_COLORS} }}
 * {{ margin: 0; box-sizing: border-box; }}
-body {{ width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: 'Plus Jakarta Sans', sans-serif; color: #e4e9f0;
-  background: radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 2px) 0 0 / 28px 28px, linear-gradient(135deg, #060c17 0%, #0a2647 60%, #0d3a66 100%); }}
-.v {{ position: absolute; top: 0; bottom: 0; left: 150px; width: 44px; background: linear-gradient(90deg, #c98f1f, #e9b44c 45%, #c98f1f); }}
-.h {{ position: absolute; left: 0; right: 0; top: 150px; height: 44px; background: linear-gradient(180deg, #c98f1f, #e9b44c 45%, #c98f1f); }}
-.bow {{ position: absolute; left: 82px; top: 92px; width: 180px; height: 112px; fill: #e9b44c; stroke: #c98f1f; stroke-width: 1.5; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }}
-.text {{ position: absolute; left: 270px; right: 80px; top: 250px; }}
-.label {{ font-size: 24px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f87171; margin-bottom: 22px; }}
-h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }}
-.logo {{ position: absolute; right: 80px; bottom: 56px; }}
-.site {{ position: absolute; left: 270px; bottom: 62px; font-size: 24px; font-weight: 600; color: #8a9bb2; }}
+body {{ width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: 'Plus Jakarta Sans', sans-serif; color: #13233d;
+  background: linear-gradient(#a9d8f5 0, #c8e6f9 380px, #dbeffc 100%); }}
+/* Snöfall, glesare bakom texten */
+.flakes {{ position: absolute; inset: 0; background: radial-gradient(#fff 2.4px, transparent 3px) 20px 30px / 90px 110px, radial-gradient(#fff 3.4px, transparent 4px) 70px 90px / 150px 170px;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0, rgba(0,0,0,.35) 560px, #000 760px); }}
+.sun {{ position: absolute; left: 1010px; top: 24px; width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle, #fdf8e4 0 34%, rgba(255,255,255,.55) 35% 52%, rgba(255,255,255,.28) 53% 70%, transparent 71%); }}
+/* Skogen tonar ut åt vänster så att texten står mot ren himmel */
+.forest {{ position: absolute; left: 0; bottom: 118px; width: 1200px; height: 330px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 500px, rgba(0,0,0,.45) 640px, #000 800px); }}
+.forest svg {{ width: 100%; height: 100%; }}
+.edge {{ position: absolute; left: 0; bottom: 90px; width: 1200px; height: 60px; }}
+.edge svg {{ width: 100%; height: 100%; }}
+.ground {{ position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: var(--jul-snow); }}
+.scene {{ position: absolute; left: 790px; bottom: 34px; width: 330px; height: 510px; }}
+.scene svg {{ width: 100%; height: 100%; }}
+.text {{ position: absolute; left: 80px; width: 620px; top: 150px; }}
+.label {{ font-size: 23px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3262d; margin-bottom: 20px; }}
+h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: #0b1f3a; }}
+.logo {{ position: absolute; left: 80px; bottom: 40px; }}
+.site {{ position: absolute; left: 80px; top: 92px; font-size: 22px; font-weight: 600; color: #2c4a6e; }}
 </style></head><body>
-<div class="v"></div><div class="h"></div>
-<svg class="bow" viewBox="0 0 64 40"><path d="M32 22C24 6 8 2 5 10s8 16 27 12Z"/><path d="M32 22C40 6 56 2 59 10s-8 16-27 12Z"/><path d="M32 22 22 38M32 22l10 16" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="21" r="6"/></svg>
+<div class="sun"></div><div class="flakes"></div>
+<div class="forest">{forest()}</div>
+<div class="edge">{SNOW_EDGE}</div><div class="ground"></div>
+<div class="scene">{SCENE_LEFT}</div>
+<p class="site">Jul med Eneo</p>
 <div class="text"><p class="label">{e(label)}</p><h1>{e(title)}</h1></div>
-<p class="site">Jul med Eneo</p><div class="logo">{LOGO}</div>
+<div class="logo">{LOGO}</div>
 </body></html>"""
 
 
