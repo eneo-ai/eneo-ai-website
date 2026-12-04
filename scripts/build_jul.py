@@ -12,7 +12,7 @@ eftersom sidhuvud, meny och sidfot hämtas därifrån.
 Resultatet är vanliga statiska filer som sedan kan redigeras för hand:
   jul-med-eneo.html            översikten
   jul/<id>.html                en sida per klapp
-  public/images/jul/<id>.png   delningsbild 1200×630 per sida
+  public/images/jul/<id>-<OG_VERSION>.png   delningsbild 1200×630 per sida
 """
 import asyncio
 import html
@@ -42,6 +42,10 @@ GIFTS = [
          href="ai-pa-10-minuter.html", link="Starta snabbkursen", ext=False),
 ]
 assert len({g["id"] for g in GIFTS}) == len(GIFTS)
+
+# Versionen ingår i delningsbildernas filnamn. Höj den när bilderna ändras: Teams, LinkedIn och
+# Slack sparar bilder efter adress och hämtar inte en ny bild med samma filnamn.
+OG_VERSION = "v2"
 
 OVERVIEW_TITLE = "Jul med Eneo - Eneo.ai"
 OVERVIEW_DESC = ("Jul med Eneo: under december delar vi ut tidiga julklappar med guider, tips och roliga inslag "
@@ -380,7 +384,7 @@ def santa_html():
 
 
 def build_overview():
-    top, bottom = shell(OVERVIEW_TITLE, OVERVIEW_DESC, "jul-med-eneo.html", "public/images/jul/jul-med-eneo.png",
+    top, bottom = shell(OVERVIEW_TITLE, OVERVIEW_DESC, "jul-med-eneo.html", f"public/images/jul/jul-med-eneo-{OG_VERSION}.png",
                         "Jul med Eneo: tidiga julklappar under december", "")
     cards = "\n".join(overview_card(i, g) for i, g in enumerate(GIFTS))
     teaser_scene = ('<svg class="gift-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
@@ -462,7 +466,7 @@ def body_html(g, prefix):
 def build_gift(i, g):
     url = f"jul/{g['id']}.html"
     title = f"{g['title']} - Jul med Eneo - Eneo.ai"
-    top, bottom = shell(title, g["lead"], url, f"public/images/jul/{g['id']}.png",
+    top, bottom = shell(title, g["lead"], url, f"public/images/jul/{g['id']}-{OG_VERSION}.png",
                         f"Tidig julklapp från Eneo: {g['title']}", "../")
     share = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(SITE + url, safe="")
     main = f"""<main id="main-content" class="jul jul-sky">
@@ -604,10 +608,10 @@ async def build_images():
             tmp.write_text(og_html(label, title), encoding="utf-8")
             await pg.goto(tmp.as_uri())
             await pg.evaluate("document.fonts.ready")
-            await pg.screenshot(path=str(out / f"{name}.png"))
+            await pg.screenshot(path=str(out / f"{name}-{OG_VERSION}.png"))
             # Minska filstorleken (ca 650 kB -> ca 100 kB) utan synlig skillnad
             from PIL import Image
-            Image.open(out / f"{name}.png").convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out / f"{name}.png", optimize=True)
+            Image.open(out / f"{name}-{OG_VERSION}.png").convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out / f"{name}-{OG_VERSION}.png", optimize=True)
         await b.close()
     tmp.unlink()
 
