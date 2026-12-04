@@ -298,7 +298,29 @@
 .k10-body { max-width: 44rem; margin-top: 1.6rem; }
 
 /* ── Kapitel ── */
-.k10-chapter { padding-top: 3.5rem; padding-bottom: 5rem; }
+.k10-chapter { padding-top: 3.5rem; padding-bottom: 4rem; }
+
+/* ── Avstämning: kontrollfråga och nästa steg i ett eget band ──
+   Bandet bryter av mot kapitlets innehåll: full bredd, svag blå ton och
+   en linje överst. Frågan ligger som ett kort ovanpå bandet. */
+.k10-checkpoint {
+    padding: 3.5rem 0 4rem;
+    background-color: var(--bg-raised);
+    background-image: linear-gradient(var(--brand-dim), var(--brand-dim));
+    border-top: 1px solid var(--border-hover);
+}
+.k10-checkpoint .k10-quiz {
+    max-width: none;
+    margin-top: 0;
+    background: var(--bg-card);
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+}
+.k10-checkpoint .k10-pager {
+    max-width: none;
+    margin-top: 2.5rem;
+    padding-top: 0;
+    border-top: none;
+}
 .k10-chapter-head { margin-bottom: 2rem; }
 .k10-chapter-head h2 {
     font-size: clamp(1.9rem, 4.5vw, 3rem);
@@ -501,7 +523,7 @@
 .k10-takeaways strong { color: var(--text); font-weight: 600; }
 
 /* ── Tre egenskaper ── */
-.k10-traits { display: grid; gap: 0.9rem; max-width: 52rem; }
+.k10-traits { display: grid; gap: 0.9rem; }
 .k10-traits li {
     display: flex;
     gap: 1.1rem;
@@ -526,16 +548,32 @@
 .k10-traits h4 { font-size: 1.1rem; margin-bottom: 0.35rem; }
 .k10-traits p { font-size: 0.93rem; }
 
-/* ── Liknelse, tips, lyftruta ── */
+/* Ljusblå ton för liknelse, tips och lyftruta. Ljusare i ljust tema. */
+.k10 {
+    --k10-soft-bg: rgba(56, 189, 248, 0.12);
+    --k10-soft-border: rgba(56, 189, 248, 0.35);
+}
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .k10 {
+        --k10-soft-bg: #f0f9ff;
+        --k10-soft-border: rgba(56, 189, 248, 0.4);
+    }
+}
+:root[data-theme="light"] .k10 {
+    --k10-soft-bg: #f0f9ff;
+    --k10-soft-border: rgba(56, 189, 248, 0.4);
+}
+
+/* ── Liknelse, tips, lyftruta ──
+   Alla tre har samma ljusblå ton, så att de bryter av mot innehållet runt omkring */
 .k10-analogy,
 .k10-callout {
     display: flex;
     gap: 1.3rem;
-    max-width: 52rem;
     padding: 1.6rem;
     border-radius: 14px;
-    background: var(--bg-raised);
-    border: 1px solid var(--border-hover);
+    background: var(--k10-soft-bg);
+    border: 1px solid var(--k10-soft-border);
 }
 .k10-analogy { margin-top: 1rem; }
 .k10-callout { margin-top: 2.5rem; }
@@ -558,24 +596,21 @@
 .k10-analogy strong,
 .k10-callout strong { color: var(--text); font-weight: 600; }
 .k10-callout h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-.k10-callout--brand { border-left: 4px solid var(--brand-bright); }
 
 .k10-tip {
     display: flex;
     gap: 0.9rem;
-    max-width: 52rem;
     margin-top: 2.5rem;
     padding: 1.1rem 1.3rem;
     border-radius: 12px;
-    background: var(--amber-dim);
-    border: 1px solid rgba(240, 160, 48, 0.3);
+    background: var(--k10-soft-bg);
+    border: 1px solid var(--k10-soft-border);
 }
-.k10-tip-icon { color: var(--amber); font-size: 1.1rem; margin-top: 0.15rem; }
+.k10-tip-icon { color: var(--accent); font-size: 1.1rem; margin-top: 0.15rem; }
 .k10-tip p { font-size: 0.95rem; color: var(--text); }
 .k10-tip strong { font-weight: 700; }
 
 .k10-note {
-    max-width: 52rem;
     margin-top: 1rem;
     font-size: 0.88rem;
     color: var(--text-muted);
@@ -987,7 +1022,8 @@
     .k10-hero { padding: 2.5rem 0 3rem; }
     .k10-band,
     .k10-section { padding: 3rem 0; }
-    .k10-chapter { padding-top: 2.5rem; padding-bottom: 3.5rem; }
+    .k10-chapter { padding-top: 2.5rem; padding-bottom: 3rem; }
+    .k10-checkpoint { padding: 2.5rem 0 3rem; }
     .k10-toc-item { flex-wrap: wrap; }
     .k10-toc-time { width: 100%; padding-left: 3.5rem; }
     .k10-analogy,

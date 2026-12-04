@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="css/v2-base.css?v=2">
     <link rel="stylesheet" href="css/v2-components.css?v=2">
     <link rel="stylesheet" href="css/v2-layout.css?v=3">
-    <link rel="stylesheet" href="css/pages/ai-pa-10-minuter.css?v=5">
+    <link rel="stylesheet" href="css/pages/ai-pa-10-minuter.css?v=11">
 
     <!-- Visar ett steg i taget när JavaScript finns (undviker att alla steg blinkar till) -->
     <script>document.documentElement.classList.add('k10-js');</script>
@@ -343,21 +343,24 @@
                     <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
                     <p><strong>Tips:</strong> Bästa sättet att lära sig AI är att använda den. Börja med uppgifter där det är okej att svaret blir lite fel – utkast till mejl, förslag på rubriker, sammanfattningar för eget bruk. Du lär dig snabbt var den är vass och var den behöver dig.</p>
                 </div>
+            </div>
 
-                <fieldset class="k10-quiz" data-quiz>
-                    <legend><span class="k10-quiz-label">Testa dig själv</span>AI:n svarar snabbt och låter helt säker på sin sak. Kan du lita på att svaret stämmer?</legend>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-feedback="Inte riktigt. AI låter lika säker när den har fel, så tonen säger ingenting om svaret."><span>Ja – låter den säker så stämmer det</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-correct data-feedback="Rätt. AI varnar inte när den är osäker. Det är du som granskar."><span>Nej – den låter lika säker när den har fel, så jag behöver granska</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-feedback="Inte riktigt. Ett långt svar kan vara lika fel som ett kort. Det är du som behöver granska."><span>Ja – om svaret är långt och utförligt</span></label>
-                    <p class="k10-quiz-feedback" role="status" hidden></p>
-                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Nej – AI låter lika säker när den har fel, så du behöver granska.</p></details>
-                </fieldset>
+            <div class="k10-checkpoint">
+                <div class="container">
+                    <fieldset class="k10-quiz" data-quiz>
+                        <legend><span class="k10-quiz-label">Testa dig själv</span>AI:n svarar snabbt och låter helt säker på sin sak. Kan du lita på att svaret stämmer?</legend>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-feedback="Inte riktigt. AI låter lika säker när den har fel, så tonen säger ingenting om svaret."><span>Ja – låter den säker så stämmer det</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-correct data-feedback="Rätt. AI varnar inte när den är osäker. Det är du som granskar."><span>Nej – den låter lika säker när den har fel, så jag behöver granska</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-feedback="Inte riktigt. Ett långt svar kan vara lika fel som ett kort. Det är du som behöver granska."><span>Ja – om svaret är långt och utförligt</span></label>
+                        <p class="k10-quiz-feedback" role="status" hidden></p>
+                        <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Nej – AI låter lika säker när den har fel, så du behöver granska.</p></details>
+                    </fieldset>
 
-
-                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
-                    <a href="#start" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Tillbaka</span><span class="k10-pager-title">Start</span></a>
-                    <a href="#kapitel-2" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad kan AI göra?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
-                </nav>
+                    <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                        <a href="#start" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Tillbaka</span><span class="k10-pager-title">Start</span></a>
+                        <a href="#kapitel-2" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad kan AI göra?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
             </div>
         </section>
 
@@ -440,21 +443,24 @@
                     <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
                     <p><strong>Tips:</strong> När du står inför en uppgift – fråga dig <em>vilken förmåga</em> som behövs och <em>hur självständigt</em> AI:n ska agera. Då ser du snabbt både var AI passar in och hur mycket kontroll du behöver behålla.</p>
                 </div>
+            </div>
 
-                <fieldset class="k10-quiz" data-quiz>
-                    <legend><span class="k10-quiz-label">Testa dig själv</span>Du ber en AI-assistent skriva ett utkast till ett mejl, som du sedan läser igenom och ändrar i. Vilket driftsmönster är det?</legend>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-correct data-feedback="Rätt. Du sitter i förarsätet och AI:n gör något först när du ber om det."><span>Assisterande – jag ber om hjälp och bestämmer själv</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-feedback="Inte riktigt. Här har du själv bett om hjälpen och ser vad AI:n gör – det är assisterande."><span>Inbäddad – AI:n arbetar osynligt inne i ett verktyg</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-feedback="Inte riktigt. Du läser och ändrar själv innan något skickas – det är assisterande."><span>Autonom – AI:n agerar helt på egen hand</span></label>
-                    <p class="k10-quiz-feedback" role="status" hidden></p>
-                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Assisterande – du ber om hjälp och bestämmer själv.</p></details>
-                </fieldset>
+            <div class="k10-checkpoint">
+                <div class="container">
+                    <fieldset class="k10-quiz" data-quiz>
+                        <legend><span class="k10-quiz-label">Testa dig själv</span>Du ber en AI-assistent skriva ett utkast till ett mejl, som du sedan läser igenom och ändrar i. Vilket driftsmönster är det?</legend>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-correct data-feedback="Rätt. Du sitter i förarsätet och AI:n gör något först när du ber om det."><span>Assisterande – jag ber om hjälp och bestämmer själv</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-feedback="Inte riktigt. Här har du själv bett om hjälpen och ser vad AI:n gör – det är assisterande."><span>Inbäddad – AI:n arbetar osynligt inne i ett verktyg</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-feedback="Inte riktigt. Du läser och ändrar själv innan något skickas – det är assisterande."><span>Autonom – AI:n agerar helt på egen hand</span></label>
+                        <p class="k10-quiz-feedback" role="status" hidden></p>
+                        <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Assisterande – du ber om hjälp och bestämmer själv.</p></details>
+                    </fieldset>
 
-
-                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
-                    <a href="#kapitel-1" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad är AI?</span></a>
-                    <a href="#kapitel-3" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad kan AI inte?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
-                </nav>
+                    <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                        <a href="#kapitel-1" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad är AI?</span></a>
+                        <a href="#kapitel-3" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad kan AI inte?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
             </div>
         </section>
 
@@ -518,21 +524,24 @@
                     <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
                     <p><strong>Tips:</strong> Använd aldrig AI som <em>källa</em>. Använd den som ett bollplank – och kontrollera fakta i ett pålitligt original.</p>
                 </div>
+            </div>
 
-                <fieldset class="k10-quiz" data-quiz>
-                    <legend><span class="k10-quiz-label">Testa dig själv</span>AI:n hänvisar till en rapport som källa. Vad gör du innan du använder den?</legend>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-feedback="Inte riktigt. AI kan hitta på källor som ser helt trovärdiga ut men inte finns."><span>Använder den direkt – AI hittar inte på källor</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-correct data-feedback="Rätt. Kontrollera alltid i originalet att källan finns och säger det AI:n påstår."><span>Letar upp rapporten och kontrollerar att den finns</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-feedback="Inte riktigt. Påhittade källor har ofta trovärdiga namn. Leta upp originalet."><span>Använder den om rapporten har ett trovärdigt namn</span></label>
-                    <p class="k10-quiz-feedback" role="status" hidden></p>
-                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Leta upp rapporten och kontrollera att den finns. AI kan hitta på källor som ser trovärdiga ut.</p></details>
-                </fieldset>
+            <div class="k10-checkpoint">
+                <div class="container">
+                    <fieldset class="k10-quiz" data-quiz>
+                        <legend><span class="k10-quiz-label">Testa dig själv</span>AI:n hänvisar till en rapport som källa. Vad gör du innan du använder den?</legend>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-feedback="Inte riktigt. AI kan hitta på källor som ser helt trovärdiga ut men inte finns."><span>Använder den direkt – AI hittar inte på källor</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-correct data-feedback="Rätt. Kontrollera alltid i originalet att källan finns och säger det AI:n påstår."><span>Letar upp rapporten och kontrollerar att den finns</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-feedback="Inte riktigt. Påhittade källor har ofta trovärdiga namn. Leta upp originalet."><span>Använder den om rapporten har ett trovärdigt namn</span></label>
+                        <p class="k10-quiz-feedback" role="status" hidden></p>
+                        <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Leta upp rapporten och kontrollera att den finns. AI kan hitta på källor som ser trovärdiga ut.</p></details>
+                    </fieldset>
 
-
-                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
-                    <a href="#kapitel-2" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad kan AI göra?</span></a>
-                    <a href="#kapitel-4" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad säger lagen?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
-                </nav>
+                    <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                        <a href="#kapitel-2" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad kan AI göra?</span></a>
+                        <a href="#kapitel-4" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad säger lagen?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
             </div>
         </section>
 
@@ -611,21 +620,24 @@
                         <p>Ska ni bygga, upphandla eller införa AI som påverkar enskilda människor behöver ni ta reda på vilken risknivå det handlar om <em>innan</em> ni går vidare. Ta hjälp av era jurister, ert dataskyddsombud och den som ansvarar för informationssäkerhet – och fråga efter organisationens egna riktlinjer för AI.</p>
                     </div>
                 </aside>
+            </div>
 
-                <fieldset class="k10-quiz" data-quiz>
-                    <legend><span class="k10-quiz-label">Testa dig själv</span>En kommun har en chattbot som svarar på invånarnas frågor. Vad måste invånaren få veta?</legend>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-correct data-feedback="Rätt. Chattbotar räknas som begränsad risk, och då gäller krav på öppenhet."><span>Att hen pratar med en AI</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-feedback="Inte riktigt. AI-förordningen kräver öppenhet: invånaren ska få veta att det är en AI."><span>Ingenting – det spelar ingen roll vem som svarar</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-feedback="Inte riktigt. Kravet handlar om att invånaren ska få veta att det är en AI som svarar."><span>Vilket företag som har byggt chattboten</span></label>
-                    <p class="k10-quiz-feedback" role="status" hidden></p>
-                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Att hen pratar med en AI. Chattbotar räknas som begränsad risk, och då gäller krav på öppenhet.</p></details>
-                </fieldset>
+            <div class="k10-checkpoint">
+                <div class="container">
+                    <fieldset class="k10-quiz" data-quiz>
+                        <legend><span class="k10-quiz-label">Testa dig själv</span>En kommun har en chattbot som svarar på invånarnas frågor. Vad måste invånaren få veta?</legend>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-correct data-feedback="Rätt. Chattbotar räknas som begränsad risk, och då gäller krav på öppenhet."><span>Att hen pratar med en AI</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-feedback="Inte riktigt. AI-förordningen kräver öppenhet: invånaren ska få veta att det är en AI."><span>Ingenting – det spelar ingen roll vem som svarar</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-feedback="Inte riktigt. Kravet handlar om att invånaren ska få veta att det är en AI som svarar."><span>Vilket företag som har byggt chattboten</span></label>
+                        <p class="k10-quiz-feedback" role="status" hidden></p>
+                        <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Att hen pratar med en AI. Chattbotar räknas som begränsad risk, och då gäller krav på öppenhet.</p></details>
+                    </fieldset>
 
-
-                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
-                    <a href="#kapitel-3" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad kan AI inte?</span></a>
-                    <a href="#kapitel-5" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Säkerhet och integritet</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
-                </nav>
+                    <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                        <a href="#kapitel-3" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad kan AI inte?</span></a>
+                        <a href="#kapitel-5" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Säkerhet och integritet</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
             </div>
         </section>
 
@@ -747,20 +759,24 @@
                         <p>Ska du hantera <strong>personuppgifter, verksamhetsdata eller sekretessbelagd information</strong>? Då krävs en bedömning innan du börjar – och svaret är nästan alltid en miljö som organisationen själv kontrollerar. Publika verktyg har sin plats, men inte i den typen av arbete.</p>
                     </div>
                 </aside>
+            </div>
 
-                <fieldset class="k10-quiz" data-quiz>
-                    <legend><span class="k10-quiz-label">Testa dig själv</span>Du vill ha hjälp att sammanfatta ett ärende som innehåller personuppgifter. Var gör du det?</legend>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-feedback="Inte riktigt. I ett publikt verktyg kan det du skriver in användas av leverantören – och det går inte att ångra."><span>I ett publikt gratisverktyg på nätet</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-correct data-feedback="Rätt. Personuppgifter hör hemma i en miljö som organisationen kontrollerar, enligt era riktlinjer."><span>I en miljö som organisationen själv kontrollerar, till exempel Eneo</span></label>
-                    <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-feedback="Inte riktigt. Verktygen skiljer sig mycket åt. Publika verktyg är bara för publikt material."><span>Det spelar ingen roll – alla AI-verktyg är lika säkra</span></label>
-                    <p class="k10-quiz-feedback" role="status" hidden></p>
-                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>I en miljö som organisationen själv kontrollerar, enligt era riktlinjer. Publika verktyg är bara för publikt material.</p></details>
-                </fieldset>
+            <div class="k10-checkpoint">
+                <div class="container">
+                    <fieldset class="k10-quiz" data-quiz>
+                        <legend><span class="k10-quiz-label">Testa dig själv</span>Du vill ha hjälp att sammanfatta ett ärende som innehåller personuppgifter. Var gör du det?</legend>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-feedback="Inte riktigt. I ett publikt verktyg kan det du skriver in användas av leverantören – och det går inte att ångra."><span>I ett publikt gratisverktyg på nätet</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-correct data-feedback="Rätt. Personuppgifter hör hemma i en miljö som organisationen kontrollerar, enligt era riktlinjer."><span>I en miljö som organisationen själv kontrollerar, till exempel Eneo</span></label>
+                        <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-feedback="Inte riktigt. Verktygen skiljer sig mycket åt. Publika verktyg är bara för publikt material."><span>Det spelar ingen roll – alla AI-verktyg är lika säkra</span></label>
+                        <p class="k10-quiz-feedback" role="status" hidden></p>
+                        <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>I en miljö som organisationen själv kontrollerar, enligt era riktlinjer. Publika verktyg är bara för publikt material.</p></details>
+                    </fieldset>
 
-                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
-                    <a href="#kapitel-4" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad säger lagen?</span></a>
-                    <a href="#klart" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Avsluta</span><span class="k10-pager-title">Sammanfattning och vägen vidare</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
-                </nav>
+                    <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                        <a href="#kapitel-4" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad säger lagen?</span></a>
+                        <a href="#klart" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Avsluta</span><span class="k10-pager-title">Sammanfattning och vägen vidare</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
             </div>
         </section>
 
