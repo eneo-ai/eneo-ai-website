@@ -1,0 +1,1017 @@
+/* AI på 10 minuter – snabbkurs i sju steg (start, fem kapitel, klart).
+   Utan JavaScript visas alla steg under varandra. Med JavaScript (klassen
+   .k10-js på <html>) visas ett steg i taget. */
+
+.k10 {
+    --k10-bar-h: 4.25rem;
+    /* Det fasta sidhuvudets faktiska höjd (44 px knapp + 2 × 0,75 rem + kant) */
+    --k10-nav-h: 69px;
+    padding-top: var(--k10-nav-h);
+}
+
+.k10-ico {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Etikett (samma mönster som övriga sidor) ── */
+.k10 .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--brand-light);
+    margin-bottom: 1rem;
+}
+.k10 .label::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    background: var(--brand-light);
+    border-radius: 2px;
+}
+
+/* ── Kapitelnavigering ── */
+.k10-bar {
+    position: sticky;
+    top: var(--k10-nav-h);
+    z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid var(--border);
+}
+.k10-bar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.4rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.k10-bar-head {
+    flex-shrink: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.3;
+}
+.k10-bar-crumb { font-size: inherit; line-height: inherit; }
+/* Sidans h1: kursens namn ligger kvar i raden genom alla steg */
+.k10-bar-title {
+    font-family: var(--font-body);
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    letter-spacing: 0;
+    color: var(--text);
+}
+.k10-bar-crumb a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-hover);
+}
+.k10-bar-crumb a:hover,
+.k10-bar-crumb a:focus-visible { color: var(--brand-light); }
+
+.k10-stepper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+}
+.k10-stepper li {
+    position: relative;
+    flex: 0 1 6.6rem;
+    min-width: 2.75rem;
+}
+/* Linjen mellan stegen */
+.k10-stepper li + li::before {
+    content: '';
+    position: absolute;
+    top: 1.375rem;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--border);
+    forced-color-adjust: none;
+}
+.k10-stepper li.is-done + li::before,
+.k10-stepper li.is-done::before,
+.k10-stepper li.is-current::before { background: var(--brand-bright); }
+.k10-stepper li:first-child::before { content: none; }
+
+.k10-stepper a {
+    position: relative;
+    z-index: 1; /* ovanpå linjen från nästa steg */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    min-height: 2.75rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+.k10-dot {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0.5rem 0 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--bg-card);
+    border: 2px solid var(--text-faint);
+    color: var(--text-muted);
+    transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth);
+}
+.k10-dot .k10-ico { width: 0.9rem; height: 0.9rem; stroke-width: 2.6; }
+.k10-step-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+.k10-stepper a:hover .k10-dot,
+.k10-stepper a:focus-visible .k10-dot { border-color: var(--brand-bright); color: var(--text); }
+.k10-stepper a:hover,
+.k10-stepper a:focus-visible { color: var(--text); }
+
+.k10-stepper .is-done .k10-dot {
+    /* Ogenomskinlig botten så att linjen mellan stegen inte lyser igenom */
+    background: linear-gradient(var(--brand-dim), var(--brand-dim)), var(--bg-card);
+    border-color: var(--brand-bright);
+    color: var(--text);
+}
+.k10-stepper .is-current a { color: var(--text); }
+.k10-stepper .is-current .k10-dot {
+    background: var(--brand);
+    border-color: var(--brand-bright);
+    color: #fff;
+    box-shadow: 0 0 0 4px var(--brand-dim);
+}
+
+/* ── Steg ── */
+.k10-step {
+    scroll-margin-top: calc(var(--k10-nav-h) + var(--k10-bar-h));
+    border-bottom: 1px solid var(--border);
+}
+.k10-step:last-child { border-bottom: none; }
+.k10-js .k10-step { display: none; border-bottom: none; }
+.k10-js .k10-step.is-active { display: block; }
+.k10-js .k10-step.is-active { animation: k10FadeUp 0.45s ease both; }
+@keyframes k10FadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.k10-step-title:focus { outline: none; }
+.k10-step-title:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 6px; }
+
+.k10-step-title em,
+.k10 h2 em {
+    font-style: italic;
+    color: var(--brand-light);
+}
+
+/* ── Start: hero ── */
+.k10-hero {
+    position: relative;
+    padding: 4rem 0 4.5rem;
+}
+.k10-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 70% 45%, rgba(5, 85, 148, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+.k10-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 3rem;
+    align-items: center;
+}
+.k10-hero-title {
+    font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 1.2rem;
+}
+.k10-lede {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 38rem;
+}
+.k10-lede strong { color: var(--text); font-weight: 600; }
+
+.k10-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin: 2rem 0;
+}
+.k10-stats li {
+    min-width: 7rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+.k10-stat-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+}
+.k10-stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+}
+.k10-btn { gap: 0.6rem; min-height: 3rem; }
+.k10-btn .k10-ico { position: relative; z-index: 1; }
+.k10-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 1.4rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.k10-checks li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.k10-checks .k10-ico { color: var(--success); width: 1rem; height: 1rem; stroke-width: 2.6; }
+
+/* Illustration: klocka med fem kapitel */
+.k10-hero-visual svg { width: 100%; max-width: 320px; height: auto; margin: 0 auto; display: block; }
+.k10-v-halo { fill: var(--brand-dim); }
+.k10-v-track { fill: none; stroke: var(--border-hover); stroke-width: 2; stroke-dasharray: 3 7; }
+.k10-v-arc { fill: none; stroke: var(--brand-bright); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 141 563; }
+.k10-v-face { fill: var(--brand); stroke: var(--brand-bright); stroke-width: 2; }
+.k10-v-ticks line { stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0.6; }
+.k10-v-hand { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.k10-v-hand--short { stroke-width: 4; }
+.k10-v-hub { fill: #fff; }
+.k10-v-min { fill: #fff; font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.k10-v-nodes circle { fill: var(--bg-card); stroke: var(--brand-bright); stroke-width: 2; }
+.k10-v-nodes text { fill: var(--text); font-family: var(--font-body); font-size: 15px; font-weight: 700; }
+
+/* ── Sektioner ── */
+.k10-band {
+    padding: 4rem 0;
+    background: var(--bg-raised);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.k10-section { padding: 4rem 0 5rem; }
+.k10-band h2,
+.k10-section h2,
+.k10-h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: 0.7rem;
+}
+.k10-sub {
+    max-width: 44rem;
+    font-size: 1rem;
+    margin-bottom: 1.6rem;
+}
+.k10-body { max-width: 44rem; margin-top: 1.6rem; }
+
+/* ── Kapitel ── */
+.k10-chapter { padding-top: 3.5rem; padding-bottom: 5rem; }
+.k10-chapter-head { margin-bottom: 2rem; }
+.k10-chapter-head h2 {
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    line-height: 1.12;
+    max-width: 48rem;
+}
+.k10-marker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--brand-light);
+}
+.k10-marker-num {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+}
+.k10-marker-time { color: var(--text-faint); font-weight: 600; }
+.k10-marker--center { justify-content: center; }
+
+.k10-h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    margin: 3.2rem 0 0.5rem;
+}
+
+/* "Kort sagt" */
+.k10-short {
+    max-width: 48rem;
+    padding: 1.4rem 1.6rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-bright);
+    background: var(--bg-card);
+}
+.k10-short-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brand-light);
+    margin-bottom: 0.4rem;
+}
+.k10-short p:not(.k10-short-label) {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+/* ── Rutnät och kort ── */
+.k10-grid { display: grid; gap: 1.1rem; }
+.k10-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.k10-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.k10-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.k10-card,
+.k10-mini,
+.k10-limit,
+.k10-box,
+.k10-list-card {
+    padding: 1.5rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+.k10-card h3,
+.k10-card h4,
+.k10-mini h4,
+.k10-limit h3,
+.k10-box h4 {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.45rem;
+}
+.k10-card p,
+.k10-mini p,
+.k10-limit p,
+.k10-box p { font-size: 0.9rem; line-height: 1.6; }
+
+.k10-card-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.k10-tone-brand { background: var(--brand-dim); color: var(--brand-light); }
+.k10-tone-accent { background: var(--accent-dim); color: var(--accent); }
+.k10-tone-green { background: var(--green-dim); color: var(--green); }
+.k10-tone-amber { background: var(--amber-dim); color: var(--amber); }
+
+.k10-short + .k10-grid { margin-top: 1.6rem; }
+
+.k10-card .k10-card-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin-bottom: 0.5rem;
+}
+
+/* Kort med ikon och rubrik på samma rad */
+.k10-card--row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+    align-content: start;
+}
+.k10-card--row .k10-card-icon { margin-bottom: 0; }
+.k10-card--row h4 { margin-bottom: 0; }
+.k10-card--row p { grid-column: 1 / -1; margin-top: 0.9rem; }
+
+/* Länkade kort */
+.k10-card--link {
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+.k10-card--link:hover,
+.k10-card--link:focus-visible { border-color: var(--border-hover); transform: translateY(-2px); }
+.k10-card-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--brand-light);
+}
+.k10-card-go .k10-ico { width: 1rem; height: 1rem; }
+
+.k10-ticks { display: grid; gap: 0.55rem; }
+.k10-ticks li {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+.k10-ticks .k10-ico { color: var(--success); width: 1.05rem; height: 1.05rem; margin-top: 0.2rem; stroke-width: 2.6; }
+
+/* ── Innehållsförteckning och sammanfattning ── */
+.k10-toc,
+.k10-takeaways { display: grid; gap: 0.7rem; max-width: 52rem; }
+.k10-toc-item,
+.k10-takeaways a {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+.k10-toc-item:hover,
+.k10-toc-item:focus-visible,
+.k10-takeaways a:hover,
+.k10-takeaways a:focus-visible { border-color: var(--border-hover); transform: translateX(4px); }
+.k10-toc-num {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-dim);
+    border: 1px solid var(--border-hover);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.k10-toc-body { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
+.k10-toc-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; }
+.k10-toc-text { font-size: 0.88rem; line-height: 1.55; color: var(--text-muted); }
+.k10-toc-time { flex-shrink: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-faint); white-space: nowrap; }
+.k10-takeaways span:last-child { font-size: 0.95rem; line-height: 1.55; color: var(--text-muted); }
+.k10-takeaways strong { color: var(--text); font-weight: 600; }
+
+/* ── Tre egenskaper ── */
+.k10-traits { display: grid; gap: 0.9rem; max-width: 52rem; }
+.k10-traits li {
+    display: flex;
+    gap: 1.1rem;
+    padding: 1.3rem 1.4rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+.k10-trait-num {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.k10-traits h4 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+.k10-traits p { font-size: 0.93rem; }
+
+/* ── Liknelse, tips, lyftruta ── */
+.k10-analogy,
+.k10-callout {
+    display: flex;
+    gap: 1.3rem;
+    max-width: 52rem;
+    padding: 1.6rem;
+    border-radius: 14px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border-hover);
+}
+.k10-analogy { margin-top: 1rem; }
+.k10-callout { margin-top: 2.5rem; }
+.k10-analogy-icon,
+.k10-callout-icon {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: var(--brand-dim);
+    color: var(--brand-light);
+}
+.k10-analogy p,
+.k10-callout p { font-size: 0.97rem; color: var(--text-muted); }
+.k10-analogy p + p { margin-top: 0.8rem; }
+.k10-analogy strong,
+.k10-callout strong { color: var(--text); font-weight: 600; }
+.k10-callout h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.k10-callout--brand { border-left: 4px solid var(--brand-bright); }
+
+.k10-tip {
+    display: flex;
+    gap: 0.9rem;
+    max-width: 52rem;
+    margin-top: 2.5rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: 12px;
+    background: var(--amber-dim);
+    border: 1px solid rgba(240, 160, 48, 0.3);
+}
+.k10-tip-icon { color: var(--amber); font-size: 1.1rem; margin-top: 0.15rem; }
+.k10-tip p { font-size: 0.95rem; color: var(--text); }
+.k10-tip strong { font-weight: 700; }
+
+.k10-note {
+    max-width: 52rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* ── Driftsmönster: skala från människa till AI ── */
+.k10-spectrum-scale {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+.k10-spectrum-line {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--green), var(--amber), var(--rose));
+    forced-color-adjust: none;
+}
+.k10-spectrum-line::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-top: 4px solid var(--rose);
+    border-right: 4px solid var(--rose);
+    transform: translateY(-50%) rotate(45deg);
+}
+.k10-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.k10-mode {
+    padding: 1.4rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--k10-mode-color);
+}
+.k10-mode--1 { --k10-mode-color: var(--green); }
+.k10-mode--2 { --k10-mode-color: var(--amber); }
+.k10-mode--3 { --k10-mode-color: var(--rose); }
+.k10-mode h4 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.k10-mode p { font-size: 0.9rem; line-height: 1.6; }
+.k10-mode-ex { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
+.k10-mode-ex strong { color: var(--text); font-weight: 600; }
+
+/* ── Risknivåer ── */
+.k10-pyramid { display: grid; gap: 0.7rem; }
+.k10-risk {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    width: 100%;
+    padding: 1.1rem 1.3rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--k10-risk-color);
+}
+.k10-risk--1 { --k10-risk-color: var(--red); --k10-risk-dim: var(--red-dim); }
+.k10-risk--2 { --k10-risk-color: var(--amber); --k10-risk-dim: var(--amber-dim); }
+.k10-risk--3 { --k10-risk-color: var(--accent); --k10-risk-dim: var(--accent-dim); }
+.k10-risk--4 { --k10-risk-color: var(--green); --k10-risk-dim: var(--green-dim); }
+.k10-risk-icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--k10-risk-dim);
+    color: var(--k10-risk-color);
+    font-size: 1.05rem;
+}
+.k10-risk-body { flex: 1; min-width: 0; }
+.k10-risk h4 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+.k10-risk p { font-size: 0.88rem; line-height: 1.55; }
+.k10-risk-pill {
+    flex-shrink: 0;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--k10-risk-dim);
+    border: 1px solid var(--k10-risk-color);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+/* ── Lagar som gäller samtidigt ── */
+.k10-laws {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-top: 1.6rem;
+}
+.k10-laws-label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+.k10-laws ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.k10-laws li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.k10-laws .k10-laws-more { border-style: dashed; color: var(--text-muted); }
+
+/* ── Tre lådor ── */
+.k10-box { border-top: 4px solid var(--k10-box-color); display: flex; flex-direction: column; }
+.k10-box--1 { --k10-box-color: var(--red); --k10-box-dim: var(--red-dim); }
+.k10-box--2 { --k10-box-color: var(--amber); --k10-box-dim: var(--amber-dim); }
+.k10-box--3 { --k10-box-color: var(--green); --k10-box-dim: var(--green-dim); }
+.k10-box-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.k10-box .k10-card-icon { margin-bottom: 0; background: var(--k10-box-dim); color: var(--k10-box-color); }
+.k10-box .k10-box-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+}
+.k10-box .k10-box-ex { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+.k10-rules {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+}
+.k10-rules li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+.k10-rules strong { color: var(--text); font-weight: 600; }
+.k10-rule-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+}
+.k10-rule-icon .k10-ico { stroke-width: 3; }
+.is-yes .k10-rule-icon { background: var(--green-dim); color: var(--green); }
+.is-maybe .k10-rule-icon { background: var(--amber-dim); color: var(--amber); }
+.is-no .k10-rule-icon { background: var(--red-dim); color: var(--red); }
+
+/* ── Listkort: aldrig / risker / grundregler ── */
+.k10-list-card { border-top: 4px solid var(--k10-list-color); }
+.k10-list-card--no { --k10-list-color: var(--red); --k10-list-dim: var(--red-dim); }
+.k10-list-card--risk { --k10-list-color: var(--amber); --k10-list-dim: var(--amber-dim); }
+.k10-list-card--ok { --k10-list-color: var(--green); --k10-list-dim: var(--green-dim); }
+.k10-list-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+.k10-list-card .k10-card-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    background: var(--k10-list-dim);
+    color: var(--k10-list-color);
+}
+.k10-list-card ul { display: grid; gap: 0.55rem; }
+.k10-list-card li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+.k10-list-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--k10-list-color);
+}
+
+/* ── Kontrollfråga ── */
+.k10-quiz {
+    max-width: 52rem;
+    min-width: 0;
+    margin-top: 3rem;
+    padding: 1.6rem;
+    border-radius: 16px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border-hover);
+}
+.k10-quiz legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 1.1rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+}
+.k10-quiz legend + * { clear: both; }
+.k10-quiz-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brand-light);
+}
+.k10-quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 3rem;
+    margin-top: 0.6rem;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color var(--transition-smooth), background var(--transition-smooth);
+}
+.k10-quiz-option:hover { border-color: var(--brand-bright); }
+.k10-quiz-option:focus-within { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+.k10-quiz-option input {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+    accent-color: var(--brand-bright);
+}
+.k10-quiz-option input:focus-visible { outline: none; }
+.k10-quiz-option.is-correct { border-color: var(--green); background: var(--green-dim); }
+.k10-quiz-option.is-wrong { border-color: var(--red); background: var(--red-dim); }
+/* Återkopplingen färgas i sin helhet: ljusröd vid fel svar, ljusgrön vid rätt.
+   Texten börjar alltid med "Rätt." eller "Inte riktigt.", så färgen är aldrig
+   ensam bärare av betydelsen. */
+.k10-quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: rgba(248, 113, 113, 0.16);
+    font-size: 0.95rem;
+    color: var(--text);
+}
+.k10-quiz-feedback strong { font-weight: 700; }
+.k10-quiz-feedback.is-correct { background: rgba(52, 211, 153, 0.18); }
+.k10-quiz-answer { margin-top: 1rem; font-size: 0.93rem; }
+.k10-quiz-answer summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--brand-light);
+    cursor: pointer;
+}
+.k10-quiz-answer p { color: var(--text); }
+.k10-js .k10-quiz-answer { display: none; }
+
+/* ── Föregående / nästa ── */
+.k10-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+.k10-pager--end { grid-template-columns: 1fr; justify-items: end; border-top: none; padding-top: 0; margin-top: 2rem; max-width: 52rem; }
+.k10-pager-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+    min-height: 4.2rem;
+    padding: 0.9rem 1.3rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-hover);
+    background: var(--bg-card);
+    color: var(--text);
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+.k10-pager-link .k10-ico { grid-row: 1 / span 2; width: 1.4rem; height: 1.4rem; }
+.k10-pager-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+}
+.k10-pager-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
+.k10-pager-prev { grid-template-columns: auto 1fr; }
+.k10-pager-prev .k10-ico { grid-column: 1; }
+.k10-pager-prev .k10-pager-kicker,
+.k10-pager-prev .k10-pager-title { grid-column: 2; }
+.k10-pager-next { text-align: right; }
+.k10-pager-next .k10-ico { grid-column: 2; }
+.k10-pager-next .k10-pager-kicker,
+.k10-pager-next .k10-pager-title { grid-column: 1; }
+.k10-pager-next {
+    background: linear-gradient(135deg, var(--brand), var(--brand-bright));
+    border-color: transparent;
+    color: #fff;
+}
+.k10-pager-next .k10-pager-kicker { color: #fff; }
+.k10-pager--end .k10-pager-link { min-width: min(100%, 20rem); }
+.k10-pager-link:hover,
+.k10-pager-link:focus-visible { transform: translateY(-2px); border-color: var(--brand-bright); }
+.k10-pager-next:hover,
+.k10-pager-next:focus-visible { box-shadow: var(--shadow-brand-hover); }
+
+/* ── Klart ── */
+.k10-done-hero {
+    position: relative;
+    padding: 4rem 0 4.5rem;
+    text-align: center;
+}
+.k10-done-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 45% 60% at 50% 35%, rgba(5, 85, 148, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+}
+.k10-done-hero .container { position: relative; }
+.k10-done-hero h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1.1rem; }
+.k10-done-hero .k10-lede { margin: 0 auto; }
+.k10-medal {
+    width: 5.5rem;
+    height: 5.5rem;
+    margin: 0 auto 1.4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--brand), var(--brand-bright));
+    color: #fff;
+    box-shadow: 0 0 0 8px var(--brand-dim);
+}
+.k10-medal .k10-ico { stroke-width: 1.6; }
+
+/* ── Responsivt ── */
+@media (max-width: 1080px) {
+    .k10-bar-crumb { display: none; }
+    /* h1 finns kvar för skärmläsare även när den inte får plats */
+    .k10-bar-head {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+    .k10-stepper { justify-content: space-between; }
+    .k10-stepper li { flex: 1 1 0; }
+    .k10-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+    .k10-hero-grid { grid-template-columns: 1fr; }
+    .k10-hero-visual { display: none; }
+    .k10-grid--3,
+    .k10-modes { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .k10 { --k10-bar-h: 3.4rem; }
+    .k10-bar-inner { padding: 0.3rem 0.75rem; }
+    /* Stegens namn får inte plats på små skärmar – numren räcker, och
+       kapitlets namn står i rubriken direkt under. */
+    .k10-step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+    .k10-grid--2,
+    .k10-limits { grid-template-columns: 1fr; }
+    .k10-mini { padding: 1.1rem; }
+    .k10-hero { padding: 2.5rem 0 3rem; }
+    .k10-band,
+    .k10-section { padding: 3rem 0; }
+    .k10-chapter { padding-top: 2.5rem; padding-bottom: 3.5rem; }
+    .k10-toc-item { flex-wrap: wrap; }
+    .k10-toc-time { width: 100%; padding-left: 3.5rem; }
+    .k10-analogy,
+    .k10-callout { flex-direction: column; gap: 1rem; }
+    .k10-risk { flex-wrap: wrap; }
+    .k10-risk-pill { margin-left: 3.7rem; }
+    .k10-pager { grid-template-columns: 1fr; }
+    .k10-pager-next { order: -1; }
+    .k10-quiz { padding: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .k10-js .k10-step.is-active { animation: none; }
+    .k10 * { transition: none !important; }
+}
+
+@media (forced-colors: active) {
+    .k10-stepper .is-current .k10-dot { border-width: 4px; }
+    .k10-quiz-option.is-correct,
+    .k10-quiz-option.is-wrong { border-width: 3px; }
+}
+
+@media print {
+    .k10-bar,
+    .k10-pager { display: none; }
+    .k10-js .k10-step { display: block; }
+}

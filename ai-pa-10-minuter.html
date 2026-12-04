@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI på 10 minuter - Eneo.ai</title>
+    <meta name="description" content="En kort, visuell introduktion till AI för dig som arbetar i offentlig sektor. Fem korta kapitel på cirka tio minuter – helt utan förkunskaper.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+    <meta property="og:title" content="AI på 10 minuter - Eneo.ai" />
+    <meta property="og:description" content="En kort, visuell introduktion till AI för dig som arbetar i offentlig sektor. Fem korta kapitel på cirka tio minuter – helt utan förkunskaper." />
+    <meta property="og:image" content="https://eneo.ai/public/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eneo AI" />
+    <meta property="og:url" content="https://eneo.ai/ai-pa-10-minuter.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eneo.ai" />
+    <meta property="og:locale" content="sv_SE" />
+
+    <!-- Analytics -->
+    <script defer src="https://analytics.eneo.ai/script.js" data-website-id="50c055f0-8d28-4e1e-9d62-0d12a7c5dd57"></script>
+
+    <!-- Typsnitt (självhostade, förladdade) -->
+    <link rel="preload" href="public/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="public/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css?v=1">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/v2-variables.css?v=4">
+    <link rel="stylesheet" href="css/v2-base.css?v=2">
+    <link rel="stylesheet" href="css/v2-components.css?v=2">
+    <link rel="stylesheet" href="css/v2-layout.css?v=3">
+    <link rel="stylesheet" href="css/pages/ai-pa-10-minuter.css?v=5">
+
+    <!-- Visar ett steg i taget när JavaScript finns (undviker att alla steg blinkar till) -->
+    <script>document.documentElement.classList.add('k10-js');</script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
+    <!-- NAV -->
+    <nav class="v2-nav" aria-label="Huvudmeny">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Eneo - till startsidan">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:30px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
+                    <path fill="#1a7ad4" d="M 107.5,-0.5 C 114.833,-0.5 122.167,-0.5 129.5,-0.5C 176.816,9.15707 202.149,38.1571 205.5,86.5C 203.389,125.423 184.389,152.257 148.5,167C 142.419,168.71 136.419,170.21 130.5,171.5C 123.5,171.5 116.5,171.5 109.5,171.5C 93.3852,168.947 78.7185,162.781 65.5,153C 57.3188,144.986 49.3188,136.819 41.5,128.5C 61.6527,107.847 81.9861,87.3471 102.5,67C 111.582,60.8816 121.249,59.8816 131.5,64C 144.46,73.9171 146.96,86.0837 139,100.5C 131.833,107.667 124.667,114.833 117.5,122C 138.893,122.044 151.726,111.544 156,90.5C 156.442,68.8872 146.275,55.0539 125.5,49C 112.803,46.9218 101.803,50.2552 92.5,59C 86.6667,64.8333 80.8333,70.6667 75,76.5C 63.5,65 52,53.5 40.5,42C 50.2305,31.5999 60.5639,21.9333 71.5,13C 82.7423,6.20074 94.7423,1.70074 107.5,-0.5 Z"/>
+                    <path class="logo-text" d="M 649.5,76.5 C 649.5,82.1667 649.5,87.8333 649.5,93.5C 640.846,129.635 617.846,147.135 580.5,146C 552.923,141.09 535.59,125.09 528.5,98C 514.833,97.6667 501.167,97.3333 487.5,97C 480.994,93.8341 478.494,88.6674 480,81.5C 480.979,78.3749 482.813,75.8749 485.5,74C 498.401,72.538 511.401,72.038 524.5,72.5C 521.764,64.5453 516.764,58.3786 509.5,54C 488.763,45.1354 472.596,50.3021 461,69.5C 453.601,90.9824 459.767,107.149 479.5,118C 492.365,122.56 504.198,120.727 515,112.5C 519.225,119.939 523.725,127.272 528.5,134.5C 511.022,146.856 492.022,149.689 471.5,143C 466.51,141.335 462.01,138.835 458,135.5C 457.502,138.817 457.335,142.15 457.5,145.5C 448.833,145.5 440.167,145.5 431.5,145.5C 431.667,123.497 431.5,101.497 431,79.5C 426.715,61.265 415.215,51.265 396.5,49.5C 377.785,51.265 366.285,61.265 362,79.5C 361.5,101.497 361.333,123.497 361.5,145.5C 352.833,145.5 344.167,145.5 335.5,145.5C 335.5,129.5 335.5,113.5 335.5,97.5C 322.163,97.6666 308.829,97.4999 295.5,97C 287.991,92.8092 285.824,86.6426 289,78.5C 290.663,76.0833 292.829,74.25 295.5,73C 307.829,72.5001 320.162,72.3335 332.5,72.5C 327.027,58.2227 316.527,50.556 301,49.5C 282.085,51.1142 270.419,61.1142 266,79.5C 264.719,101.205 274.553,114.705 295.5,120C 303.532,121.06 311.032,119.56 318,115.5C 318.667,124.833 318.667,134.167 318,143.5C 289.265,150.965 266.265,142.631 249,118.5C 233.274,88.8088 237.108,61.9755 260.5,38C 285.142,19.8768 310.476,18.8768 336.5,35C 340.981,38.3143 344.981,42.1476 348.5,46.5C 369.825,23.1077 395.158,17.6077 424.5,30C 432.127,34.3166 438.794,39.8166 444.5,46.5C 465.825,23.1077 491.158,17.6077 520.5,30C 528.127,34.3166 534.794,39.8166 540.5,46.5C 561.825,23.1077 587.158,17.6077 616.5,30C 634.762,40.3615 645.762,55.8615 649.5,76.5 Z M 583.5,49.5 C 610.442,49.9416 623.609,63.6083 623,90.5C 619.82,107.013 609.987,116.846 593.5,120C 572.335,120.831 559.169,110.998 554,90.5C 552.92,68.7752 562.753,55.1085 583.5,49.5 Z"/>
+                    <path fill="#1a7ad4" d="M -0.5,87.5 C -0.5,85.8333 -0.5,84.1667 -0.5,82.5C 10.1734,71.9931 21.0067,61.6598 32,51.5C 43.9725,62.3055 55.4725,73.6388 66.5,85.5C 55.5,97.1667 44.1667,108.5 32.5,119.5C 21.4793,108.812 10.4793,98.1453 -0.5,87.5 Z"/>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li><a href="om-eneo.html">Om</a></li>
+                <li><a href="anvandningsfall.html">Användningsfall</a></li>
+                <li><a href="utbildningar.html" class="nav-active">Utbildningar</a></li>
+                <li><a href="tidslinje.html">Historik</a></li>
+                <li><a href="samarbetsforum.html">Samarbete</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="versioner.html">Versioner</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="nyheter.html">Nyheter</a></li>
+                <li><a href="vanliga-fragor.html">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" onclick="Eneo.toggleTheme()" aria-label="Byt tema">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Meny" onclick="Eneo.toggleMobileMenu()">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-nav" class="mobile-nav">
+            <a href="om-eneo.html">Om</a>
+            <a href="anvandningsfall.html">Användningsfall</a>
+            <a href="utbildningar.html">Utbildningar</a>
+            <a href="tidslinje.html">Historik</a>
+            <a href="samarbetsforum.html">Samarbete</a>
+            <a href="docs.html">Docs</a>
+            <a href="versioner.html">Versioner</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="nyheter.html">Nyheter</a>
+            <a href="vanliga-fragor.html">FAQ</a>
+        </div>
+    </nav>
+
+    <!-- Ikoner (sprite). Används via <use>, färg ärvs med currentColor. -->
+    <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="k10-i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="k10-i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 14l.8 1.9 1.9.8-1.9.8L19 19.4l-.8-1.9-1.9-.8 1.9-.8z"/><path d="M5 16l.6 1.5 1.5.6-1.5.6L5 20.2l-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+        <symbol id="k10-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+        <symbol id="k10-i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+        <symbol id="k10-i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+        <symbol id="k10-i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+        <symbol id="k10-i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+        <symbol id="k10-i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+        <symbol id="k10-i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="k10-i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></symbol>
+        <symbol id="k10-i-car" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+        <symbol id="k10-i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.5 1 2.3v1h6v-1c0-.8.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+        <symbol id="k10-i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+        <symbol id="k10-i-scale" viewBox="0 0 24 24"><path d="M16 16l3-8 3 8c-.8 1-1.8 1.5-3 1.5s-2.2-.5-3-1.5z"/><path d="M2 16l3-8 3 8c-.8 1-1.8 1.5-3 1.5s-2.2-.5-3-1.5z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+        <symbol id="k10-i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+        <symbol id="k10-i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+        <symbol id="k10-i-thumb" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></symbol>
+        <symbol id="k10-i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="8" y1="8" x2="8.01" y2="8"/><line x1="16" y1="8" x2="16.01" y2="8"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></symbol>
+        <symbol id="k10-i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="k10-i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+        <symbol id="k10-i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+        <symbol id="k10-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></symbol>
+        <symbol id="k10-i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="k10-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+        <symbol id="k10-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+        <symbol id="k10-i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+        <symbol id="k10-i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+        <symbol id="k10-i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="k10-i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+        <symbol id="k10-i-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+        <symbol id="k10-i-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+        <symbol id="k10-i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+        <symbol id="k10-i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="k10-i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 22 12 19 17 22 15.79 13.88"/></symbol>
+    </svg>
+
+    <main id="main-content" class="k10">
+
+        <!-- Kapitelnavigering: följer med när man läser -->
+        <nav class="k10-bar" aria-label="Kapitel i snabbkursen">
+            <div class="k10-bar-inner">
+                <div class="k10-bar-head"><p class="k10-bar-crumb"><a href="utbildningar.html">Utbildningar</a><span aria-hidden="true"> /</span></p><h1 class="k10-bar-title">AI på 10 minuter</h1></div>
+                <ol class="k10-stepper" id="k10-stepper">
+                    <li class="is-current"><a href="#start" aria-current="step"><span class="k10-dot" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-play"/></svg></span><span class="k10-step-label">Start</span></a></li>
+                    <li><a href="#kapitel-1"><span class="k10-dot" aria-hidden="true">1</span><span class="k10-step-label"><span class="sr-only">Kapitel 1: </span>Vad är AI?</span></a></li>
+                    <li><a href="#kapitel-2"><span class="k10-dot" aria-hidden="true">2</span><span class="k10-step-label"><span class="sr-only">Kapitel 2: </span>Vad AI kan</span></a></li>
+                    <li><a href="#kapitel-3"><span class="k10-dot" aria-hidden="true">3</span><span class="k10-step-label"><span class="sr-only">Kapitel 3: </span>Begränsningar</span></a></li>
+                    <li><a href="#kapitel-4"><span class="k10-dot" aria-hidden="true">4</span><span class="k10-step-label"><span class="sr-only">Kapitel 4: </span>Lagen</span></a></li>
+                    <li><a href="#kapitel-5"><span class="k10-dot" aria-hidden="true">5</span><span class="k10-step-label"><span class="sr-only">Kapitel 5: </span>Säkerhet</span></a></li>
+                    <li><a href="#klart"><span class="k10-dot" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span class="k10-step-label">Klart</span></a></li>
+                </ol>
+            </div>
+        </nav>
+
+        <!-- ═══════════ START ═══════════ -->
+        <section class="k10-step is-active" id="start" aria-labelledby="start-title">
+            <div class="k10-hero">
+                <div class="container k10-hero-grid">
+                    <div>
+                        <span class="label">Snabbkurs</span>
+                        <h2 id="start-title" class="k10-step-title k10-hero-title">Grunderna i AI – på <em>10 minuter</em></h2>
+                        <p class="k10-lede">En kort, visuell introduktion till AI för dig som arbetar i offentlig sektor. <strong>Du behöver inga förkunskaper</strong> och du behöver inte vara teknisk.</p>
+                        <ul class="k10-stats" aria-label="Utbildningens omfattning">
+                            <li><span class="k10-stat-num">~10</span><span class="k10-stat-label">minuter</span></li>
+                            <li><span class="k10-stat-num">5</span><span class="k10-stat-label">kapitel</span></li>
+                            <li><span class="k10-stat-num">0</span><span class="k10-stat-label">förkunskaper</span></li>
+                        </ul>
+                        <div class="k10-hero-actions">
+                            <a href="#kapitel-1" class="btn btn-primary k10-btn"><span>Starta utbildningen</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                        </div>
+                        <ul class="k10-checks">
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>Ingen registrering</li>
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>Pausa när du vill</li>
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>En kontrollfråga per kapitel</li>
+                        </ul>
+                    </div>
+
+                    <div class="k10-hero-visual" aria-hidden="true">
+                        <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="k10-v-halo" cx="160" cy="160" r="150"/>
+                            <circle class="k10-v-track" cx="160" cy="160" r="112"/>
+                            <circle class="k10-v-arc" cx="160" cy="160" r="112" transform="rotate(-90 160 160)"/>
+                            <circle class="k10-v-face" cx="160" cy="160" r="64"/>
+                            <g class="k10-v-ticks">
+                                <line x1="160" y1="104" x2="160" y2="112"/><line x1="216" y1="160" x2="208" y2="160"/>
+                                <line x1="160" y1="216" x2="160" y2="208"/><line x1="104" y1="160" x2="112" y2="160"/>
+                            </g>
+                            <line class="k10-v-hand" x1="160" y1="160" x2="160" y2="118"/>
+                            <line class="k10-v-hand k10-v-hand--short" x1="160" y1="160" x2="130" y2="140"/>
+                            <circle class="k10-v-hub" cx="160" cy="160" r="5"/>
+                            <text class="k10-v-min" x="160" y="196" text-anchor="middle">10 min</text>
+                            <g class="k10-v-nodes">
+                                <circle cx="160" cy="48" r="17"/><text x="160" y="53.5" text-anchor="middle">1</text>
+                                <circle cx="266.5" cy="125.4" r="17"/><text x="266.5" y="130.9" text-anchor="middle">2</text>
+                                <circle cx="225.8" cy="250.6" r="17"/><text x="225.8" y="256.1" text-anchor="middle">3</text>
+                                <circle cx="94.2" cy="250.6" r="17"/><text x="94.2" y="256.1" text-anchor="middle">4</text>
+                                <circle cx="53.5" cy="125.4" r="17"/><text x="53.5" y="130.9" text-anchor="middle">5</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="k10-band">
+                <div class="container">
+                    <span class="label">Vad du tar med dig</span>
+                    <h2>Tre saker du kan efter tio minuter</h2>
+                    <p class="k10-sub">Det här är ingen teoretisk översikt. När du är klar har du grunden för att börja använda AI på riktigt – i din vardag och i din verksamhet.</p>
+                    <div class="k10-grid k10-grid--3">
+                        <article class="k10-card">
+                            <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-info"/></svg></div>
+                            <h3>Förklara vad AI är – utan att gissa</h3>
+                            <p>Du kan beskriva i vardagsspråk vad AI faktiskt är, vad den klarar och vad den inte klarar. Helt utan modeord.</p>
+                        </article>
+                        <article class="k10-card">
+                            <div class="k10-card-icon k10-tone-accent" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-grid"/></svg></div>
+                            <h3>Välja rätt verktyg för rätt uppgift</h3>
+                            <p>Du vet skillnaden mellan publika tjänster, avtalade verktyg och en säker miljö som organisationen själv kontrollerar – och vad du får mata in var.</p>
+                        </article>
+                        <article class="k10-card">
+                            <div class="k10-card-icon k10-tone-green" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-shield"/></svg></div>
+                            <h3>Arbeta tryggt – inom lagens ramar</h3>
+                            <p>Du känner till vad lagen säger om AI, vilka risker som är relevanta för dig och vem du vänder dig till när du är osäker.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="k10-section">
+                <div class="container">
+                    <span class="label">Resan i fem kapitel</span>
+                    <h2>Det här går vi igenom</h2>
+                    <p class="k10-sub">Fem korta kapitel som bygger på varandra. Du kan hoppa mellan kapitlen i raden högst upp, och varje kapitel har sin egen adress så att du kan komma tillbaka dit du var.</p>
+                    <ol class="k10-toc">
+                        <li>
+                            <a href="#kapitel-1" class="k10-toc-item">
+                                <span class="k10-toc-num" aria-hidden="true">1</span>
+                                <span class="k10-toc-body"><span class="k10-toc-title">Vad är AI?</span><span class="k10-toc-text">En kort definition i vardagsspråk – vad AI är, vad den inte är och hur du känner igen den i din vardag.</span></span>
+                                <span class="k10-toc-time">ca 2 min</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#kapitel-2" class="k10-toc-item">
+                                <span class="k10-toc-num" aria-hidden="true">2</span>
+                                <span class="k10-toc-body"><span class="k10-toc-title">Vad kan AI göra?</span><span class="k10-toc-text">Sex grundförmågor och tre sätt att ha dem inkopplade – så ser du var AI passar in i din verksamhet.</span></span>
+                                <span class="k10-toc-time">ca 2 min</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#kapitel-3" class="k10-toc-item">
+                                <span class="k10-toc-num" aria-hidden="true">3</span>
+                                <span class="k10-toc-body"><span class="k10-toc-title">Vad kan AI inte?</span><span class="k10-toc-text">Åtta saker AI brister i. Inte för att skrämma, utan för att du ska veta när du ska tveka.</span></span>
+                                <span class="k10-toc-time">ca 2 min</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#kapitel-4" class="k10-toc-item">
+                                <span class="k10-toc-num" aria-hidden="true">4</span>
+                                <span class="k10-toc-body"><span class="k10-toc-title">Vad säger lagen?</span><span class="k10-toc-text">EU:s AI-förordning förklarad: fyra risknivåer och vad som krävs av offentlig sektor.</span></span>
+                                <span class="k10-toc-time">ca 2 min</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#kapitel-5" class="k10-toc-item">
+                                <span class="k10-toc-num" aria-hidden="true">5</span>
+                                <span class="k10-toc-body"><span class="k10-toc-title">Säkerhet och integritet</span><span class="k10-toc-text">Flera lagar gäller samtidigt. Tre kategorier av verktyg – och vad du får mata in i vart och ett.</span></span>
+                                <span class="k10-toc-time">ca 2 min</span>
+                            </a>
+                        </li>
+                    </ol>
+                    <nav class="k10-pager k10-pager--end" aria-label="Nästa steg">
+                        <a href="#kapitel-1" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Börja med kapitel 1</span><span class="k10-pager-title">Vad är AI?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ KAPITEL 1 ═══════════ -->
+        <section class="k10-step" id="kapitel-1" aria-labelledby="k1-title">
+            <div class="container k10-chapter">
+                <header class="k10-chapter-head">
+                    <p class="k10-marker"><span class="k10-marker-num" aria-hidden="true">1</span>Kapitel 1 av 5 <span class="k10-marker-time">· ca 2 min</span></p>
+                    <h2 id="k1-title" class="k10-step-title">Vad är AI, <em>egentligen</em>?</h2>
+                </header>
+
+                <div class="k10-short">
+                    <p class="k10-short-label">Kort sagt</p>
+                    <p>AI är ett samlingsnamn för flera olika tekniker som har en sak gemensamt: de löser uppgifter som tidigare krävde mänskligt omdöme. För att använda dem klokt behöver du inte veta <em>hur</em> de fungerar tekniskt – du behöver veta hur de <em>uppför sig</em>: vad de är bra på, var de brister och när du behöver granska.</p>
+                </div>
+
+                <h3 class="k10-h3">AI är inte en sak</h3>
+                <p class="k10-sub">När någon säger ”AI” i dag menar de oftast ett chattverktyg. Men AI finns redan på många fler ställen i din vardag, ofta utan att du tänker på det:</p>
+                <div class="k10-grid k10-grid--4">
+                    <article class="k10-mini">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-type"/></svg></div>
+                        <h4>Stavningskontrollen</h4>
+                        <p>Som föreslår rätt ord när du skriver fel.</p>
+                    </article>
+                    <article class="k10-mini">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-camera"/></svg></div>
+                        <h4>Kameran</h4>
+                        <p>Som hittar ansikten på fotot.</p>
+                    </article>
+                    <article class="k10-mini">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-pin"/></svg></div>
+                        <h4>Kartan</h4>
+                        <p>Som räknar ut snabbaste vägen hem.</p>
+                    </article>
+                    <article class="k10-mini">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-mail"/></svg></div>
+                        <h4>Skräppostfiltret</h4>
+                        <p>Som sorterar bort oönskad e-post.</p>
+                    </article>
+                </div>
+                <p class="k10-body">Det är olika tekniker, byggda för olika saker, men vi kallar dem alla för AI. Det är ungefär som att säga <em>”fordon”</em> – det rymmer allt från cyklar till lastbilar, och du väljer olika beroende på uppgiften.</p>
+
+                <h3 class="k10-h3">Vad de har gemensamt</h3>
+                <p class="k10-sub">Trots skillnaderna delar AI-system tre egenskaper som du behöver känna till:</p>
+                <ol class="k10-traits">
+                    <li>
+                        <span class="k10-trait-num" aria-hidden="true">1</span>
+                        <div>
+                            <h4>De är duktiga på mönster, inte på sanning</h4>
+                            <p>AI hittar samband i enorma datamängder och använder dem för att gissa vad som passar bäst. Oftast träffar den rätt. Men den vet inte <em>varför</em> något stämmer – bara att det brukar göra det.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="k10-trait-num" aria-hidden="true">2</span>
+                        <div>
+                            <h4>De vet inget om just din situation</h4>
+                            <p>En AI som tränats på stora delar av internet vet en del om offentlig verksamhet i allmänhet. Den vet inget om <em>din</em> förvaltning, era invånare eller era rutiner – om du inte berättar det. Din yrkeserfarenhet är fortfarande det som gör svaret användbart.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="k10-trait-num" aria-hidden="true">3</span>
+                        <div>
+                            <h4>De låter lika säkra när de har fel</h4>
+                            <p>AI uttrycker sig självsäkert oavsett om svaret är korrekt. Den varnar inte när den är osäker. Det är ditt jobb att granska – särskilt namn, siffror, regler och allt som ska gå vidare till någon annan.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <h3 class="k10-h3">Vad det betyder i praktiken</h3>
+                <aside class="k10-analogy" aria-label="Liknelse: att köra bil">
+                    <div class="k10-analogy-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-car"/></svg></div>
+                    <div>
+                        <p>Du behöver inte förstå hur en bil fungerar för att köra den säkert – men du behöver veta att den har bromsar, att den glider på halt underlag och att du har ansvar för det som händer bakom ratten. Samma sak gäller AI.</p>
+                        <p><strong>Du behöver inte veta hur den är byggd.</strong> Du behöver veta vad den är bra på, var den brister och att du är den som ansvarar för det den producerar i ditt namn.</p>
+                    </div>
+                </aside>
+
+                <div class="k10-tip">
+                    <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
+                    <p><strong>Tips:</strong> Bästa sättet att lära sig AI är att använda den. Börja med uppgifter där det är okej att svaret blir lite fel – utkast till mejl, förslag på rubriker, sammanfattningar för eget bruk. Du lär dig snabbt var den är vass och var den behöver dig.</p>
+                </div>
+
+                <fieldset class="k10-quiz" data-quiz>
+                    <legend><span class="k10-quiz-label">Testa dig själv</span>AI:n svarar snabbt och låter helt säker på sin sak. Kan du lita på att svaret stämmer?</legend>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-feedback="Inte riktigt. AI låter lika säker när den har fel, så tonen säger ingenting om svaret."><span>Ja – låter den säker så stämmer det</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-correct data-feedback="Rätt. AI varnar inte när den är osäker. Det är du som granskar."><span>Nej – den låter lika säker när den har fel, så jag behöver granska</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-1" data-feedback="Inte riktigt. Ett långt svar kan vara lika fel som ett kort. Det är du som behöver granska."><span>Ja – om svaret är långt och utförligt</span></label>
+                    <p class="k10-quiz-feedback" role="status" hidden></p>
+                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Nej – AI låter lika säker när den har fel, så du behöver granska.</p></details>
+                </fieldset>
+
+
+                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                    <a href="#start" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Tillbaka</span><span class="k10-pager-title">Start</span></a>
+                    <a href="#kapitel-2" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad kan AI göra?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ═══════════ KAPITEL 2 ═══════════ -->
+        <section class="k10-step" id="kapitel-2" aria-labelledby="k2-title">
+            <div class="container k10-chapter">
+                <header class="k10-chapter-head">
+                    <p class="k10-marker"><span class="k10-marker-num" aria-hidden="true">2</span>Kapitel 2 av 5 <span class="k10-marker-time">· ca 2 min</span></p>
+                    <h2 id="k2-title" class="k10-step-title">Sex <em>förmågor</em> – och tre sätt att ha dem inkopplade</h2>
+                </header>
+
+                <div class="k10-short">
+                    <p class="k10-short-label">Kort sagt</p>
+                    <p>AI är mycket mer än en chatt. För att se var AI passar in i din verksamhet hjälper det att skilja på <em>vad</em> tekniken gör och <em>hur</em> den är inkopplad. Här går vi igenom sex grundläggande förmågor och tre sätt de kan användas på.</p>
+                </div>
+
+                <h3 class="k10-h3">Sex förmågor – vad tekniken gör</h3>
+                <p class="k10-sub">Nästan allt AI gör går att sortera in i en av dessa sex grundförmågor, eller i en kombination av dem:</p>
+                <div class="k10-grid k10-grid--3">
+                    <article class="k10-card k10-card--row">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-eye"/></svg></div>
+                        <h4>Uppfatta</h4>
+                        <p>Omvandla rådata till struktur: taligenkänning, bildigenkänning, texttolkning av skannade dokument. Här börjar nästan alla AI-flöden.</p>
+                    </article>
+                    <article class="k10-card k10-card--row">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-sparkles"/></svg></div>
+                        <h4>Generera</h4>
+                        <p>Producera nytt innehåll: text, bild, kod, ljud. Det de flesta tänker på som ”AI” i dag – men bara en av sex.</p>
+                    </article>
+                    <article class="k10-card k10-card--row">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-search"/></svg></div>
+                        <h4>Tolka och analysera</h4>
+                        <p>Hitta mönster, sammanfatta, klassificera och plocka ut mening ur befintlig information. Resultatet är <em>insikt</em> om något, inte ett nytt verk.</p>
+                    </article>
+                    <article class="k10-card k10-card--row">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-trending"/></svg></div>
+                        <h4>Förutsäga</h4>
+                        <p>Uppskatta värden eller sannolikheter för något okänt, oftast i framtiden: efterfrågan, risk, utfall, underhållsbehov.</p>
+                    </article>
+                    <article class="k10-card k10-card--row">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-sliders"/></svg></div>
+                        <h4>Optimera och besluta</h4>
+                        <p>Välja den bästa kombinationen utifrån mål och begränsningar: schemaläggning, ruttplanering, resursfördelning. Central i offentlig sektor.</p>
+                    </article>
+                    <article class="k10-card k10-card--row">
+                        <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-branch"/></svg></div>
+                        <h4>Resonera och planera</h4>
+                        <p>Bryta ner ett mål i delsteg och kombinera de andra förmågorna mot ett uppdrag. Det är den här förmågan som gör AI-agenter möjliga.</p>
+                    </article>
+                </div>
+
+                <h3 class="k10-h3">Tre driftsmönster – hur den är inkopplad</h3>
+                <p class="k10-sub">Oavsett vilken förmåga som används kan AI:n vara inkopplad på tre sätt. Ju längre åt höger, desto mer agerar den på egen hand:</p>
+                <div class="k10-spectrum">
+                    <div class="k10-spectrum-scale" aria-hidden="true">
+                        <span>Människan styr</span>
+                        <span class="k10-spectrum-line"></span>
+                        <span>AI:n agerar själv</span>
+                    </div>
+                    <ol class="k10-modes">
+                        <li class="k10-mode k10-mode--1">
+                            <h4>Assisterande</h4>
+                            <p>Människan sitter i förarsätet. AI:n föreslår eller utför på begäran.</p>
+                            <p class="k10-mode-ex"><strong>Exempel:</strong> du ber en AI-assistent skriva ett utkast.</p>
+                        </li>
+                        <li class="k10-mode k10-mode--2">
+                            <h4>Inbäddad</h4>
+                            <p>AI:n sitter osynligt i ett verktyg och påverkar vad du ser eller kan göra.</p>
+                            <p class="k10-mode-ex"><strong>Exempel:</strong> sökrankning, stavningsförslag, prioritering i ett ärendesystem.</p>
+                        </li>
+                        <li class="k10-mode k10-mode--3">
+                            <h4>Autonom</h4>
+                            <p>AI:n agerar i flödet utan att en människa godkänner varje steg. Hit hör AI-agenter – det som ofta kallas <em>agentisk AI</em>.</p>
+                            <p class="k10-mode-ex"><strong>Exempel:</strong> en AI-agent som själv planerar och utför en uppgift i flera steg, en chattbot som löser ärenden själv.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="k10-tip">
+                    <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
+                    <p><strong>Tips:</strong> När du står inför en uppgift – fråga dig <em>vilken förmåga</em> som behövs och <em>hur självständigt</em> AI:n ska agera. Då ser du snabbt både var AI passar in och hur mycket kontroll du behöver behålla.</p>
+                </div>
+
+                <fieldset class="k10-quiz" data-quiz>
+                    <legend><span class="k10-quiz-label">Testa dig själv</span>Du ber en AI-assistent skriva ett utkast till ett mejl, som du sedan läser igenom och ändrar i. Vilket driftsmönster är det?</legend>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-correct data-feedback="Rätt. Du sitter i förarsätet och AI:n gör något först när du ber om det."><span>Assisterande – jag ber om hjälp och bestämmer själv</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-feedback="Inte riktigt. Här har du själv bett om hjälpen och ser vad AI:n gör – det är assisterande."><span>Inbäddad – AI:n arbetar osynligt inne i ett verktyg</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-2" data-feedback="Inte riktigt. Du läser och ändrar själv innan något skickas – det är assisterande."><span>Autonom – AI:n agerar helt på egen hand</span></label>
+                    <p class="k10-quiz-feedback" role="status" hidden></p>
+                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Assisterande – du ber om hjälp och bestämmer själv.</p></details>
+                </fieldset>
+
+
+                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                    <a href="#kapitel-1" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad är AI?</span></a>
+                    <a href="#kapitel-3" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad kan AI inte?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ═══════════ KAPITEL 3 ═══════════ -->
+        <section class="k10-step" id="kapitel-3" aria-labelledby="k3-title">
+            <div class="container k10-chapter">
+                <header class="k10-chapter-head">
+                    <p class="k10-marker"><span class="k10-marker-num" aria-hidden="true">3</span>Kapitel 3 av 5 <span class="k10-marker-time">· ca 2 min</span></p>
+                    <h2 id="k3-title" class="k10-step-title">Åtta saker AI <em>brister</em> i</h2>
+                </header>
+
+                <div class="k10-short">
+                    <p class="k10-short-label">Kort sagt</p>
+                    <p>Lika viktigt som att veta vad AI är bra på är att veta var den brister. Ett trovärdigt svar är inte alltid ett <em>korrekt</em> svar – och AI kan låta säker även när den har fel.</p>
+                </div>
+
+                <div class="k10-grid k10-grid--4 k10-limits">
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-alert"/></svg></div>
+                        <h3>Hallucinationer</h3>
+                        <p>AI kan hitta på svar som låter rimliga men är fel. Källor som inte finns. Citat som aldrig sagts.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-scale"/></svg></div>
+                        <h3>Bias</h3>
+                        <p>Träningsdatan speglar vår värld, inklusive fördomar. Modellen kan återskapa ojämlikheter utan att märka det.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-box"/></svg></div>
+                        <h3>Svart låda</h3>
+                        <p>Det går sällan att förklara <em>varför</em> modellen svarade just så. Resonemanget går inte alltid att spåra.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-hourglass"/></svg></div>
+                        <h3>Kunskapsgräns</h3>
+                        <p>Modellen kan bara det den tränats på, fram till ett visst datum. Den vet inte vad som hände i går.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-thumb"/></svg></div>
+                        <h3>Inställsamhet</h3>
+                        <p>AI tenderar att hålla med. Den bekräftar hellre än ifrågasätter, även när du har fel. Be om motargument, inte bara svar.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-dice"/></svg></div>
+                        <h3>Olika svar varje gång</h3>
+                        <p>Samma fråga kan ge olika svar. Resultatet går inte alltid att återskapa – viktigt att veta i ett ärendeflöde.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-users"/></svg></div>
+                        <h3>Övertro</h3>
+                        <p>Risken ligger inte bara hos AI:n, utan i att vi människor litar för mycket på den. Granska alltid viktiga svar.</p>
+                    </article>
+                    <article class="k10-limit">
+                        <div class="k10-card-icon k10-tone-amber" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-lock"/></svg></div>
+                        <h3>Datasekretess</h3>
+                        <p>Det du skriver till en AI kan sparas eller användas för träning. Skriv aldrig känslig information i publika tjänster.</p>
+                    </article>
+                </div>
+
+                <div class="k10-tip">
+                    <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
+                    <p><strong>Tips:</strong> Använd aldrig AI som <em>källa</em>. Använd den som ett bollplank – och kontrollera fakta i ett pålitligt original.</p>
+                </div>
+
+                <fieldset class="k10-quiz" data-quiz>
+                    <legend><span class="k10-quiz-label">Testa dig själv</span>AI:n hänvisar till en rapport som källa. Vad gör du innan du använder den?</legend>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-feedback="Inte riktigt. AI kan hitta på källor som ser helt trovärdiga ut men inte finns."><span>Använder den direkt – AI hittar inte på källor</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-correct data-feedback="Rätt. Kontrollera alltid i originalet att källan finns och säger det AI:n påstår."><span>Letar upp rapporten och kontrollerar att den finns</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-3" data-feedback="Inte riktigt. Påhittade källor har ofta trovärdiga namn. Leta upp originalet."><span>Använder den om rapporten har ett trovärdigt namn</span></label>
+                    <p class="k10-quiz-feedback" role="status" hidden></p>
+                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Leta upp rapporten och kontrollera att den finns. AI kan hitta på källor som ser trovärdiga ut.</p></details>
+                </fieldset>
+
+
+                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                    <a href="#kapitel-2" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad kan AI göra?</span></a>
+                    <a href="#kapitel-4" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Vad säger lagen?</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ═══════════ KAPITEL 4 ═══════════ -->
+        <section class="k10-step" id="kapitel-4" aria-labelledby="k4-title">
+            <div class="container k10-chapter">
+                <header class="k10-chapter-head">
+                    <p class="k10-marker"><span class="k10-marker-num" aria-hidden="true">4</span>Kapitel 4 av 5 <span class="k10-marker-time">· ca 2 min</span></p>
+                    <h2 id="k4-title" class="k10-step-title">AI-förordningen – <em>regelverket</em> vi alla förhåller oss till</h2>
+                </header>
+
+                <div class="k10-short">
+                    <p class="k10-short-label">Kort sagt</p>
+                    <p>EU:s AI-förordning (AI Act) är världens första heltäckande AI-lagstiftning. Den klassar AI-system efter risk och ställer särskilda krav på offentliga aktörer.</p>
+                </div>
+
+                <div class="k10-grid k10-grid--2">
+                    <article class="k10-card">
+                        <p class="k10-card-kicker">EU · trädde i kraft 2024</p>
+                        <h3>Vad är AI-förordningen?</h3>
+                        <p>Ett gemensamt EU-regelverk för hur AI får utvecklas, säljas och användas inom unionen. Reglerna börjar gälla stegvis under flera år och omfattar alla – företag, myndigheter, kommuner och regioner.</p>
+                    </article>
+                    <article class="k10-card">
+                        <p class="k10-card-kicker">Som offentlig aktör</p>
+                        <h3>Krav som rör er</h3>
+                        <ul class="k10-ticks">
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>Medarbetare som använder AI ska ha tillräcklig kunskap</li>
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>AI-system med hög risk ska registreras</li>
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>Mänsklig kontroll över beslut som påverkar invånare</li>
+                            <li><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-check"/></svg>Öppenhet när invånare möter AI</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <h3 class="k10-h3">Fyra risknivåer – så klassas AI-system</h3>
+                <p class="k10-sub">Förordningen sorterar all AI i fyra nivåer efter risken för människor och samhälle. Ju högre risk, desto högre krav – och de flesta system hamnar längst ner.</p>
+                <ol class="k10-pyramid">
+                    <li class="k10-risk k10-risk--1">
+                        <span class="k10-risk-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-ban"/></svg></span>
+                        <div class="k10-risk-body">
+                            <h4>Oacceptabel risk</h4>
+                            <p>Social poängsättning, manipulativ AI riktad mot sårbara grupper, viss biometrisk övervakning i realtid.</p>
+                        </div>
+                        <span class="k10-risk-pill">Förbjudet</span>
+                    </li>
+                    <li class="k10-risk k10-risk--2">
+                        <span class="k10-risk-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-alert"/></svg></span>
+                        <div class="k10-risk-body">
+                            <h4>Hög risk</h4>
+                            <p>AI som påverkar människors rättigheter, säkerhet eller tillgång till tjänster – till exempel inom utbildning, anställning, bidragsbeslut och brottsbekämpning.</p>
+                        </div>
+                        <span class="k10-risk-pill">Strikta krav</span>
+                    </li>
+                    <li class="k10-risk k10-risk--3">
+                        <span class="k10-risk-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-info"/></svg></span>
+                        <div class="k10-risk-body">
+                            <h4>Begränsad risk</h4>
+                            <p>Chattbotar och AI som genererar innehåll. Här gäller krav på öppenhet – invånaren ska veta att hen pratar med en AI.</p>
+                        </div>
+                        <span class="k10-risk-pill">Öppenhet</span>
+                    </li>
+                    <li class="k10-risk k10-risk--4">
+                        <span class="k10-risk-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span>
+                        <div class="k10-risk-body">
+                            <h4>Minimal risk</h4>
+                            <p>De flesta vardagliga AI-tjänster – sökning, rekommendationer, sammanfattning, översättning. Här gäller god sed och organisationens egna riktlinjer.</p>
+                        </div>
+                        <span class="k10-risk-pill">Frihet under ansvar</span>
+                    </li>
+                </ol>
+
+                <aside class="k10-callout" aria-labelledby="k4-callout">
+                    <div class="k10-callout-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-shield"/></svg></div>
+                    <div>
+                        <h3 id="k4-callout">Kan det ni planerar vara hög risk? Bedöm innan ni börjar.</h3>
+                        <p>Ska ni bygga, upphandla eller införa AI som påverkar enskilda människor behöver ni ta reda på vilken risknivå det handlar om <em>innan</em> ni går vidare. Ta hjälp av era jurister, ert dataskyddsombud och den som ansvarar för informationssäkerhet – och fråga efter organisationens egna riktlinjer för AI.</p>
+                    </div>
+                </aside>
+
+                <fieldset class="k10-quiz" data-quiz>
+                    <legend><span class="k10-quiz-label">Testa dig själv</span>En kommun har en chattbot som svarar på invånarnas frågor. Vad måste invånaren få veta?</legend>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-correct data-feedback="Rätt. Chattbotar räknas som begränsad risk, och då gäller krav på öppenhet."><span>Att hen pratar med en AI</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-feedback="Inte riktigt. AI-förordningen kräver öppenhet: invånaren ska få veta att det är en AI."><span>Ingenting – det spelar ingen roll vem som svarar</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-4" data-feedback="Inte riktigt. Kravet handlar om att invånaren ska få veta att det är en AI som svarar."><span>Vilket företag som har byggt chattboten</span></label>
+                    <p class="k10-quiz-feedback" role="status" hidden></p>
+                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>Att hen pratar med en AI. Chattbotar räknas som begränsad risk, och då gäller krav på öppenhet.</p></details>
+                </fieldset>
+
+
+                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                    <a href="#kapitel-3" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad kan AI inte?</span></a>
+                    <a href="#kapitel-5" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Nästa kapitel</span><span class="k10-pager-title">Säkerhet och integritet</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ═══════════ KAPITEL 5 ═══════════ -->
+        <section class="k10-step" id="kapitel-5" aria-labelledby="k5-title">
+            <div class="container k10-chapter">
+                <header class="k10-chapter-head">
+                    <p class="k10-marker"><span class="k10-marker-num" aria-hidden="true">5</span>Kapitel 5 av 5 <span class="k10-marker-time">· ca 2 min</span></p>
+                    <h2 id="k5-title" class="k10-step-title">Säker AI-användning – flera lagar och <em>rätt verktyg</em></h2>
+                </header>
+
+                <div class="k10-short">
+                    <p class="k10-short-label">Kort sagt</p>
+                    <p>AI-förordningen är inte den enda lagen som gäller när du använder AI. <strong>Alla AI-verktyg är inte gjorda för all typ av användning</strong> – och det är inte verktyget som avgör vad du får mata in, det är lagen.</p>
+                </div>
+
+                <div class="k10-laws" role="group" aria-label="Lagar som kan gälla samtidigt vid AI-användning">
+                    <span class="k10-laws-label">Gäller samtidigt:</span>
+                    <ul>
+                        <li>AI-förordningen</li>
+                        <li>Dataskyddsförordningen (GDPR)</li>
+                        <li>Offentlighets- och sekretesslagen</li>
+                        <li>Förvaltningslagen</li>
+                        <li>Arkivlagen</li>
+                        <li class="k10-laws-more">+ lagar för just er verksamhet</li>
+                    </ul>
+                </div>
+
+                <h3 class="k10-h3">Tre lådor att hålla isär</h3>
+                <p class="k10-sub">AI-verktyg kan grovt sorteras i tre kategorier. Varje låda har sin egen logik för vad som händer med det du skriver in – och därför olika regler för vad du får mata in.</p>
+                <div class="k10-grid k10-grid--3 k10-boxes">
+                    <article class="k10-box k10-box--1">
+                        <div class="k10-box-head">
+                            <div class="k10-card-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-globe"/></svg></div>
+                            <p class="k10-box-num">Låda 1</p>
+                        </div>
+                        <h4>Publika AI-verktyg</h4>
+                        <p class="k10-box-ex">Fritt tillgängliga chattjänster på nätet</p>
+                        <p>Användbara för publikt material och idéarbete – men det du skriver in kan användas av leverantören.</p>
+                        <ul class="k10-rules" aria-label="Vad du får mata in">
+                            <li class="is-yes"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span><strong>Publikt material</strong> – ja</span></li>
+                            <li class="is-no"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-x"/></svg></span><span><strong>Intern information</strong> – nej</span></li>
+                            <li class="is-no"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-x"/></svg></span><span><strong>Personuppgifter</strong> – nej</span></li>
+                            <li class="is-no"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-x"/></svg></span><span><strong>Sekretess</strong> – nej</span></li>
+                        </ul>
+                    </article>
+                    <article class="k10-box k10-box--2">
+                        <div class="k10-box-head">
+                            <div class="k10-card-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-shield"/></svg></div>
+                            <p class="k10-box-num">Låda 2</p>
+                        </div>
+                        <h4>Avtalade och granskade verktyg</h4>
+                        <p class="k10-box-ex">Externa tjänster som organisationen har avtal med</p>
+                        <p>Avtalet begränsar vad leverantören får göra med er data. Mer kan matas in – men det finns fortfarande gränser.</p>
+                        <ul class="k10-rules" aria-label="Vad du får mata in">
+                            <li class="is-yes"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span><strong>Publikt material</strong> – ja</span></li>
+                            <li class="is-yes"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span><strong>Intern information</strong> – oftast ja</span></li>
+                            <li class="is-maybe"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-minus"/></svg></span><span><strong>Personuppgifter</strong> – enligt reglerna för tjänsten</span></li>
+                            <li class="is-no"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-x"/></svg></span><span><strong>Sekretess</strong> – som regel nej</span></li>
+                        </ul>
+                    </article>
+                    <article class="k10-box k10-box--3">
+                        <div class="k10-box-head">
+                            <div class="k10-card-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-lock"/></svg></div>
+                            <p class="k10-box-num">Låda 3</p>
+                        </div>
+                        <h4>AI i en miljö ni själva kontrollerar</h4>
+                        <p class="k10-box-ex">Till exempel Eneo</p>
+                        <p>Organisationen bestämmer själv var data lagras och vilka AI-modeller som får användas för vilken information.</p>
+                        <ul class="k10-rules" aria-label="Vad du får mata in">
+                            <li class="is-yes"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span><strong>Publikt material</strong> – ja</span></li>
+                            <li class="is-yes"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span><strong>Intern information</strong> – ja</span></li>
+                            <li class="is-yes"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-check"/></svg></span><span><strong>Personuppgifter</strong> – ja, enligt era riktlinjer</span></li>
+                            <li class="is-maybe"><span class="k10-rule-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-minus"/></svg></span><span><strong>Sekretess</strong> – möjligt, efter bedömning</span></li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="k10-note">Lådorna är en tumregel. Det är alltid gällande lag och din organisations riktlinjer som avgör vad som gäller för just er.</p>
+
+                <h3 class="k10-h3">Zooma in på låda 1 – publika verktyg</h3>
+                <p class="k10-sub">Det är där flest fallgropar finns. Det du skriver in i ett publikt AI-verktyg kan användas av leverantören – och det går inte att ångra.</p>
+                <div class="k10-grid k10-grid--3">
+                    <article class="k10-list-card k10-list-card--no">
+                        <h4><span class="k10-card-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-ban"/></svg></span>Mata aldrig in</h4>
+                        <ul>
+                            <li>Personuppgifter – namn, personnummer, adresser</li>
+                            <li>Sekretessbelagt material i ärenden</li>
+                            <li>Hälsouppgifter och socialjournaler</li>
+                            <li>Information om pågående upphandlingar</li>
+                            <li>Internt arbetsmaterial</li>
+                        </ul>
+                    </article>
+                    <article class="k10-list-card k10-list-card--risk">
+                        <h4><span class="k10-card-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-alert"/></svg></span>Risker att känna till</h4>
+                        <ul>
+                            <li>Datan kan användas till att träna modellen</li>
+                            <li>Den kan dyka upp i någon annans svar senare</li>
+                            <li>Den kan lagras i länder utanför EU</li>
+                            <li>Det går inte att ångra ett ”klistra in”</li>
+                            <li>Dold text i dokument och webbsidor kan lura modellen</li>
+                        </ul>
+                    </article>
+                    <article class="k10-list-card k10-list-card--ok">
+                        <h4><span class="k10-card-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-shield"/></svg></span>Grundregler att följa</h4>
+                        <ul>
+                            <li>Använd organisationens säkra miljö för det som rör verksamheten</li>
+                            <li>Publika verktyg <em>bara</em> för publikt material</li>
+                            <li>Granska källor och fakta som AI lämnar</li>
+                            <li>Skicka aldrig vidare något du inte själv kan stå för</li>
+                            <li>Fråga den som ansvarar för AI eller informationssäkerhet när du tvekar</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <aside class="k10-callout k10-callout--brand" aria-labelledby="k5-callout">
+                    <div class="k10-callout-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-grid"/></svg></div>
+                    <div>
+                        <h3 id="k5-callout">Slutsatsen: välj rätt verktyg för rätt sak</h3>
+                        <p>Ska du hantera <strong>personuppgifter, verksamhetsdata eller sekretessbelagd information</strong>? Då krävs en bedömning innan du börjar – och svaret är nästan alltid en miljö som organisationen själv kontrollerar. Publika verktyg har sin plats, men inte i den typen av arbete.</p>
+                    </div>
+                </aside>
+
+                <fieldset class="k10-quiz" data-quiz>
+                    <legend><span class="k10-quiz-label">Testa dig själv</span>Du vill ha hjälp att sammanfatta ett ärende som innehåller personuppgifter. Var gör du det?</legend>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-feedback="Inte riktigt. I ett publikt verktyg kan det du skriver in användas av leverantören – och det går inte att ångra."><span>I ett publikt gratisverktyg på nätet</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-correct data-feedback="Rätt. Personuppgifter hör hemma i en miljö som organisationen kontrollerar, enligt era riktlinjer."><span>I en miljö som organisationen själv kontrollerar, till exempel Eneo</span></label>
+                    <label class="k10-quiz-option"><input type="radio" name="quiz-5" data-feedback="Inte riktigt. Verktygen skiljer sig mycket åt. Publika verktyg är bara för publikt material."><span>Det spelar ingen roll – alla AI-verktyg är lika säkra</span></label>
+                    <p class="k10-quiz-feedback" role="status" hidden></p>
+                    <details class="k10-quiz-answer"><summary>Visa rätt svar</summary><p>I en miljö som organisationen själv kontrollerar, enligt era riktlinjer. Publika verktyg är bara för publikt material.</p></details>
+                </fieldset>
+
+                <nav class="k10-pager" aria-label="Föregående och nästa kapitel">
+                    <a href="#kapitel-4" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Vad säger lagen?</span></a>
+                    <a href="#klart" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Avsluta</span><span class="k10-pager-title">Sammanfattning och vägen vidare</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ═══════════ KLART ═══════════ -->
+        <section class="k10-step" id="klart" aria-labelledby="klart-title">
+            <div class="k10-done-hero">
+                <div class="container">
+                    <div class="k10-medal" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-award"/></svg></div>
+                    <p class="k10-marker k10-marker--center">Klart</p>
+                    <h2 id="klart-title" class="k10-step-title">Du har <em>klarat</em> utbildningen</h2>
+                    <p class="k10-lede">Du har nu fått en introduktion till vad AI är, vad den kan och inte kan, vad lagen säger och hur du väljer rätt verktyg. <strong>En bra grund att stå på.</strong></p>
+                </div>
+            </div>
+
+            <div class="k10-band">
+                <div class="container">
+                    <span class="label">Sammanfattning</span>
+                    <h3 class="k10-h2">Fem saker att ta med dig</h3>
+                    <ol class="k10-takeaways">
+                        <li><a href="#kapitel-1"><span class="k10-toc-num" aria-hidden="true">1</span><span><strong>AI kan mönster, inte sanning.</strong> Den låter lika säker när den har fel – så det är du som granskar.</span></a></li>
+                        <li><a href="#kapitel-2"><span class="k10-toc-num" aria-hidden="true">2</span><span><strong>Fråga vilken förmåga som behövs</strong> och hur självständigt AI:n ska agera. Då ser du var den passar in.</span></a></li>
+                        <li><a href="#kapitel-3"><span class="k10-toc-num" aria-hidden="true">3</span><span><strong>Använd AI som bollplank, aldrig som källa.</strong> Kontrollera fakta i ett pålitligt original.</span></a></li>
+                        <li><a href="#kapitel-4"><span class="k10-toc-num" aria-hidden="true">4</span><span><strong>AI-förordningen utgår från risk.</strong> Ju mer AI:n påverkar människor, desto högre krav.</span></a></li>
+                        <li><a href="#kapitel-5"><span class="k10-toc-num" aria-hidden="true">5</span><span><strong>Lagen avgör vad du får mata in.</strong> Välj verktyg efter informationen, inte tvärtom.</span></a></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="k10-section">
+                <div class="container">
+                    <span class="label">Vägen vidare</span>
+                    <h3 class="k10-h2">Nästa steg</h3>
+                    <p class="k10-sub">Hur kan du och din verksamhet arbeta med AI i vardagen? Här är tre ställen att fortsätta på.</p>
+                    <div class="k10-grid k10-grid--3">
+                        <a href="utbildningar.html" class="k10-card k10-card--link">
+                            <div class="k10-card-icon k10-tone-brand" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-play"/></svg></div>
+                            <h4>Lär dig använda Eneo</h4>
+                            <p>Korta videor som visar hur du chattar, bygger assistenter och samarbetar i Eneo – steg för steg.</p>
+                            <span class="k10-card-go">Till utbildningarna <svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></span>
+                        </a>
+                        <a href="anvandningsfall.html" class="k10-card k10-card--link">
+                            <div class="k10-card-icon k10-tone-accent" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-zap"/></svg></div>
+                            <h4>Se hur andra använder AI</h4>
+                            <p>Användningsfall från offentlig sektor. Låt dig inspireras eller hitta uppslag för din egen verksamhet.</p>
+                            <span class="k10-card-go">Till användningsfallen <svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></span>
+                        </a>
+                        <a href="samarbetsforum.html" class="k10-card k10-card--link">
+                            <div class="k10-card-icon k10-tone-green" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-users"/></svg></div>
+                            <h4>Ta hjälp av andra</h4>
+                            <p>Du står inte ensam. I samarbetet kring Eneo delar kommuner, regioner och myndigheter erfarenheter med varandra.</p>
+                            <span class="k10-card-go">Till samarbetet <svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></span>
+                        </a>
+                    </div>
+
+                    <div class="k10-tip">
+                        <span class="k10-tip-icon" aria-hidden="true"><svg class="k10-ico"><use href="#k10-i-bulb"/></svg></span>
+                        <p><strong>Börja på hemmaplan:</strong> fråga efter din organisations riktlinjer för AI och vem du vänder dig till när du är osäker. Det är oftast det snabbaste sättet att komma i gång på ett tryggt sätt.</p>
+                    </div>
+
+                    <nav class="k10-pager" aria-label="Tillbaka eller börja om">
+                        <a href="#kapitel-5" class="k10-pager-link k10-pager-prev"><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-left"/></svg><span class="k10-pager-kicker">Föregående</span><span class="k10-pager-title">Säkerhet och integritet</span></a>
+                        <a href="#start" class="k10-pager-link k10-pager-next"><span class="k10-pager-kicker">Börja om</span><span class="k10-pager-title">Till starten</span><svg class="k10-ico" aria-hidden="true"><use href="#k10-i-right"/></svg></a>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+            <!-- Footer -->
+    <footer class="v2-footer">
+        <div class="container">
+            <div class="footer-intro">
+                <div class="footer-logo">
+                    <svg role="img" aria-label="Eneo logotyp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:22px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
+                        <path fill="#1a7ad4" d="M 107.5,-0.5 C 114.833,-0.5 122.167,-0.5 129.5,-0.5C 176.816,9.15707 202.149,38.1571 205.5,86.5C 203.389,125.423 184.389,152.257 148.5,167C 142.419,168.71 136.419,170.21 130.5,171.5C 123.5,171.5 116.5,171.5 109.5,171.5C 93.3852,168.947 78.7185,162.781 65.5,153C 57.3188,144.986 49.3188,136.819 41.5,128.5C 61.6527,107.847 81.9861,87.3471 102.5,67C 111.582,60.8816 121.249,59.8816 131.5,64C 144.46,73.9171 146.96,86.0837 139,100.5C 131.833,107.667 124.667,114.833 117.5,122C 138.893,122.044 151.726,111.544 156,90.5C 156.442,68.8872 146.275,55.0539 125.5,49C 112.803,46.9218 101.803,50.2552 92.5,59C 86.6667,64.8333 80.8333,70.6667 75,76.5C 63.5,65 52,53.5 40.5,42C 50.2305,31.5999 60.5639,21.9333 71.5,13C 82.7423,6.20074 94.7423,1.70074 107.5,-0.5 Z"/>
+                        <path class="logo-text" d="M 649.5,76.5 C 649.5,82.1667 649.5,87.8333 649.5,93.5C 640.846,129.635 617.846,147.135 580.5,146C 552.923,141.09 535.59,125.09 528.5,98C 514.833,97.6667 501.167,97.3333 487.5,97C 480.994,93.8341 478.494,88.6674 480,81.5C 480.979,78.3749 482.813,75.8749 485.5,74C 498.401,72.538 511.401,72.038 524.5,72.5C 521.764,64.5453 516.764,58.3786 509.5,54C 488.763,45.1354 472.596,50.3021 461,69.5C 453.601,90.9824 459.767,107.149 479.5,118C 492.365,122.56 504.198,120.727 515,112.5C 519.225,119.939 523.725,127.272 528.5,134.5C 511.022,146.856 492.022,149.689 471.5,143C 466.51,141.335 462.01,138.835 458,135.5C 457.502,138.817 457.335,142.15 457.5,145.5C 448.833,145.5 440.167,145.5 431.5,145.5C 431.667,123.497 431.5,101.497 431,79.5C 426.715,61.265 415.215,51.265 396.5,49.5C 377.785,51.265 366.285,61.265 362,79.5C 361.5,101.497 361.333,123.497 361.5,145.5C 352.833,145.5 344.167,145.5 335.5,145.5C 335.5,129.5 335.5,113.5 335.5,97.5C 322.163,97.6666 308.829,97.4999 295.5,97C 287.991,92.8092 285.824,86.6426 289,78.5C 290.663,76.0833 292.829,74.25 295.5,73C 307.829,72.5001 320.162,72.3335 332.5,72.5C 327.027,58.2227 316.527,50.556 301,49.5C 282.085,51.1142 270.419,61.1142 266,79.5C 264.719,101.205 274.553,114.705 295.5,120C 303.532,121.06 311.032,119.56 318,115.5C 318.667,124.833 318.667,134.167 318,143.5C 289.265,150.965 266.265,142.631 249,118.5C 233.274,88.8088 237.108,61.9755 260.5,38C 285.142,19.8768 310.476,18.8768 336.5,35C 340.981,38.3143 344.981,42.1476 348.5,46.5C 369.825,23.1077 395.158,17.6077 424.5,30C 432.127,34.3166 438.794,39.8166 444.5,46.5C 465.825,23.1077 491.158,17.6077 520.5,30C 528.127,34.3166 534.794,39.8166 540.5,46.5C 561.825,23.1077 587.158,17.6077 616.5,30C 634.762,40.3615 645.762,55.8615 649.5,76.5 Z M 583.5,49.5 C 610.442,49.9416 623.609,63.6083 623,90.5C 619.82,107.013 609.987,116.846 593.5,120C 572.335,120.831 559.169,110.998 554,90.5C 552.92,68.7752 562.753,55.1085 583.5,49.5 Z"/>
+                        <path fill="#1a7ad4" d="M -0.5,87.5 C -0.5,85.8333 -0.5,84.1667 -0.5,82.5C 10.1734,71.9931 21.0067,61.6598 32,51.5C 43.9725,62.3055 55.4725,73.6388 66.5,85.5C 55.5,97.1667 44.1667,108.5 32.5,119.5C 21.4793,108.812 10.4793,98.1453 -0.5,87.5 Z"/>
+                    </svg>
+                </div>
+                <p>Ett initiativ från Sundsvalls kommun och Ånge kommun för hela offentliga Sverige.</p>
+            </div>
+            <div class="footer-grid">
+                <div class="footer-box">
+                    <p class="footer-heading">Kontakt</p>
+                    <a href="mailto:digitalisering@sundsvall.se">digitalisering@sundsvall.se</a>
+                </div>
+                <div class="footer-box">
+                    <p class="footer-heading">Ladda ned</p>
+                    <a href="https://github.com/eneo-ai/eneo" target="_blank" rel="noopener">Källkod<span class="sr-only"> (öppnas i ny flik)</span></a>
+                </div>
+                <div class="footer-box">
+                    <p class="footer-heading">Tillgänglighet</p>
+                    <a href="tillganglighetsredogorelse.html">Tillgänglighetsredogörelse</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© Sundsvalls kommun och Ånge kommun</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js?v=4"></script>
+    <script src="js/ai-pa-10-minuter.js?v=2"></script>
+</body>
+</html>
