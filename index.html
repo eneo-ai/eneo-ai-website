@@ -16,9 +16,9 @@
 
     <!-- CSS Files -->
     <link rel="stylesheet" href="css/v2-variables.css?v=4">
-    <link rel="stylesheet" href="css/v2-base.css?v=2">
+    <link rel="stylesheet" href="css/v2-base.css?v=3">
     <link rel="stylesheet" href="css/v2-components.css?v=2">
-    <link rel="stylesheet" href="css/v2-layout.css?v=3">
+    <link rel="stylesheet" href="css/v2-layout.css?v=6">
     <link rel="stylesheet" href="css/pages/home.css?v=5">
     <link rel="stylesheet" href="css/pages/nyheter.css?v=7">
 
@@ -41,7 +41,7 @@
 <body>
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
     <!-- NAV -->
-    <nav class="v2-nav">
+    <nav class="v2-nav" aria-label="Huvudmeny">
         <div class="nav-inner">
             <a href="index.html" class="nav-logo" aria-label="Eneo - till startsidan">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:30px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
@@ -61,6 +61,7 @@
                 <li><a href="roadmap.html">Roadmap</a></li>
                 <li><a href="nyheter.html">Nyheter</a></li>
                 <li><a href="vanliga-fragor.html">FAQ</a></li>
+                <li><a href="jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a></li>
             </ul>
             <div class="nav-actions">
                 <button id="theme-toggle" class="theme-toggle" onclick="Eneo.toggleTheme()" aria-label="Byt tema">
@@ -73,7 +74,7 @@
                 </button>
             </div>
         </div>
-        <div id="mobile-nav" class="mobile-nav" aria-label="Mobil navigation">
+        <div id="mobile-nav" class="mobile-nav">
             <a href="om-eneo.html">Om</a>
             <a href="anvandningsfall.html">Användningsfall</a>
             <a href="utbildningar.html">Utbildningar</a>
@@ -84,6 +85,7 @@
             <a href="roadmap.html">Roadmap</a>
             <a href="nyheter.html">Nyheter</a>
             <a href="vanliga-fragor.html">FAQ</a>
+            <a href="jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a>
         </div>
     </nav>
 
@@ -107,17 +109,17 @@
                 </div>
                 <aside class="hero-news" aria-labelledby="hero-news-rubrik">
                     <h2 id="hero-news-rubrik" class="hero-news-label"><span class="dot" aria-hidden="true"></span> Senaste nytt</h2>
-                    <a href="nyheter/2026-11-20-anvandartraff-eneo-reportage.html" class="hero-news-card">
+                    <a href="nyheter/2026-12-04-tomten-kommer-pa-besok.html" class="hero-news-card">
                         <div class="hero-news-img" aria-hidden="true">
-                            <img src="public/images/nyheter/evenemang.svg" alt="">
+                            <img src="public/images/nyheter/jul-med-eneo.svg" alt="">
                         </div>
                         <div class="hero-news-body">
                             <div class="meta">
-                                <span class="tag tag-event">Träff</span>
-                                <span class="date">20 november 2026</span>
+                                <span class="tag tag-community">Jul</span>
+                                <span class="date">4 december 2026</span>
                             </div>
-                            <h3>125 deltagare när Eneos användare möttes för första gången</h3>
-                            <p>Reportage från den första användarträffen för Eneo: erfarenheter av införande, juridik och praktiska tillämpningar, och presentationerna från dagen.</p>
+                            <h3>Tomten kommer på besök – med klappar till Eneos användare</h3>
+                            <p>Det står en kälke felparkerad utanför Eneo. Under december delar tomten ut tidiga julklappar på sidan Jul med Eneo.</p>
                             <span class="read-more">Läs nyheten <span aria-hidden="true">→</span></span>
                         </div>
                     </a>
@@ -132,6 +134,20 @@
                     <h2>Fler nyheter</h2>
                 </div>
                 <div class="news-grid" style="max-width:1100px;margin:0 auto;">
+                    <a href="nyheter/2026-11-20-anvandartraff-eneo-reportage.html" class="news-card">
+                        <div class="news-thumb" aria-hidden="true">
+                            <img src="public/images/nyheter/evenemang.svg" alt="" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div class="news-body">
+                            <div class="meta">
+                                <span class="tag tag-event">Träff</span>
+                                <span class="date">20 november 2026</span>
+                            </div>
+                            <h3>125 deltagare när Eneos användare möttes för första gången</h3>
+                            <p>Den 17 november hölls den första användarträffen för Eneo i Folkets hus i Solna. Reportage med erfarenheter av införande, juridik och praktiska tillämpningar.</p>
+                            <span class="read-more">Läs mer <span aria-hidden="true">→</span></span>
+                        </div>
+                    </a>
                     <a href="nyheter/2026-11-06-v2-3-0.html" class="news-card">
                         <div class="news-thumb" aria-hidden="true">
                             <img src="public/images/nyheter/version-release.svg" alt="" style="width:100%;height:100%;object-fit:cover;">
@@ -157,20 +173,6 @@
                             </div>
                             <h3>Användarträff Eneo 17 november – nu öppnar anmälan</h3>
                             <p>Anmälan är öppen till heldagen i Folkets hus i Solna, för dig som arbetar i offentlig sektor. Huvudspår och teknikspår, max 150 platser. Anmäl dig senast 10 november.</p>
-                            <span class="read-more">Läs mer <span aria-hidden="true">→</span></span>
-                        </div>
-                    </a>
-                    <a href="nyheter/2026-10-07-v2-2-0.html" class="news-card">
-                        <div class="news-thumb" aria-hidden="true">
-                            <img src="public/images/nyheter/version-release.svg" alt="" style="width:100%;height:100%;object-fit:cover;">
-                        </div>
-                        <div class="news-body">
-                            <div class="meta">
-                                <span class="tag tag-release">Release</span>
-                                <span class="date">7 oktober 2026</span>
-                            </div>
-                            <h3>Eneo v2.2.0</h3>
-                            <p>Återanvändbara Skills, valfri leverantör för webbsökning och bildgenerering, central styrning av den personliga assistenten och objektlagring för filer.</p>
                             <span class="read-more">Läs mer <span aria-hidden="true">→</span></span>
                         </div>
                     </a>

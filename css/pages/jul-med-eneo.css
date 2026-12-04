@@ -1,0 +1,369 @@
+/* Jul med Eneo – översikten (jul-med-eneo.html) och sidorna för varje klapp (jul/*.html) */
+
+:root {
+    /* Fasta färger för inslagningen, samma i mörkt och ljust tema */
+    --gift-ribbon: #e9b44c;
+    --gift-ribbon-dark: #c98f1f;
+    --gift-tag-bg: #fffaf0;
+
+    /* Vinterlandskapet bakom sidorna. Mörkt tema (standard): natt med måne och stjärnor. */
+    --jul-sky: linear-gradient(#081530 0, #10244b 420px, #1b3766 100%);
+    --jul-stars: radial-gradient(#fff 1px, transparent 1.6px) 24px 36px / 173px 191px, radial-gradient(rgba(255,255,255,0.75) 1.2px, transparent 1.8px) 96px 118px / 233px 211px, radial-gradient(#ffe9a8 1.4px, transparent 2px) 150px 60px / 311px 277px;
+    --jul-orb: radial-gradient(circle at 37% 37%, #d7d4bd 0 4%, transparent 4.6%), radial-gradient(circle at 60% 55%, #dad7c2 0 5.5%, transparent 6.1%), radial-gradient(circle at 44% 64%, #dcd9c5 0 3%, transparent 3.6%), radial-gradient(#f4f1dc 0 34%, rgba(244,241,220,0.16) 35% 54%, rgba(244,241,220,0.07) 55% 70%, transparent 71%);
+    --jul-snow: #c3d2e8; --jul-snow-back: #a5b8d4; --jul-tree-snow: #b9c9e0;
+    --jul-far-1: #2a4c61; --jul-far-2: #31566b; --jul-far-3: #386075; --jul-trunk-far: #2b3445;
+    --jul-mid-1: #17363f; --jul-mid-2: #1c3f49; --jul-mid-3: #224853; --jul-trunk-mid: #262a36;
+    --jul-ink: #f1f5fb; --jul-ink-soft: #d5e0ef; --jul-link: #dbe6f4; --jul-link-hover: #ffffff; --jul-label: #ff9d9d;
+    --jul-em: linear-gradient(135deg, #8cc4ff, #c4e2ff);
+    --jul-pill-bg: rgba(8, 21, 48, 0.82); --jul-pill-border: rgba(255, 255, 255, 0.22); --jul-pill-text: #f1f5fb;
+    --jul-track: #7f97b8;
+    --gift-tag-text: #1a1f2e;
+}
+
+/* Ljust tema: dag med ljusblå himmel och sol. Samma väljare som i css/v2-variables.css. */
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+    --jul-sky: linear-gradient(#a9d8f5 0, #c8e6f9 420px, #dbeffc 100%);
+    --jul-stars: none;
+    --jul-orb: radial-gradient(#fffbe8 0 34%, rgba(255,255,255,0.4) 35% 62%, rgba(255,255,255,0.18) 63% 70%, transparent 71%);
+    --jul-snow: #f6fafd; --jul-snow-back: #e6f1fa; --jul-tree-snow: #f4f8fc;
+    --jul-far-1: #9fcdbd; --jul-far-2: #aed7c8; --jul-far-3: #bce0d2; --jul-trunk-far: #b7a48f;
+    --jul-mid-1: #5fa68f; --jul-mid-2: #6db39b; --jul-mid-3: #7cc0a8; --jul-trunk-mid: #8f7a66;
+    --jul-ink: #0f2740; --jul-ink-soft: #24405c; --jul-link: #1d3d5c; --jul-link-hover: #0b2540; --jul-label: #a61b1b;
+    --jul-em: linear-gradient(135deg, #055594, #0d64b3);
+    --jul-pill-bg: rgba(255, 255, 255, 0.78); --jul-pill-border: rgba(15, 39, 64, 0.12); --jul-pill-text: #1a1f2e;
+    --jul-track: #8aa4c2;
+    }
+}
+:root[data-theme="light"] {
+    --jul-sky: linear-gradient(#a9d8f5 0, #c8e6f9 420px, #dbeffc 100%);
+    --jul-stars: none;
+    --jul-orb: radial-gradient(#fffbe8 0 34%, rgba(255,255,255,0.4) 35% 62%, rgba(255,255,255,0.18) 63% 70%, transparent 71%);
+    --jul-snow: #f6fafd; --jul-snow-back: #e6f1fa; --jul-tree-snow: #f4f8fc;
+    --jul-far-1: #9fcdbd; --jul-far-2: #aed7c8; --jul-far-3: #bce0d2; --jul-trunk-far: #b7a48f;
+    --jul-mid-1: #5fa68f; --jul-mid-2: #6db39b; --jul-mid-3: #7cc0a8; --jul-trunk-mid: #8f7a66;
+    --jul-ink: #0f2740; --jul-ink-soft: #24405c; --jul-link: #1d3d5c; --jul-link-hover: #0b2540; --jul-label: #a61b1b;
+    --jul-em: linear-gradient(135deg, #055594, #0d64b3);
+    --jul-pill-bg: rgba(255, 255, 255, 0.78); --jul-pill-border: rgba(15, 39, 64, 0.12); --jul-pill-text: #1a1f2e;
+    --jul-track: #8aa4c2;
+}
+
+/* Stilla snöfall bakom sidans övre del */
+.jul { position: relative; }
+.jul::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 26rem; pointer-events: none; opacity: 0.5; background-image: radial-gradient(var(--text-faint) 1px, transparent 1.5px), radial-gradient(var(--text-faint) 1.5px, transparent 2px); background-size: 90px 110px, 150px 170px; background-position: 20px 30px, 70px 90px; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+/* Snön faller bara när js/jul-med-eneo.js har slagit på den: då finns också knappen som pausar den */
+.jul-snow-on .jul::before, .jul-snow-on .jul-sky-overview .jul-hero::before { animation: julSnow 70s linear infinite; }
+
+/* Page hero - standard v2 pattern */
+.page-hero { padding: 9rem 2rem 3.5rem; position: relative; }
+.page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 50% at 50% 55%, rgba(5,85,148,0.08) 0%, transparent 70%); pointer-events: none; }
+.page-hero .container { position: relative; z-index: 1; max-width: 760px; }
+.page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,4.5vw,3rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 1.2rem; animation: fadeUp 0.7s ease both; }
+.page-hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--brand-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.page-hero .hero-text { color: var(--text-muted); font-size: 1.05rem; line-height: 1.75; max-width: 640px; animation: fadeUp 0.7s 0.1s ease both; }
+
+/* Etiketten är röd på julsidorna, som länken i menyn */
+.label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--red); margin-bottom: 1rem; }
+.label::before { content: ''; width: 18px; height: 2px; background: var(--red); border-radius: 2px; flex-shrink: 0; }
+
+/* Statusrad: fylls i av js/jul-med-eneo.js */
+.gifts-status { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--white-overlay); font-size: 0.82rem; font-weight: 500; color: var(--text); }
+.gifts-status:empty { display: none; }
+.gifts-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gift-ribbon); flex-shrink: 0; }
+
+/* Statusraden och knappen som pausar snöfallet */
+.jul-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; margin-top: 1.5rem; }
+.jul-hero-meta .gifts-status { margin-top: 0; }
+.jul-snow-toggle { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--jul-pill-border); background: var(--jul-pill-bg); color: var(--jul-pill-text); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color var(--transition-fast); }
+.jul-snow-toggle::before { content: '❄'; content: '❄' / ''; font-size: 1em; line-height: 1; }
+.jul-snow-toggle:hover, .jul-snow-toggle:focus-visible { border-color: currentColor; }
+.jul-snow-toggle[hidden] { display: none; }
+.gift-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+
+/* ── Översikten ── */
+/* Översikten har samma vinterlandskap som klappsidorna: himmel, snöfall, skog och snö.
+   Dag i ljust tema och natt i mörkt; texten i sidhuvudet följer landskapet via variablerna överst. */
+.jul-sky-overview { background: var(--jul-stars), var(--jul-sky); }
+.jul-sky-overview .jul-hero { overflow: clip; }
+.jul-sky-overview::before { display: none; }
+/* Snöfallet ligger i sidhuvudet och hålls, liksom skogen, borta från textspalten så att texten
+   alltid står mot ren himmel. --jul-text-end är textspaltens högerkant; spalten är smal (33.125rem, 530 px) så att skogen får breda ut sig. */
+.jul-sky-overview .jul-hero { --jul-text-end: min(calc(max(0px, (100% - var(--container-max-width)) / 2) + 3rem + 33.125rem), calc(100% - 3rem - 170px));
+    --jul-clear: linear-gradient(90deg, transparent 0, transparent var(--jul-text-end), #000 calc(var(--jul-text-end) + 156px)); }
+.jul-sky-overview .jul-hero::before { z-index: 1; opacity: 0.95; background: radial-gradient(#fff 2px, transparent 2.6px) 20px 30px / 90px 110px, radial-gradient(#fff 3px, transparent 3.6px) 70px 90px / 150px 170px; -webkit-mask-image: var(--jul-clear); mask-image: var(--jul-clear); }
+.jul-sky-overview .jul-hero::after { content: ''; position: absolute; top: 5.5rem; right: max(3vw, calc(50% - 700px)); width: 190px; height: 190px; border-radius: 50%; background: var(--jul-orb); pointer-events: none; }
+.jul-hero-forest { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
+/* Skogen börjar till höger om textspalten så att den inte hamnar bakom texten */
+.jul-hero-forest .jul-forest-trees { bottom: 62px; -webkit-mask-image: var(--jul-clear); mask-image: var(--jul-clear); }
+.jul-hero-forest .jul-snow-edge { position: absolute; left: 0; bottom: 30px; }
+.jul-hero-forest::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 31px; background: var(--jul-snow); }
+.jul-sky-overview .gifts-section { background: var(--jul-snow); z-index: 1; }
+.jul-sky-overview .page-hero h1 { color: var(--jul-ink); }
+.jul-sky-overview .page-hero h1 em { background: var(--jul-em); -webkit-background-clip: text; background-clip: text; }
+.jul-sky-overview .page-hero .hero-text { color: var(--jul-ink-soft); }
+.jul-sky-overview .label { color: var(--jul-label); }
+.jul-sky-overview .label::before { background: var(--jul-label); }
+.jul-sky-overview .gifts-status { background: var(--jul-pill-bg); border-color: var(--jul-pill-border); color: var(--jul-pill-text); }
+.jul-sky-overview .jul-hero-art { opacity: 1; }
+
+/* Kompakt sidhuvud med julgransscenen bredvid texten, så att klapparna kommer högt upp */
+.page-hero.jul-hero { padding: 7rem 2rem 2rem; }
+.jul-hero .container { max-width: var(--container-max-width); display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 3rem; align-items: end; }
+.jul-hero-text { max-width: 33.125rem; padding-bottom: 1rem; }
+.jul-hero-art { opacity: 0.94; animation: fadeUp 0.9s 0.15s ease both; }
+.jul-hero-art svg { display: block; width: 100%; height: auto; }
+
+.gifts-section { padding: 1.5rem 2rem 7rem; position: relative; }
+.gifts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; }
+.gift[hidden], .gift-teaser[hidden] { display: none; }
+
+/* Klappkorten: en liten julscen med ett stort paket, och en snödriva över kortets överkant.
+   Här får designen ta plats – det är en tillfällig julsida. */
+.gift-link-card, .gift-teaser { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0 1.5rem 1.5rem; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow-md); }
+.gift-link-card { transition: transform var(--transition-smooth), box-shadow var(--transition-smooth); }
+.gift-scene-wrap { display: block; height: 176px; margin: 0 -1.5rem 1.25rem; border-radius: 17px 17px 0 0; overflow: hidden; }
+.gift-scene { display: block; width: 100%; height: 100%; }
+.gift-parcel { transition: transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+.gift-snowcap { position: absolute; top: -9px; left: -7px; width: calc(100% + 14px); height: 34px; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.18)); }
+.gift-text { display: flex; flex-direction: column; flex: 1; }
+.gift-latest-label, .gift-summary { display: none; }
+.gift-kind { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); line-height: 1.4; margin-bottom: 0.45rem; }
+.gift-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; color: var(--text); margin: 0 0 1.2rem; }
+/* Länken ligger i rubriken och sträcks ut över hela kortet */
+.gift-link { color: inherit; text-decoration: none; }
+.gift-link::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.gift-link:hover { color: inherit; }
+.gift-link:focus-visible { outline: none; }
+/* Fokusram i två toner: mörk mot snön, ljus kant utanför för mörka bakgrunder */
+.gift-link:focus-visible::after { outline: 3px solid #0f2740; outline-offset: 5px; box-shadow: 0 0 0 11px #fff; }
+.gift-cta { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1.15rem; border-radius: 999px; background: #a8433f; color: #fff; font-size: 0.88rem; font-weight: 600; transition: background var(--transition-fast); }
+.gift-cta::after { content: '→'; content: '→' / ''; display: inline-block; margin-left: 0.4rem; transition: transform var(--transition-fast); }
+.gift-link-card:hover, .gift-link-card:focus-within { transform: translateY(-5px) rotate(-0.6deg); box-shadow: var(--shadow-lg); }
+.gift-link-card:hover .gift-parcel, .gift-link-card:focus-within .gift-parcel { transform: rotate(-5deg) scale(1.07); }
+.gift-link-card:hover .gift-cta, .gift-link-card:focus-within .gift-cta { background: #8f3531; }
+.gift-link-card:hover .gift-cta::after, .gift-link-card:focus-within .gift-cta::after { transform: translateX(4px); }
+
+/* Senaste klappen lyfts fram: den ligger först, över hela bredden, med större scen,
+   etiketten "Senaste klappen" och en kort beskrivning. Vilken som är senast avgörs av JS. */
+.gift.is-latest { grid-column: 1 / -1; order: -1; }
+.gift.is-latest .gift-link-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 2.75rem; padding: 0 2.75rem 0 0; border-color: rgba(233, 180, 76, 0.55); box-shadow: var(--shadow-lg), 0 0 0 1px rgba(233, 180, 76, 0.35); }
+.gift.is-latest .gift-scene-wrap { height: 100%; min-height: 310px; margin: 0; border-radius: 17px 0 0 17px; display: flex; align-items: flex-end; }
+/* Hela scenen visas i nederkant; himlen (kortets bakgrundsfärg) fyller på uppåt om kortet är högt */
+.gift.is-latest .gift-scene { height: auto; overflow: visible; }
+.gift.is-latest .gift-text { justify-content: center; padding: 2.5rem 0 2rem; }
+.gift.is-latest .gift-latest-label { display: inline-flex; align-self: flex-start; align-items: center; gap: 0.4rem; margin-bottom: 1rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--gift-ribbon); color: #1a1f2e; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.gift.is-latest .gift-latest-label::before { content: '★'; content: '★' / ''; font-size: 0.85em; }
+.gift.is-latest .gift-title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; margin-bottom: 0.9rem; }
+.gift.is-latest .gift-summary { display: block; color: var(--text-muted); font-size: 1.05rem; line-height: 1.65; margin-bottom: 1.6rem; }
+.gift.is-latest .gift-cta { margin-top: 0; padding: 0.75rem 1.5rem; font-size: 1rem; }
+.gift.is-latest .gift-link-card:hover, .gift.is-latest .gift-link-card:focus-within { transform: translateY(-4px); }
+
+/* …och ett guldfärgat klistermärke som sticker ut över hörnet */
+.gift.is-latest .gift-link-card::after { content: 'Ny!'; content: 'Ny!' / ''; pointer-events: none; position: absolute; top: -20px; right: -14px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--gift-ribbon); color: #1a1f2e; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; transform: rotate(12deg); box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 0 0 3px rgba(255,255,255,0.35); }
+
+/* Platshållare: fler klappar på väg (visas bara när JavaScript kan avgöra datum) */
+.gift-teaser { display: none; border-style: dashed; border-color: var(--border-hover); box-shadow: none; }
+.gift-teaser.is-visible { display: flex; }
+/* Texten på tomtens skylt i illustrationen (dekorativ; samma budskap står i kortets text) */
+.gift-sign-text { font-family: var(--font-body); font-size: 10.5px; font-weight: 800; fill: #4a3320; letter-spacing: -0.01em; }
+.gift-teaser-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--text); line-height: 1.18; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+.gift-teaser-text { font-size: 0.92rem; line-height: 1.55; }
+.gift-locked svg { width: 36px; height: 36px; color: var(--brand-light); margin-bottom: 0.4rem; }
+
+/* ── Sidan för en enskild klapp ── */
+/* Hela sidan är ett vinterlandskap med snöfall och en skog där illustrationerna står.
+   Ljust tema: dag med ljusblå himmel och sol. Mörkt tema: natt med måne och stjärnor (se variablerna överst). */
+.gift-page { padding: 7.5rem 1.25rem 6rem; position: relative; overflow: clip; background: var(--jul-stars), var(--jul-sky); }
+.gift-page::before { content: ''; position: absolute; top: 5.5rem; right: max(3vw, calc(50% - 700px)); width: 190px; height: 190px; border-radius: 50%; background: var(--jul-orb); pointer-events: none; }
+/* Snöfallet blir vitt och täcker hela himlen */
+.jul-sky::before { height: 100%; opacity: 0.95; z-index: 1; background-image: radial-gradient(#fff 2px, transparent 2.6px), radial-gradient(#fff 3px, transparent 3.6px); -webkit-mask-image: none; mask-image: none; }
+.jul-sky .gift-back { color: var(--jul-link); }
+.jul-sky .gift-back:hover, .jul-sky .gift-back:focus-visible { color: var(--jul-link-hover); }
+
+/* Skogen och snön ligger bakom illustrationerna och följer med dem */
+/* isolation gör att skogen hamnar bakom illustrationerna men framför himlen, även när scenen inte är fast */
+.jul-stage { isolation: isolate; }
+.jul-forest { grid-column: 1 / -1; grid-row: 1; align-self: end; position: relative; height: 0; z-index: -1; }
+.jul-forest-inner { position: absolute; left: 50%; bottom: 0; width: 100vw; height: 0; transform: translateX(-50%); }
+.jul-forest-trees { position: absolute; left: 0; bottom: 22px; width: 100%; height: 300px; }
+.jul-snow { position: absolute; left: 0; top: -70px; width: 100%; height: 130vh; background: linear-gradient(transparent 0 59px, var(--jul-snow) 59px); }
+.jul-snow-edge { display: block; width: 100%; height: 60px; }
+/* Klappen i mitten, en julscen på var sida. Nedanför scenerna slingrar sig kälkens spår
+   tvärs över hela sidan, och tomten skymtar på väg ut till höger. */
+.gift-layout { --jul-gap: 1.5rem; display: grid; grid-template-columns: 1fr minmax(0, 760px) 1fr; gap: var(--jul-gap); align-items: start; max-width: 1500px; margin: 0 auto; }
+.gift-main { grid-column: 2; grid-row: 1; min-width: 0; position: relative; z-index: 1; }
+.jul-stage { grid-column: 1 / -1; grid-row: 1; position: sticky; top: calc(var(--header-height) + 2.5rem); display: grid; grid-template-columns: inherit; column-gap: var(--jul-gap); align-items: end; pointer-events: none; }
+.jul-scene { width: 100%; position: relative; animation: fadeUp 0.9s 0.15s ease both; }
+.jul-scene svg { display: block; width: 100%; height: auto; }
+.jul-scene-left { grid-column: 1; grid-row: 1; justify-self: end; max-width: 290px; }
+.jul-scene-right { grid-column: 3; grid-row: 1; justify-self: start; max-width: 230px; animation-delay: 0.3s; }
+/* Spåren ligger en bit nedanför illustrationerna, så att jultomten inte hamnar framför dem */
+.jul-tracks { grid-column: 1 / -1; grid-row: 2; position: relative; height: 120px; margin-top: 104px; }
+.jul-tracks-inner { position: absolute; left: 50%; top: 0; width: 100vw; height: 100%; transform: translateX(-50%); }
+.jul-tracks-lines { display: block; width: 100%; height: 100%; fill: none; stroke: #9fb2c9; stroke-width: 2.5; stroke-linecap: round; opacity: 0.5; }
+.jul-sky .jul-tracks-lines { stroke: var(--jul-track); opacity: 0.75; }
+/* Spåren slutar 60 enheter ner vid högerkanten: kälkens medar ställs där */
+/* --avail är utrymmet mellan klappen och skärmens högerkant. Kälken kör in så långt den får plats,
+   och tomten ställer sig bredvid kälken, eller framför den om det är trångt. */
+.jul-santa { --sled-w: 230px; --sled-hidden: 150px; --sled-top: -64px; --santa-w: 62px; --drop: 26px;
+    --avail: calc((100vw - 760px) / 2 - 28px);
+    --drive: min(200px, calc(var(--avail) - var(--sled-w) + var(--sled-hidden) - 4px));
+    --sled-left: calc(var(--drive) - var(--sled-hidden) + var(--sled-w));
+    --santa-right: min(calc(var(--sled-left) + 2px), calc(var(--avail) - var(--santa-w)));
+    --santa-top: calc(var(--sled-top) + var(--sled-w) * 0.565 + var(--drop) - var(--santa-w) * 2.056 + 4px); }
+.jul-sled-btn { position: absolute; right: calc(-1 * var(--sled-hidden)); top: var(--sled-top); width: var(--sled-w); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s; }
+.jul-sled-btn:focus-visible { outline: 3px solid #0f2740; outline-offset: -3px; border-radius: 12px; box-shadow: inset 0 0 0 6px #fff; }
+.jul-sled { display: block; width: 100%; height: auto; transition: transform 0.45s ease 0.3s; }
+.jul-sled-btn:hover .jul-sled, .jul-sled-btn:focus-visible .jul-sled { transform: translateX(-6px); transition-delay: 0s; }
+.jul-rider { transition: opacity 0.2s ease 0.25s; }
+
+/* Påskägg: klickar man på tomten vänder han kälken, kör in i bild, kliver ur och önskar god jul.
+   1) kälken vänder  2) kör in, snett nedåt längs spåren  3) tomten kliver ur  4) pratbubblan visas (text sätts av JS) */
+.jul-santa.is-out .jul-sled-btn { transform: translate(calc(-1 * var(--drive)), var(--drop)); transition-delay: 0.45s; }
+.jul-santa.is-out .jul-sled, .jul-santa.is-out .jul-sled-btn:hover .jul-sled, .jul-santa.is-out .jul-sled-btn:focus-visible .jul-sled { transform: scaleX(-1); transition-delay: 0s; }
+.jul-santa.is-out .jul-rider { opacity: 0; transition-delay: 1.5s; }
+.jul-santa-standing { position: absolute; z-index: 1; right: var(--santa-right); top: var(--santa-top); width: var(--santa-w); height: auto; opacity: 0; transform: translate(34px, -12px); pointer-events: none; transition: opacity 0.2s ease, transform 0.3s ease; }
+.jul-santa.is-out .jul-santa-standing { opacity: 1; transform: none; pointer-events: auto; cursor: pointer; transition: opacity 0.25s ease 1.5s, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 1.5s; }
+.jul-bubble { position: absolute; z-index: 1; right: calc(var(--santa-right) - 26px); top: calc(var(--santa-top) - 58px); margin: 0; padding: 0.55rem 1rem; border-radius: 14px; background: var(--gift-tag-bg); color: var(--gift-tag-text); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.2; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.25); opacity: 0; transform: translateY(8px) scale(0.9); transform-origin: 80% 100%; transition: opacity 0.2s ease, transform 0.2s ease; }
+.jul-bubble::after { content: ''; position: absolute; right: 26px; bottom: -8px; width: 16px; height: 16px; background: var(--gift-tag-bg); transform: rotate(45deg); border-radius: 0 0 4px 0; }
+.jul-bubble:empty { visibility: hidden; }
+.jul-bubble.is-visible { opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); }
+
+.gift-back { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.86rem; font-weight: 600; color: var(--text-muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: color var(--transition-fast), text-decoration-color var(--transition-fast); }
+.gift-back::before { content: '←'; content: '←' / ''; margin-right: 0.4rem; }
+.gift-back:hover, .gift-back:focus-visible { color: var(--text); text-decoration-color: currentColor; }
+
+/* Klappen: ett kort med en snödriva över kanten. Julscenen finns i sidans bakgrund. */
+.gift-card { position: relative; margin-top: 1.1rem; border-radius: 20px; background: var(--bg-card); border: 1px solid rgba(233, 180, 76, 0.5); box-shadow: var(--shadow-lg); }
+.gift-card[hidden], .gift-locked[hidden] { display: none; }
+.gift-card .gift-snowcap { top: -11px; left: -9px; width: calc(100% + 18px); height: 40px; }
+
+.gift-body { position: relative; padding: 2.8rem 2.6rem 2.2rem; }
+.gift-kicker { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 1.4rem; padding: 0.45rem 1rem; border-radius: 999px; background: var(--gift-ribbon); color: #1a1f2e; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.3; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+.gift-kicker::before { content: '★'; content: '★' / ''; font-size: 0.9em; }
+.gift-body .gift-kind { display: block; font-size: 0.76rem; margin-bottom: 0.5rem; }
+.gift-body h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.1rem; }
+.gift-body h1:focus-visible { outline-offset: 6px; }
+.gift-lead { color: var(--text); font-size: 1.15rem; line-height: 1.7; margin-bottom: 2rem; }
+
+.gift-video { aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 2rem; background: var(--white-overlay); }
+.gift-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Punkterna: varje rad har en julgranskula i rött, grönt, guld eller blått */
+.gift-points { display: grid; gap: 0.85rem; margin-bottom: 2.2rem; }
+.gift-points > li, .gift-points > div { position: relative; padding: 1.1rem 1.3rem 1.1rem 4.6rem; border-radius: 14px; background: var(--white-overlay); border: 1px solid var(--border); }
+.gift-points > li::before, .gift-points > div::before { content: '★'; content: '★' / ''; position: absolute; left: 1.2rem; top: 1.25rem; width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; background: #c0504d; color: #fff; font-size: 0.95rem; box-shadow: inset -4px -5px 0 rgba(0,0,0,0.12), inset 3px 3px 0 rgba(255,255,255,0.22); }
+.gift-points > li::after, .gift-points > div::after { content: ''; position: absolute; left: calc(1.2rem + 1.15rem - 5px); top: calc(1.25rem - 6px); width: 10px; height: 8px; border-radius: 3px 3px 0 0; background: var(--gift-ribbon-dark); }
+.gift-points > :nth-child(4n+2)::before { background: #2f8f72; }
+.gift-points > :nth-child(4n+3)::before { background: var(--gift-ribbon); color: #1a1f2e; }
+.gift-points > :nth-child(4n)::before { background: #0d64b3; }
+.gift-points strong, .gift-points dt { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 0.2rem; }
+.gift-points span, .gift-points dd { display: block; color: var(--text-muted); font-size: 0.98rem; line-height: 1.6; }
+
+.gift-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.gift-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0.85rem 1.7rem; border-radius: 999px; background: #a8433f; color: #fff; font-size: 1.05rem; font-weight: 600; box-shadow: 0 10px 24px -10px rgba(168, 67, 63, 0.7); transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast); }
+.gift-btn::after { content: '→'; content: '→' / ''; transition: transform var(--transition-fast); }
+.gift-btn[target="_blank"]::after { content: ''; width: 0.85em; height: 0.85em; background-color: currentColor; -webkit-mask: var(--external-link-icon) no-repeat center / contain; mask: var(--external-link-icon) no-repeat center / contain; }
+.gift-btn:hover, .gift-btn:focus-visible { color: #fff; background: #8f3531; transform: translateY(-2px); }
+.gift-btn:hover::after, .gift-btn:focus-visible::after { transform: translateX(4px); }
+.gift-btn[target="_blank"]:hover::after, .gift-btn[target="_blank"]:focus-visible::after { transform: none; }
+
+.gift-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px dashed var(--border-hover); }
+.gift-share-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-right: 0.25rem; }
+.gift-share-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--white-overlay); color: var(--text); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: border-color var(--transition-fast), background var(--transition-fast); }
+.gift-share-link:hover, .gift-share-link:focus-visible { border-color: var(--border-hover); background: var(--white-overlay-hover); }
+.gift-share-link[hidden] { display: none; }
+
+/* Fler klappar: en ruta med tre små paket som leder tillbaka till översikten */
+.gift-more-card { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.75rem; padding: 1.2rem 1.6rem; border-radius: 18px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--shadow-md); color: var(--text); transition: transform var(--transition-smooth), border-color var(--transition-smooth), background var(--transition-smooth); }
+.gift-more-art { width: 150px; height: auto; flex-shrink: 0; }
+.gift-more-text { display: flex; flex-direction: column; gap: 0.3rem; }
+.gift-more-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.gift-more-cta { font-size: 0.92rem; font-weight: 600; color: var(--red); }
+.gift-more-cta::after { content: '→'; content: '→' / ''; display: inline-block; margin-left: 0.35rem; transition: transform var(--transition-fast); }
+.gift-more-card:hover, .gift-more-card:focus-visible { transform: translateY(-3px); border-color: var(--gift-ribbon); }
+.gift-more-card:hover .gift-more-cta::after, .gift-more-card:focus-visible .gift-more-cta::after { transform: translateX(4px); }
+
+/* Före utdelningsdagen */
+.gift-locked { margin-top: 0.75rem; padding: 4rem 2rem; border-radius: 18px; background: var(--bg-card); border: 1px dashed var(--border-hover); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.gift-locked h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; line-height: 1.2; }
+
+@keyframes julSnow { to { background-position: 20px 580px, 70px 770px; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Låga skärmar: mindre illustrationer så att spåren och jultomten får plats i bild */
+@media (min-width: 1240px) and (max-height: 800px) {
+    .jul-scene-left { max-width: 230px; }
+    .jul-scene-right { max-width: 190px; }
+    .jul-tracks { margin-top: 92px; }
+}
+
+/* Smalare skärmar: scenerna flyttar ner under klappen, sida vid sida, med spåren nedanför */
+@media (max-width: 1239px) {
+    .gift-layout { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    .gift-main { grid-column: 1; }
+    .jul-stage { grid-column: 1; grid-row: 2; position: relative; top: auto; margin-top: 1rem; grid-template-columns: 1fr 1fr; }
+    .jul-scene-left { grid-column: 1; grid-row: 1; justify-self: center; max-width: 190px; }
+    .jul-forest { grid-column: 1 / -1; }
+    .jul-forest-trees { height: 220px; }
+    .jul-scene-right { grid-column: 2; grid-row: 1; justify-self: start; max-width: 140px; }
+    .jul-tracks { height: 100px; }
+    .jul-santa { --sled-w: 180px; --sled-hidden: 117px; --sled-top: -48px; --santa-w: 50px; --drop: 20px; --avail: 100vw; --drive: 150px; }
+    .jul-tracks { margin-top: 88px; }
+}
+
+@media (max-width: 960px) {
+    .gifts-grid { grid-template-columns: repeat(2, 1fr); }
+    .gift.is-latest .gift-link-card { column-gap: 1.75rem; padding-right: 1.75rem; }
+    .gift.is-latest .gift-scene-wrap { min-height: 280px; }
+    .jul-hero .container { grid-template-columns: minmax(0, 1fr) 170px; gap: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+    .page-hero { padding: 7rem 1.2rem 2.5rem; }
+    .gifts-section { padding: 1.5rem 1.2rem 5rem; }
+    .page-hero.jul-hero { padding: 6rem 1.2rem 1.5rem; }
+    .gift-page { padding: 6rem 1.2rem 4rem; }
+    .gift-body { padding: 2.3rem 1.4rem 1.6rem; }
+    .gift-points > li, .gift-points > div { padding-left: 4.2rem; }
+    .gift-more-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .gift-more-art { width: 120px; }
+}
+
+@media (max-width: 600px) {
+    .gifts-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .jul-hero .container { grid-template-columns: 1fr; gap: 0.5rem; }
+    .jul-hero-forest .jul-forest-trees { -webkit-mask-image: none; mask-image: none; height: 220px; }
+    /* Texten går över hela bredden: snön faller bara över skogen nedanför den */
+    .jul-sky-overview .jul-hero::before { -webkit-mask-image: linear-gradient(transparent calc(100% - 235px), #000 calc(100% - 190px)); mask-image: linear-gradient(transparent calc(100% - 235px), #000 calc(100% - 190px)); }
+    .jul-sky-overview .jul-hero::after, .gift-page::before { width: 120px; height: 120px; top: 4.6rem; right: -26px; }
+    .jul-hero-art { max-width: 130px; }
+    .gift-scene-wrap { height: 150px; }
+    /* På mobil staplas senaste klappen som de andra korten, men behåller etikett och beskrivning */
+    .gift.is-latest .gift-link-card { display: flex; padding: 0 1.5rem 1.5rem; }
+    .gift.is-latest .gift-scene-wrap { height: auto; min-height: 0; margin: 0 -1.5rem 1.25rem; border-radius: 17px 17px 0 0; }
+    .gift.is-latest .gift-text { padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-hero h1, .page-hero .hero-text, .jul-scene, .jul-hero-art, .jul::before { animation: none; }
+    .jul-snow-toggle { display: none; }
+    .gift-link-card, .gift-parcel, .gift-cta, .gift-cta::after, .gift-btn, .gift-btn::after, .gift-more-card, .gift-more-cta::after { transition: none; }
+    .jul-sled-btn, .jul-sled, .jul-rider, .jul-santa-standing, .jul-bubble,
+    .jul-santa.is-out .jul-sled-btn, .jul-santa.is-out .jul-sled, .jul-santa.is-out .jul-rider,
+    .jul-santa.is-out .jul-santa-standing, .jul-bubble.is-visible { transition: none; }
+    .gift-link-card:hover, .gift-link-card:focus-within, .gift.is-latest .gift-link-card:hover, .gift.is-latest .gift-link-card:focus-within,
+    .gift-btn:hover, .gift-btn:focus-visible, .gift-more-card:hover, .gift-more-card:focus-visible { transform: none; }
+    .gift-link-card:hover .gift-parcel, .gift-link-card:focus-within .gift-parcel { transform: none; }
+}
+
+@media (forced-colors: active) {
+    .gift-link-card, .gift-card, .gift-btn, .gift-more-card, .jul-snow-toggle { border: 1px solid CanvasText; }
+    .gift-link:focus-visible::after, .jul-sled-btn:focus-visible { outline-color: Highlight; box-shadow: none; }
+}
+
+@media print {
+    .jul-stage, .gift-share, .jul-snow-toggle { display: none; }
+    .gift-page, .jul-sky-overview, .jul-sky-overview .gifts-section { background: none; }
+    .gift-page::before, .jul-sky::before, .jul-hero-forest, .jul-sky-overview .jul-hero::after { display: none; }
+}

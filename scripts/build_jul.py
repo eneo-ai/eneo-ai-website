@@ -1,0 +1,598 @@
+#!/usr/bin/env python3
+"""Genererar Jul med Eneo: översiktssidan, en sida per klapp och delningsbilder.
+
+Kör:  python3 scripts/build_jul.py /sökväg/till/eneo-ai-website [--no-images | --image=<id>]
+  --no-images hoppar över delningsbilderna (då behövs varken Playwright eller Pillow).
+  --image=<id> bygger bara delningsbilden för en klapp (eller "jul-med-eneo" för översikten).
+  Utan flaggan krävs:  pip install playwright pillow && playwright install chromium
+
+Förutsättning: menylänken "Jul med Eneo" (class="nav-jul") ska redan finnas i utbildningar.html,
+eftersom sidhuvud, meny och sidfot hämtas därifrån.
+
+Resultatet är vanliga statiska filer som sedan kan redigeras för hand:
+  jul-med-eneo.html            översikten
+  jul/<id>.html                en sida per klapp
+  public/images/jul/<id>.png   delningsbild 1200×630 per sida
+"""
+import asyncio
+import html
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+repo = Path(sys.argv[1]).resolve()
+YEAR = 2026
+SITE = "https://eneo.ai/"
+e = lambda s: html.escape(s, quote=False)
+ea = lambda s: html.escape(s, quote=True)
+
+# Varje klapp: nyaste överst. "points" är (rubrik, text); "terms" ger en ordlista i stället.
+# Det finns ingen förplanerad kalender: "day" sätts till den dag i december då klappen läggs till.
+GIFTS = [
+    dict(id="ai-pa-10-minuter", day=2, kind="Utbildning",
+         title="AI på 10 minuter",
+         lead="Årets första klapp är en snabbkurs i AI för dig som arbetar i offentlig sektor. Fem korta kapitel, en kontrollfråga i varje och inga förkunskaper.",
+         points=[
+             ("Vad AI är och kan", "Sex grundförmågor och tre sätt att ha dem inkopplade, från assistent till AI-agent."),
+             ("Var AI brister", "Åtta begränsningar att känna till, så att du vet när du ska granska lite extra."),
+             ("Vad lagen säger", "EU:s AI-förordning och dess fyra risknivåer, förklarade på två minuter."),
+             ("Rätt verktyg för rätt sak", "Tre sorters AI-verktyg, och vad du får mata in i vart och ett."),
+         ],
+         href="ai-pa-10-minuter.html", link="Starta snabbkursen", ext=False),
+]
+assert len({g["id"] for g in GIFTS}) == len(GIFTS)
+
+OVERVIEW_TITLE = "Jul med Eneo - Eneo.ai"
+OVERVIEW_DESC = ("Jul med Eneo: under december delar vi ut tidiga julklappar med guider, tips och roliga inslag "
+                 "om Eneo och AI. Titta in då och då och öppna en ny klapp.")
+
+GIFT_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+             'stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 '
+             '2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>')
+
+# ── Julscener vid sidan av klappen (ren dekoration, egna illustrationer) ──
+def tomte(x, y, hat="#c0504d", coat="#5b6b82"):
+    return (f'<g transform="translate({x} {y})">'
+            f'<ellipse cx="-8" cy="82" rx="8" ry="4" fill="#3b4658"/><ellipse cx="8" cy="82" rx="8" ry="4" fill="#3b4658"/>'
+            f'<path d="M-19 80Q-22 40 0 34Q22 40 19 80Z" fill="{coat}"/>'
+            f'<path d="M-15 42Q0 88 15 42Q0 32-15 42Z" fill="#dbe3ee"/>'
+            f'<path d="M-21 44Q-6-24 8-42Q9-8 21 44Q0 33-21 44Z" fill="{hat}"/>'
+            f'<circle cx="8" cy="-42" r="5" fill="#dbe3ee"/><circle cx="0" cy="43" r="5.5" fill="#e3a98c"/></g>')
+
+
+def tree(x, y, k=1.0, colors=("#2f6f5e", "#37806c", "#3f8d77"), trunk="#7a5a3c", snow="#dbe3ee"):
+    c1, c2, c3 = colors
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<rect x="-8" y="232" width="16" height="36" rx="3" fill="{trunk}"/>'
+            f'<path d="M0 104 70 244Q0 260-70 244Z" fill="{c1}"/>'
+            f'<path d="M0 50 54 170Q0 184-54 170Z" fill="{c2}"/>'
+            f'<path d="M0 0 40 96Q0 108-40 96Z" fill="{c3}"/>'
+            f'<path d="M-40 96Q-20 104 0 99Q20 106 40 96Q20 102 0 95Q-20 100-40 96Z" fill="{snow}" opacity=".7"/>'
+            f'<path d="M-54 170Q-27 180 0 174Q27 182 54 170Q27 177 0 169Q-27 175-54 170Z" fill="{snow}" opacity=".7"/></g>')
+
+
+def forest():
+    """Skogen bakom klappen: en ljus, avlägsen trädrad och en närmare, mörkare rad. Marken ligger vid y=300."""
+    # Färgerna är CSS-variabler, så att skogen kan vara dag i ljust tema och natt i mörkt
+    far = ("var(--jul-far-1)", "var(--jul-far-2)", "var(--jul-far-3)")
+    mid = ("var(--jul-mid-1)", "var(--jul-mid-2)", "var(--jul-mid-3)")
+    out = []
+    # (x, skala) – avlägsna träd, jämnt utspridda med lite variation
+    far_trees = [(20, .40), (84, .52), (150, .44), (214, .58), (290, .46), (356, .54), (430, .42), (498, .60), (570, .48),
+                 (640, .56), (716, .44), (790, .62), (864, .46), (936, .54), (1008, .42), (1080, .58), (1150, .48),
+                 (1222, .56), (1296, .44), (1366, .60), (1440, .46), (1510, .54), (1580, .42)]
+    # Mönstret upprepas på båda sidor (x −1200 till 2800), så att breda skärmar får fler träd
+    # i stället för en uppförstorad skog där topparna kapas. Mitten (x 0–1600) är oförändrad.
+    wide = lambda trees: [(x + dx, k) for dx in (-1600, 0, 1600) for x, k in trees if -1240 < x + dx < 2840]
+    for x, k in wide(far_trees):
+        out.append(tree(x, 300 - 262 * k, k, far, "var(--jul-trunk-far)", "var(--jul-tree-snow)"))
+    # närmare träd, glesare och större
+    mid_trees = [(52, .70), (176, .84), (322, .66), (468, .90), (606, .72), (750, .86), (900, .68), (1044, .92),
+                 (1186, .74), (1330, .88), (1474, .70), (1566, .80)]
+    for x, k in wide(mid_trees):
+        out.append(tree(x, 304 - 262 * k, k, mid, "var(--jul-trunk-mid)", "var(--jul-tree-snow)"))
+    return ('<svg class="jul-forest-trees" viewBox="-1200 0 4000 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
+            + ''.join(out).replace('fill="var(', 'style="fill:var(') + '</svg>')
+
+
+# Snökullarnas överkant, som marken börjar med
+SNOW_EDGE = ('<svg class="jul-snow-edge" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+             '<path d="M0 34Q200 4 420 26T860 22T1280 30T1600 16V60H0Z" style="fill:var(--jul-snow-back)"/>'
+             '<path d="M0 46Q260 20 520 40T1040 34T1600 38V60H0Z" style="fill:var(--jul-snow)"/></svg>')
+
+
+def lantern(x, y, gid):
+    return (f'<g transform="translate({x} {y})">'
+            f'<circle cx="0" cy="14" r="40" fill="url(#{gid})"/>'
+            '<path d="M-7-6Q0-20 7-6" fill="none" stroke="#3b4658" stroke-width="2.5" stroke-linecap="round"/>'
+            '<path d="M-11 0 0-8 11 0Z" fill="#3b4658"/><rect x="-10" y="0" width="20" height="26" rx="3" fill="#3b4658"/>'
+            '<rect x="-6" y="4" width="12" height="18" rx="2" fill="#f6d58a"/><rect x="-12" y="26" width="24" height="4" rx="2" fill="#3b4658"/></g>')
+
+
+def parcel(x, y, w, h, color, ribbon="#e9b44c"):
+    return (f'<g transform="translate({x} {y})"><rect width="{w}" height="{h}" rx="3" fill="{color}"/>'
+            f'<path d="M{w/2} 0V{h}M0 {h*0.45}H{w}" stroke="{ribbon}" stroke-width="4"/>'
+            f'<path d="M{w/2} 0c-5-9-13-7-12-2s7 4 12 2ZM{w/2} 0c5-9 13-7 12-2s-7 4-12 2Z" fill="{ribbon}"/></g>')
+
+
+def star4(x, y, r=5, o=0.8):
+    q = r * 0.28
+    return f'<path d="M{x} {y-r}l{q} {r-q} {r-q} {q}-{r-q} {q}-{q} {r-q}-{q}-{r-q}-{r-q}-{q} {r-q}-{q}Z" fill="#e9b44c" opacity="{o}"/>'
+
+
+def glow(gid):
+    return (f'<defs><radialGradient id="{gid}"><stop offset="0" stop-color="#f6d58a" stop-opacity=".5"/>'
+            '<stop offset="1" stop-color="#f6d58a" stop-opacity="0"/></radialGradient></defs>')
+
+
+GROUND = '<ellipse cx="110" cy="{y}" rx="106" ry="15" fill="#c9d6e6" opacity=".45"/>'
+
+SNOWMAN = ('<path d="M-26 492-46 478M26 492 46 476" stroke="#7a5a3c" stroke-width="3" stroke-linecap="round"/>'
+           '<circle cx="0" cy="530" r="34" fill="#dbe3ee" stroke="#b9c7d9" stroke-width="1.5"/>'
+           '<circle cx="0" cy="482" r="24" fill="#dbe3ee" stroke="#b9c7d9" stroke-width="1.5"/>'
+           '<path d="M-22 498Q0 510 22 498L20 506Q0 517-20 506Z" fill="#c0504d"/><path d="M12 506l6 22h-10Z" fill="#c0504d"/>'
+           '<path d="M-21 462H21L16 440H-16Z" fill="#3b4658"/><rect x="-26" y="460" width="52" height="6" rx="3" fill="#3b4658"/>'
+           '<circle cx="-8" cy="478" r="2.5" fill="#3b4658"/><circle cx="8" cy="478" r="2.5" fill="#3b4658"/>'
+           '<path d="M0 484l16 4-16 3Z" fill="#e08a4a"/>'
+           '<circle cx="0" cy="520" r="2.5" fill="#3b4658"/><circle cx="0" cy="534" r="2.5" fill="#3b4658"/>')
+
+# Vänster: gran, klappar, tomte, snögubbe och lykta i en och samma scen
+SCENE_LEFT = ('<svg viewBox="0 0 220 340" aria-hidden="true" focusable="false">' + glow("jul-glow-l")
+              + star4(24, 70, 6, 0.7) + star4(196, 120, 4, 0.55) + star4(40, 176, 3.5, 0.5)
+              + GROUND.format(y=318) + tree(112, 46) +
+              '<path d="m112 22 4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.7-8.8 4.7 1.7-9.8-7.2-7 9.9-1.4Z" fill="#e9b44c"/>'
+              '<circle cx="98" cy="120" r="4.5" fill="#e9b44c"/><circle cx="128" cy="178" r="4.5" fill="#c0504d"/>'
+              '<circle cx="90" cy="196" r="4.5" fill="#e9b44c"/><circle cx="140" cy="250" r="4.5" fill="#e9b44c"/>'
+              '<circle cx="112" cy="232" r="4.5" fill="#c0504d"/><circle cx="150" cy="276" r="4.5" fill="#c0504d"/>'
+              + parcel(126, 290, 28, 24, "#0d64b3") + parcel(100, 298, 22, 16, "#a8544f", "#dbe3ee")
+              + tomte(190, 232)
+              + f'<g transform="translate(38 316) scale(.6) translate(0 -564)">{SNOWMAN}</g>'
+              + lantern(80, 286, "jul-glow-l")
+              + '</svg>')
+
+# Höger: släde, klappar och tomte
+SCENE_RIGHT = ('<svg viewBox="0 0 220 340" aria-hidden="true" focusable="false">'
+               + star4(40, 70, 5, 0.65) + star4(120, 40, 3.5, 0.5) + star4(196, 96, 4.5, 0.6)
+               + GROUND.format(y=318) + tree(168, 150, 0.6) + tomte(34, 232, hat="#a8544f", coat="#4f6b62") +
+               '<g transform="translate(70 242)">'
+               '<path d="M-4 44C-24 44-24 72 0 72H126" fill="none" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>'
+               '<path d="M22 72V52M104 72V52" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>'
+               '<path d="M4 54Q6 30 30 30H98V10Q124 8 124 34V54Z" fill="#a8544f"/>'
+               '<rect x="26" y="0" width="36" height="30" rx="3" fill="#0d64b3"/><path d="M44 0V30M26 14H62" stroke="#e9b44c" stroke-width="5"/>'
+               '<rect x="64" y="10" width="28" height="20" rx="3" fill="#37806c"/><path d="M78 10V30" stroke="#dbe3ee" stroke-width="4"/>'
+               '<path d="M44 0C38-10 28-8 30-2s8 4 14 2ZM44 0C50-10 60-8 58-2s-8 4-14 2Z" fill="#e9b44c"/>'
+               '</g></svg>')
+
+# Tomten på sin kälke, på väg ut ur bild till höger. Vid skärmkanten syns kälkens bakdel,
+# tomtens rygg, hårsvallet och luvan som fladdrar bakåt.
+SLED = ('<svg class="jul-sled" viewBox="0 0 200 130" aria-hidden="true" focusable="false">'
+        '<path d="M10 113H150C178 113 178 84 158 84" fill="none" stroke="#c98f1f" stroke-width="5" stroke-linecap="round"/>'
+        '<path d="M40 113V95M132 113V95" stroke="#c98f1f" stroke-width="5" stroke-linecap="round"/>'
+        # säcken med klappar längst fram
+        '<rect x="112" y="30" width="18" height="16" rx="2" fill="#0d64b3"/><path d="M121 30V46" stroke="#e9b44c" stroke-width="3"/>'
+        '<path d="M94 78Q88 46 114 42Q140 46 138 78Z" fill="#8a6748"/><path d="M104 46Q114 40 126 46" fill="none" stroke="#6b4f37" stroke-width="3" stroke-linecap="round"/>'
+        # jultomtens röda rock, vit krage och arm med vante
+        '<g class="jul-rider"><path d="M40 80Q36 44 62 40Q88 42 90 80Z" fill="#c0504d"/>'
+        '<path d="M48 44Q62 36 78 44Q64 52 48 44Z" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+        '<path d="M70 56Q90 58 104 68" fill="none" stroke="#a8433f" stroke-width="9" stroke-linecap="round"/>'
+        '<circle cx="107" cy="70" r="6" fill="#2b3340"/></g>'
+        # kälkens gröna korg med högt ryggstöd och guldkant
+        '<path d="M18 97V58Q18 44 32 46V74H142Q162 74 166 97Z" fill="#2f6f5e"/>'
+        '<path d="M22 86H160" stroke="#e9b44c" stroke-width="3" stroke-linecap="round"/>'
+        '<g class="jul-rider">'
+        # ansikte, skägg och näsa (hamnar utanför bild)
+        '<circle cx="66" cy="30" r="13" fill="#e3a98c"/>'
+        '<path d="M70 34Q90 40 82 64Q66 58 64 40Z" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/><circle cx="79" cy="31" r="4" fill="#dd9a7c"/>'
+        # hårsvall över bakhuvudet och ner i nacken
+        '<ellipse cx="58" cy="32" rx="13" ry="15" fill="#e8edf4"/>'
+        '<path d="M56 22Q40 26 38 40Q36 50 44 56Q46 46 54 44Q60 40 60 30Z" fill="#e8edf4"/>'
+        '<path d="M44 36Q34 40 34 50Q40 48 46 50Z" fill="#e8edf4"/>'
+        # luvan med vit kant och tofs som fladdrar bakåt
+        '<path d="M50 26Q58 0 82 22Q66 16 50 26Z" fill="#c0504d"/>'
+        '<path d="M62 8Q40-4 20 16Q40 10 56 20Z" fill="#c0504d"/><circle cx="18" cy="17" r="6" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+        '<path d="M49 27Q66 16 83 23" fill="none" stroke="#e8edf4" stroke-width="6" stroke-linecap="round"/>'
+        '</g></svg>')
+
+# Jultomten stående bredvid kälken (visas när man klickar på honom): röd rock med vit kant,
+# svart bälte med guldspänne, stövlar, yvigt skägg och luva. Han vinkar med ena handen.
+SANTA_STANDING = ('<svg class="jul-santa-standing" id="jul-santa-standing" viewBox="-36 -62 72 150" aria-hidden="true" focusable="false">'
+                  # stövlar och ben
+                  '<path d="M-16 66H-3V80H-20Q-22 74-16 72Z" fill="#2b3340"/><path d="M16 66H3V80H20Q22 74 16 72Z" fill="#2b3340"/>'
+                  # armar: en nedåt, en som vinkar
+                  '<path d="M-17 26Q-28 34-26 48" fill="none" stroke="#a8433f" stroke-width="10" stroke-linecap="round"/><circle cx="-26" cy="51" r="6" fill="#2b3340"/>'
+                  '<path d="M17 26Q28 20 29 4" fill="none" stroke="#a8433f" stroke-width="10" stroke-linecap="round"/>'
+                  '<rect x="23" y="-2" width="12" height="6" rx="3" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/><circle cx="29" cy="-8" r="6.5" fill="#2b3340"/>'
+                  # rock med vit knäppning och fåll, bälte med spänne
+                  '<path d="M-21 68Q-25 18 0 14Q25 18 21 68Z" fill="#c0504d"/>'
+                  '<rect x="-3.5" y="18" width="7" height="48" fill="#e8edf4"/>'
+                  '<rect x="-23" y="62" width="46" height="9" rx="4.5" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+                  '<rect x="-22" y="42" width="44" height="8" fill="#2b3340"/><rect x="-6" y="40.5" width="12" height="11" rx="2" fill="none" stroke="#e9b44c" stroke-width="2.5"/>'
+                  # huvud, skägg, mustasch, näsa och ögon
+                  '<circle cx="0" cy="0" r="14" fill="#e3a98c"/>'
+                  '<path d="M-15-1Q-19 28 0 36Q19 28 15-1Q9 8 0 6Q-9 8-15-1Z" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+                  '<path d="M0 6Q-6 2-11 6Q-6 12 0 8Q6 12 11 6Q6 2 0 6Z" fill="#f6f8fb" stroke="#b9c7d9" stroke-width=".8"/>'
+                  '<circle cx="0" cy="3" r="3.8" fill="#dd9a7c"/><circle cx="-5.5" cy="-3" r="1.6" fill="#2b3340"/><circle cx="5.5" cy="-3" r="1.6" fill="#2b3340"/>'
+                  # luva med vit kant och tofs
+                  '<path d="M-14-9Q-12-36 6-38Q24-36 28-12Q20-24 12-20Q15-13 14-9Z" fill="#c0504d"/>'
+                  '<rect x="-17" y="-14" width="34" height="9" rx="4.5" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+                  '<circle cx="28" cy="-10" r="5.5" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+                  '</svg>')
+
+# Kälkens spår i snön: slingrar sig tvärs över hela sidan, nedanför illustrationerna
+TRACK_PATH = "M0 34C90 8 170 92 300 74S470 6 600 40S800 108 900 78S970 56 1000 60"
+TRACKS = ('<svg class="jul-tracks-lines" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+          f'<path d="{TRACK_PATH}" vector-effect="non-scaling-stroke"/>'
+          f'<path d="{TRACK_PATH}" transform="translate(0 10)" vector-effect="non-scaling-stroke"/></svg>')
+
+
+# ── Sidmall: sidhuvud, meny och sidfot hämtas från en befintlig sida ──
+template = (repo / "utbildningar.html").read_text(encoding="utf-8")
+head_end = template.index('<main id="main-content">')
+main_end = template.index("</main>") + len("</main>")
+TOP, BOTTOM = template[:head_end], template[main_end:]
+OLD_TITLE = "Utbildningar - Lär dig använda Eneo.ai"
+OLD_DESC = ("Utbildningar inom Eneo.ai för alla nivåer - från introduktion till avancerad "
+            "användning. Videokurser, exempel och praktiska tips för offentlig sektor.")
+assert TOP.count(OLD_TITLE) == 2 and TOP.count(OLD_DESC) == 2
+assert 'class="nav-jul"' in TOP, "menylänken Jul med Eneo saknas i mallen"
+
+
+def shell(title, desc, url, image, image_alt, prefix):
+    """Returnerar (top, bottom) för en sida. prefix är '' eller '../'."""
+    top = TOP.replace(OLD_TITLE, ea(title)).replace(OLD_DESC, ea(desc))
+    top = top.replace("https://eneo.ai/utbildningar.html", SITE + url)
+    top = top.replace('content="https://eneo.ai/public/og-image.png"', f'content="{SITE}{image}"')
+    top = top.replace('<meta property="og:image:alt" content="Eneo AI" />',
+                      f'<meta property="og:image:alt" content="{ea(image_alt)}" />')
+    top = top.replace('<link rel="stylesheet" href="css/pages/utbildningar.css?v=13">',
+                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=7">')
+    top = top.replace('<a href="utbildningar.html" class="nav-active">', '<a href="utbildningar.html">')
+    top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
+                      '<a href="jul-med-eneo.html" class="nav-jul nav-active" aria-current="page">', 1)
+    # Mobilmenyns länk (den som återstår) markeras också som aktuell sida
+    top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
+                      '<a href="jul-med-eneo.html" class="nav-jul" aria-current="page">', 1)
+    bottom = BOTTOM.replace('<script src="js/main.js?v=4"></script>',
+                            '<script src="js/main.js?v=4"></script>\n    <script src="js/jul-med-eneo.js?v=2"></script>')
+    assert "jul-med-eneo.css" in top and top.count("nav-active") == 1 and "jul-med-eneo.js" in bottom
+    assert f'{SITE}{image}' in top and ea(image_alt) in top
+    if prefix:
+        fix = lambda s: re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|data:)([^"]+)"', rf'\1="{prefix}\2"', s)
+        top, bottom = fix(top), fix(bottom)
+    return top, bottom
+
+
+def local(href, prefix):
+    return href if href.startswith(("http", "mailto:")) else prefix + href
+
+
+def link_html(cls, href, text, ext, prefix=""):
+    if ext:
+        return (f'<a class="{cls}" href="{ea(href)}" target="_blank" rel="noopener">{e(text)}'
+                f'<span class="sr-only"> (öppnas i ny flik)</span></a>')
+    return f'<a class="{cls}" href="{ea(local(href, prefix))}">{e(text)}</a>'
+
+
+# ── Översikten ──
+def parcel_body(v):
+    """Ett illustrerat paket i en ruta på 120×100 (botten vid y=88). Fem varianter."""
+    bow = lambda x, y, c: f'<path d="M{x} {y}c-7-13-19-10-17-3s10 6 17 3ZM{x} {y}c7-13 19-10 17-3s-10 6-17 3Z" fill="{c}"/><circle cx="{x}" cy="{y}" r="4" fill="{c}"/>'
+    if v == 0:    # blått paket med lock och guldband
+        return ('<rect x="30" y="38" width="60" height="50" rx="4" fill="#0d64b3"/><rect x="26" y="30" width="68" height="14" rx="4" fill="#2a86d8"/>'
+                '<path d="M60 30V88" stroke="#e9b44c" stroke-width="8"/>' + bow(60, 30, "#e9b44c"))
+    if v == 1:    # brett rött paket med vitt band
+        return ('<rect x="18" y="48" width="84" height="40" rx="4" fill="#c0504d"/>'
+                '<path d="M60 48V88M18 67H102" stroke="#f4f7fb" stroke-width="7"/>' + bow(60, 48, "#f4f7fb"))
+    if v == 2:    # två gröna paket på varandra
+        return ('<rect x="22" y="56" width="76" height="32" rx="4" fill="#2f8f72"/><path d="M60 56V88" stroke="#e9b44c" stroke-width="7"/>'
+                '<rect x="38" y="28" width="44" height="28" rx="4" fill="#4fb394"/><path d="M60 28V56" stroke="#e9b44c" stroke-width="7"/>'
+                + bow(60, 28, "#e9b44c"))
+    if v == 3:    # högt guldfärgat paket med rött band
+        return ('<rect x="36" y="24" width="48" height="64" rx="4" fill="#e9b44c"/>'
+                '<path d="M60 24V88M36 52H84" stroke="#c0504d" stroke-width="7"/>' + bow(60, 24, "#c0504d"))
+    # ett rött och ett blått paket bredvid varandra
+    return ('<rect x="14" y="56" width="40" height="32" rx="4" fill="#c0504d"/><path d="M34 56V88" stroke="#e9b44c" stroke-width="6"/>' + bow(34, 56, "#e9b44c")
+            + '<rect x="52" y="38" width="50" height="50" rx="4" fill="#0d64b3"/><path d="M77 38V88M52 60H102" stroke="#f4f7fb" stroke-width="6"/>' + bow(77, 38, "#f4f7fb"))
+
+
+# Ljusa, glada vinterhimlar för klappkortens små scener: (himmel, ljusare ton nedtill)
+SCENE_SKIES = [("#a9d8f5", "#d6eefc"), ("#b5e6cf", "#dcf5e9"), ("#fbc9c4", "#fde6e2"), ("#fbdc93", "#fdf0cc"), ("#cfc8f4", "#e8e4fb")]
+
+
+def gift_scene(i):
+    """En liten julscen till ett klappkort: kvällshimmel, snö, ett stort paket och en figur bredvid."""
+    v = i % 5
+    gid = f"jul-kort-glow-{i}"
+    sky, sky2 = SCENE_SKIES[v]
+    # mjuk vintersol, glittrande stjärnor och stora snöflingor
+    decor = (f'<defs><linearGradient id="jul-kort-sky-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky}"/>'
+             f'<stop offset="1" stop-color="{sky2}"/></linearGradient></defs>'
+             f'<rect width="320" height="180" fill="url(#jul-kort-sky-{i})"/>'
+             '<circle cx="270" cy="40" r="46" fill="#fff" opacity=".28"/><circle cx="270" cy="40" r="26" fill="#fffbe8" opacity=".85"/>'
+             + star4(40, 36, 7, 1) + star4(196, 30, 4.5, 0.9) + star4(118, 56, 3.5, 0.8)
+             + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity="{o}"/>' for x, y, r, o in
+                       [(66, 74, 3, .95), (150, 46, 2.4, .9), (232, 92, 3, .95), (304, 112, 2.4, .85), (18, 112, 2.6, .9),
+                        (180, 104, 2.2, .85), (96, 30, 2.2, .9), (226, 14, 2.2, .85), (20, 58, 2, .85), (136, 86, 2, .8)]))
+    if v == 0:
+        prop = tree(244, 44, 0.42)
+    elif v == 1:
+        prop = f'<g transform="translate(246 84) scale(.82)">{tomte(0, 0)}</g>'
+    elif v == 2:
+        prop = lantern(244, 118, gid) + tree(286, 84, 0.26)
+    elif v == 3:
+        prop = f'<g transform="translate(246 154) scale(.56) translate(0 -564)">{SNOWMAN}</g>'
+    else:
+        prop = tree(232, 70, 0.32) + f'<g transform="translate(276 96) scale(.66)">{tomte(0, 0, hat="#e9b44c", coat="#4f6b62")}</g>'
+    return (f'<svg class="gift-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
+            + glow(gid) + decor
+            + '<path d="M0 150Q70 122 160 140T320 128V180H0Z" fill="#eaf2fa"/>'
+            + prop
+            + f'<g transform="translate(44 28) scale(1.38)"><g class="gift-parcel">{parcel_body((i * 2 + 1) % 5)}</g></g>'
+            + '<path d="M0 162Q90 146 190 158T320 152V180H0Z" fill="#fff"/>'
+            + '</svg>')
+
+
+def more_art():
+    """Tre små paket till rutan "Fler klappar"."""
+    return ('<svg class="gift-more-art" viewBox="0 0 210 96" aria-hidden="true" focusable="false">'
+            '<ellipse cx="105" cy="88" rx="100" ry="8" fill="#c9d6e6" opacity=".45"/>'
+            + f'<g transform="translate(-14 14) scale(.84)">{parcel_body(1)}</g>'
+            + f'<g transform="translate(50 0)">{parcel_body(0)}</g>'
+            + f'<g transform="translate(124 14) scale(.84)">{parcel_body(3)}</g></svg>')
+
+
+# Snödriva som ligger över kortets överkant
+SNOWCAP = ('<svg class="gift-snowcap" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+           '<path d="M2 14Q2 2 16 3H304Q318 2 318 14Q316 24 304 20Q294 32 278 21Q260 13 242 23Q224 33 204 21Q186 12 166 21Q148 31 126 21'
+           'Q108 12 90 23Q70 33 52 21Q36 12 20 21Q6 28 2 14Z" fill="#f7f9fc" stroke="#cdd8e6" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>')
+
+
+def overview_card(i, g):
+    # Kortet är en vanlig ruta med en rubrik. Länken ligger i rubriken och sträcks ut över hela
+    # kortet med CSS, så att skärmläsare får ett kort länknamn och klapparna går att nå via rubriker.
+    return f"""                    <li class="gift" data-publiceras="{YEAR}-12-{g['day']:02d}">
+                        <div class="gift-link-card">
+                            <span class="gift-scene-wrap" style="background:{SCENE_SKIES[i % 5][0]}">{gift_scene(i)}</span>
+                            {SNOWCAP}
+                            <div class="gift-text">
+                                <p class="gift-latest-label">Senaste klappen</p>
+                                <p class="gift-kind">{e(g['kind'])} · {g['day']} december</p>
+                                <h3 class="gift-title"><a class="gift-link" href="jul/{g['id']}.html">{e(g['title'])}</a></h3>
+                                <p class="gift-summary">{e(g['lead'])}</p>
+                                <span class="gift-cta" aria-hidden="true">Öppna klappen</span>
+                            </div>
+                        </div>
+                    </li>"""
+
+
+# Knapp som pausar snöfallet (WCAG 2.2.2). Visas av js/jul-med-eneo.js när snön faktiskt rör sig.
+SNOW_TOGGLE = '<button type="button" class="jul-snow-toggle" data-snow-toggle hidden>Pausa snöfallet</button>'
+
+
+def santa_html():
+    """Jultomten i kälken (påskägget), delas av översikten och klappsidorna."""
+    return f"""<div class="jul-santa" id="jul-santa">
+                            <button type="button" class="jul-sled-btn" id="jul-sled-btn" aria-label="Hälsa på tomten">{SLED}</button>
+                            {SANTA_STANDING}
+                            <p class="jul-bubble" id="jul-bubble" aria-live="polite"></p>
+                        </div>"""
+
+
+def build_overview():
+    top, bottom = shell(OVERVIEW_TITLE, OVERVIEW_DESC, "jul-med-eneo.html", "public/images/jul/jul-med-eneo.png",
+                        "Jul med Eneo: tidiga julklappar under december", "")
+    cards = "\n".join(overview_card(i, g) for i, g in enumerate(GIFTS))
+    teaser_scene = ('<svg class="gift-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
+                    + glow("jul-kort-glow-t") + '<rect width="320" height="180" fill="#dbe7f3"/>'
+                    + star4(40, 34, 6, 1) + star4(280, 30, 4.5, 0.9) + star4(170, 22, 3.5, 0.8)
+                    + '<circle cx="70" cy="70" r="2.6" fill="#fff"/><circle cx="250" cy="80" r="2.6" fill="#fff"/><circle cx="120" cy="44" r="2.2" fill="#fff"/><circle cx="300" cy="110" r="2.2" fill="#fff"/>'
+                    + '<path d="M0 150Q70 122 160 140T320 128V180H0Z" fill="#eef4fa"/>'
+                    + tree(70, 60, 0.36) + lantern(128, 122, "jul-kort-glow-t")
+                    + f'<g transform="translate(186 84) scale(.82)">{tomte(0, 0)}</g>'
+                    # Tomtens skylt: en liten träskylt på en pinne, lite på sned
+                    + '<g transform="rotate(-4 262 120)"><rect x="259.5" y="104" width="5" height="54" rx="1.5" fill="#8a6a45"/>'
+                    '<rect x="218" y="70" width="88" height="40" rx="5" fill="#f3dfb8" stroke="#8a6a45" stroke-width="2.5"/>'
+                    '<text class="gift-sign-text" x="262" y="87" text-anchor="middle">Fler julklappar</text>'
+                    '<text class="gift-sign-text" x="262" y="102" text-anchor="middle">tack!</text></g>'
+                    + '<path d="M0 162Q90 146 190 158T320 152V180H0Z" fill="#fff"/></svg>')
+    main = f"""<main id="main-content" class="jul jul-sky jul-sky-overview">
+        <!-- Page Hero -->
+        <section class="page-hero jul-hero">
+            <!-- Skogen och snökanten i bakgrunden: samma vinterlandskap som på klappsidorna -->
+            <div class="jul-hero-forest" aria-hidden="true">{forest()}{SNOW_EDGE}</div>
+            <div class="container">
+                <div class="jul-hero-text">
+                    <span class="label">Tidiga julklappar · December {YEAR}</span>
+                    <h1>Jul med <em>Eneo</em></h1>
+                    <p class="hero-text">Under december delar vi ut små klappar då och då: guider, tips och något att le åt. Titta in igen, snart ligger det en ny under granen.</p>
+                    <div class="jul-hero-meta">
+                        <p class="gifts-status" id="gifts-status" role="status"></p>
+                        {SNOW_TOGGLE}
+                    </div>
+                </div>
+                <div class="jul-hero-art" aria-hidden="true">{SCENE_LEFT}</div>
+            </div>
+        </section>
+
+        <!-- Klappar -->
+        <section class="gifts-section" aria-labelledby="gifts-heading">
+            <div class="container">
+                <h2 id="gifts-heading" class="sr-only">Klapparna</h2>
+                <!--
+                    Så lägger du till en klapp:
+                    1. Skapa klappens egen sida i jul/ (kopiera en befintlig) och en delningsbild i public/images/jul/.
+                    2. Kopiera ett <li class="gift"> här och lägg det överst i listan (före rutan "Fler klappar är på väg").
+                    data-publiceras="ÅÅÅÅ-MM-DD" gör att klappen visas först det datumet (svensk tid).
+                    Utelämna attributet för att visa klappen direkt.
+                    Testa andra datum: lägg till ?datum=2026-12-10 i adressen.
+                -->
+                <ul class="gifts-grid" id="gifts-grid" data-year="{YEAR}">
+{cards}
+                    <li class="gift-teaser" id="gifts-teaser">
+                        <span class="gift-scene-wrap">{teaser_scene}</span>
+                        {SNOWCAP}
+                        <h3 class="gift-teaser-title">Fler klappar är på väg</h3>
+                        <p class="gift-teaser-text">Tomten har redan skrivit sin önskan på skylten: fler julklappar, tack! Titta in igen om några dagar.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>"""
+    (repo / "jul-med-eneo.html").write_text(top + main + bottom, encoding="utf-8")
+
+
+# ── En sida per klapp ──
+def body_html(g, prefix):
+    parts = []
+    if "video" in g:
+        vid, vtitle = g["video"]
+        parts.append(f"""                        <div class="gift-video">
+                            <iframe src="https://www.youtube.com/embed/{vid}" title="{ea(vtitle)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>""")
+    if "terms" in g:
+        rows = "\n".join(f"                            <div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>" for t, d in g["terms"])
+        parts.append(f'                        <dl class="gift-points">\n{rows}\n                        </dl>')
+    else:
+        rows = "\n".join(f"                            <li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in g["points"])
+        parts.append(f'                        <ul class="gift-points">\n{rows}\n                        </ul>')
+    return "\n".join(parts)
+
+
+def build_gift(i, g):
+    url = f"jul/{g['id']}.html"
+    title = f"{g['title']} - Jul med Eneo - Eneo.ai"
+    top, bottom = shell(title, g["lead"], url, f"public/images/jul/{g['id']}.png",
+                        f"Tidig julklapp från Eneo: {g['title']}", "../")
+    share = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(SITE + url, safe="")
+    main = f"""<main id="main-content" class="jul jul-sky">
+        <section class="gift-page" data-publiceras="{YEAR}-12-{g['day']:02d}">
+            <div class="gift-layout">
+
+                <div class="gift-main">
+                <div class="gift-topbar">
+                    <a class="gift-back" href="../jul-med-eneo.html">Alla klappar</a>
+                    {SNOW_TOGGLE}
+                </div>
+
+                <!-- Klappen. Testa andra datum: lägg till ?datum=2026-12-10 i adressen. -->
+                <article class="gift-card" id="gift-card">
+                    {SNOWCAP}
+                    <div class="gift-body">
+                        <p class="gift-kicker">Tidig julklapp · {g['day']} december</p>
+                        <p class="gift-kind">{e(g['kind'])}</p>
+                        <h1>{e(g['title'])}</h1>
+                        <p class="gift-lead">{e(g['lead'])}</p>
+{body_html(g, "../")}
+                        <div class="gift-actions">
+                            {link_html("gift-btn", g['href'], g['link'], g['ext'], "../")}
+                        </div>
+                        <div class="gift-share">
+                            <span class="gift-share-label">Dela klappen</span>
+                            <a class="gift-share-link" href="{ea(share)}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (öppnas i ny flik)</span></a>
+                            <button type="button" class="gift-share-link" id="gift-copy" data-url="{SITE}{url}" hidden>Kopiera länk</button>
+                            <span class="sr-only" id="gift-copy-live" aria-live="polite"></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Visas i stället för klappen om någon hittar hit före utdelningsdagen -->
+                <div class="gift-locked" id="gift-locked" hidden>
+                    {GIFT_ICON}
+                    <h1>Den här klappen är inte utdelad än</h1>
+                    <p>Den delas ut {g['day']} december. Titta in igen då!</p>
+                </div>
+
+                <a class="gift-more-card" href="../jul-med-eneo.html">
+                    {more_art()}
+                    <span class="gift-more-text">
+                        <span class="gift-more-title">Fler klappar väntar under granen</span>
+                        <span class="gift-more-cta">Se alla klappar i Jul med Eneo</span>
+                    </span>
+                </a>
+                </div>
+
+                <!-- Julscen: illustrationerna är ren dekoration. Nedanför dem slingrar sig kälkens spår över
+                     hela sidan, och tomten skymtar på väg ut vid högerkanten. Klickar man på honom vänder
+                     han kälken, kliver ur och önskar god jul (se js/jul-med-eneo.js). -->
+                <div class="jul-stage">
+                    <!-- Skogen och snön i bakgrunden: illustrationerna står som en del av skogen -->
+                    <div class="jul-forest" aria-hidden="true"><div class="jul-forest-inner">{forest()}<div class="jul-snow">{SNOW_EDGE}</div></div></div>
+                    <div class="jul-scene jul-scene-left" aria-hidden="true">{SCENE_LEFT}</div>
+                    <div class="jul-scene jul-scene-right" aria-hidden="true">{SCENE_RIGHT}</div>
+                    <div class="jul-tracks"><div class="jul-tracks-inner">{TRACKS}
+                        {santa_html()}
+                    </div></div>
+                </div>
+            </div>
+        </section>
+    </main>"""
+    out = repo / url
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(top + main + bottom, encoding="utf-8")
+
+
+# ── Delningsbilder 1200×630 (PNG, renderade med headless Chromium) ──
+LOGO = re.search(r'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172".*?</svg>', TOP, re.S).group(0)
+LOGO = re.sub(r'style="[^"]*"', 'style="height:44px;width:auto;fill-rule:evenodd;clip-rule:evenodd"', LOGO, count=1).replace('class="logo-text"', 'fill="#e4e9f0"')
+
+
+def og_html(label, title):
+    size = 76 if len(title) <= 26 else 62 if len(title) <= 36 else 54
+    fonts = (repo / "public/fonts").as_uri()
+    return f"""<!DOCTYPE html><html lang="sv"><head><meta charset="UTF-8"><style>
+@font-face {{ font-family: 'Newsreader'; src: url('{fonts}/newsreader-latin.woff2') format('woff2'); font-weight: 200 800; }}
+@font-face {{ font-family: 'Plus Jakarta Sans'; src: url('{fonts}/plus-jakarta-sans-latin.woff2') format('woff2'); font-weight: 200 800; }}
+* {{ margin: 0; box-sizing: border-box; }}
+body {{ width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: 'Plus Jakarta Sans', sans-serif; color: #e4e9f0;
+  background: radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 2px) 0 0 / 28px 28px, linear-gradient(135deg, #060c17 0%, #0a2647 60%, #0d3a66 100%); }}
+.v {{ position: absolute; top: 0; bottom: 0; left: 150px; width: 44px; background: linear-gradient(90deg, #c98f1f, #e9b44c 45%, #c98f1f); }}
+.h {{ position: absolute; left: 0; right: 0; top: 150px; height: 44px; background: linear-gradient(180deg, #c98f1f, #e9b44c 45%, #c98f1f); }}
+.bow {{ position: absolute; left: 82px; top: 92px; width: 180px; height: 112px; fill: #e9b44c; stroke: #c98f1f; stroke-width: 1.5; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }}
+.text {{ position: absolute; left: 270px; right: 80px; top: 250px; }}
+.label {{ font-size: 24px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f87171; margin-bottom: 22px; }}
+h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }}
+.logo {{ position: absolute; right: 80px; bottom: 56px; }}
+.site {{ position: absolute; left: 270px; bottom: 62px; font-size: 24px; font-weight: 600; color: #8a9bb2; }}
+</style></head><body>
+<div class="v"></div><div class="h"></div>
+<svg class="bow" viewBox="0 0 64 40"><path d="M32 22C24 6 8 2 5 10s8 16 27 12Z"/><path d="M32 22C40 6 56 2 59 10s-8 16-27 12Z"/><path d="M32 22 22 38M32 22l10 16" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="21" r="6"/></svg>
+<div class="text"><p class="label">{e(label)}</p><h1>{e(title)}</h1></div>
+<p class="site">Jul med Eneo</p><div class="logo">{LOGO}</div>
+</body></html>"""
+
+
+async def build_images():
+    from playwright.async_api import async_playwright
+    out = repo / "public/images/jul"
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = Path(__file__).with_name("og-tmp.html")
+    jobs = [("jul-med-eneo", "December 2026", "Tidiga julklappar från Eneo")]
+    jobs += [(g["id"], f"Tidig julklapp · {g['kind']}", g["title"]) for g in GIFTS]
+    only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--image=")]
+    if only:
+        jobs = [j for j in jobs if j[0] in only]
+        assert jobs, "okänt id i --image"
+    async with async_playwright() as p:
+        # Sätt CHROME_PATH för att använda en installerad Chrome; annars används Playwrights egen Chromium
+        import os
+        b = await p.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None, args=["--no-sandbox"])
+        pg = await b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
+        for name, label, title in jobs:
+            tmp.write_text(og_html(label, title), encoding="utf-8")
+            await pg.goto(tmp.as_uri())
+            await pg.evaluate("document.fonts.ready")
+            await pg.screenshot(path=str(out / f"{name}.png"))
+            # Minska filstorleken (ca 650 kB -> ca 100 kB) utan synlig skillnad
+            from PIL import Image
+            Image.open(out / f"{name}.png").convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out / f"{name}.png", optimize=True)
+        await b.close()
+    tmp.unlink()
+
+
+build_overview()
+for i, g in enumerate(GIFTS):
+    build_gift(i, g)
+if "--no-images" not in sys.argv:
+    asyncio.run(build_images())
+print("skrev översikt och", len(GIFTS), "klappsidor")

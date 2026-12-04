@@ -475,6 +475,8 @@
     padding: 0.75rem 2rem;
     display: flex; align-items: center; justify-content: space-between;
 }
+/* Logotyplänken: minst 44 px hög klickyta */
+.nav-logo { display: inline-flex; align-items: center; min-height: 44px; }
 .nav-logo svg { height: 30px; width: auto; display: block; }
 .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: nowrap; align-items: center; }
 .nav-links a {
@@ -493,9 +495,39 @@
 .nav-cta:hover,
 .nav-active:hover { background: rgba(5,85,148,0.22); border-color: rgba(5,85,148,0.45); }
 
+/* Säsongslänk: "Jul med Eneo" i rött med ett paket. Tas bort ur menyn efter jul.
+   Länken ligger alltid i en ljusröd ruta, som en liten julklapp i menyn. På
+   kampanjens egna sidor (aktiv länk) får rutan dessutom en röd ram. */
+.nav-links a.nav-jul,
+.mobile-nav a.nav-jul {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--red); font-weight: 600; white-space: nowrap;
+    background: var(--red-dim); border: 1px solid transparent;
+}
+.nav-links a.nav-jul {
+    padding: 0.42rem 0.95rem; border-radius: 7px; font-size: 0.8rem;
+    transition: background 0.25s, border-color 0.25s;
+}
+.mobile-nav a.nav-jul { display: flex; }
+/* Elva länkar: något tätare så att menyn inte trycker mot logotypen */
+.nav-links:has(.nav-jul) { gap: 1.2rem; }
+.nav-jul svg { flex-shrink: 0; }
+.nav-links a.nav-jul:hover,
+.nav-links a.nav-jul:focus-visible,
+.mobile-nav a.nav-jul:hover,
+.mobile-nav a.nav-jul:focus-visible {
+    color: var(--red); background: var(--red-dim);
+    border-color: rgba(248, 113, 113, 0.45);
+}
+.nav-links a.nav-jul.nav-active,
+.mobile-nav a.nav-jul[aria-current="page"] {
+    color: var(--red) !important; background: var(--red-dim);
+    border-color: var(--red); text-decoration: none;
+}
+
 /* Hamburgermenyn tar över innan menyraden behöver brytas på två rader
-   (tio länkar ryms på en rad först från ca 1060px) */
-@media (max-width: 1079px) {
+   (elva länkar, med säsongslänken, ryms på en rad först från ca 1200px) */
+@media (max-width: 1219px) {
     .nav-links { display: none; }
     .mobile-menu-btn { display: flex; }
 }
@@ -552,8 +584,11 @@
     color: var(--text-faint);
     margin-bottom: 0.75rem;
 }
+/* Länkarna är minst 44 px höga (klickyta) */
 .footer-box a {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 0.85rem;
     line-height: 1.7;
     transition: color 0.2s;
@@ -576,5 +611,8 @@
     }
     .footer-box {
         text-align: center;
+    }
+    .footer-box a {
+        justify-content: center;
     }
 }
