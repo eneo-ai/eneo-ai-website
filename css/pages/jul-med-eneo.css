@@ -260,6 +260,35 @@
 .gift-points strong, .gift-points dt { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 0.2rem; }
 .gift-points span, .gift-points dd { display: block; color: var(--text-muted); font-size: 0.98rem; line-height: 1.6; }
 
+/* Rubriker inne i klappen, t.ex. över mallarna och tipsen */
+.gift-section-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--text); margin: 0 0 1rem; }
+
+/* Förhandsbilder av mallar (klistermärkena). Bilderna har vit bakgrund i båda teman. */
+.gift-stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; margin-bottom: 2.2rem; }
+.gift-stickers > li { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--white-overlay); border: 1px solid var(--border); }
+.gift-stickers img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; background: #fff; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+.gift-sticker-zoom { display: block; cursor: zoom-in; }
+.gift-sticker-zoom img { transition: transform var(--transition-fast); }
+.gift-sticker-zoom:hover img { transform: scale(1.03); }
+.gift-sticker-zoom:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+.gift-sticker-zoom:focus-visible img { transform: scale(1.03); }
+
+/* Förhandsvisningen av en mall i en modal */
+.gift-lightbox { margin: auto; width: min(960px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1rem 1.25rem 1.25rem; border: 1px solid var(--border-hover); border-radius: 18px; background: var(--bg-card); color: var(--text); box-shadow: var(--shadow-lg); }
+.gift-lightbox::backdrop { background: rgba(4, 12, 28, 0.78); }
+.gift-lightbox[open] { display: flex; flex-direction: column; gap: 0.9rem; }
+.gift-lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.gift-lightbox-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.25; margin: 0; }
+.gift-lightbox-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-hover); background: var(--white-overlay); color: var(--text); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast); }
+.gift-lightbox-close:hover, .gift-lightbox-close:focus-visible { background: var(--white-overlay-hover); border-color: var(--text-muted); }
+.gift-lightbox-frame { min-height: 0; flex: 1; display: flex; justify-content: center; border-radius: 12px; background: #fff; padding: 1rem; }
+.gift-lightbox-img { display: block; max-width: 100%; max-height: calc(100vh - 12rem); width: auto; height: auto; object-fit: contain; }
+.gift-lightbox-dl { align-self: flex-start; margin: 0; padding: 0.4rem 1.1rem; }
+
+.gift-sticker-dl { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; margin: 0.6rem; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--border-hover); color: var(--text); font-size: 0.84rem; font-weight: 600; transition: border-color var(--transition-fast), background var(--transition-fast); }
+.gift-sticker-dl::before, .gift-btn[download]::after { content: '↓'; content: '↓' / ''; }
+.gift-sticker-dl:hover, .gift-sticker-dl:focus-visible { color: var(--text); border-color: var(--text-muted); background: var(--white-overlay-hover); }
+
 .gift-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .gift-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0.85rem 1.7rem; border-radius: 999px; background: #a8433f; color: #fff; font-size: 1.05rem; font-weight: 600; box-shadow: 0 10px 24px -10px rgba(168, 67, 63, 0.7); transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast); }
 .gift-btn::after { content: '→'; content: '→' / ''; transition: transform var(--transition-fast); }
@@ -267,6 +296,10 @@
 .gift-btn:hover, .gift-btn:focus-visible { color: #fff; background: #8f3531; transform: translateY(-2px); }
 .gift-btn:hover::after, .gift-btn:focus-visible::after { transform: translateX(4px); }
 .gift-btn[target="_blank"]:hover::after, .gift-btn[target="_blank"]:focus-visible::after { transform: none; }
+.gift-btn[download]:hover::after, .gift-btn[download]:focus-visible::after { transform: translateY(2px); }
+/* Andra knappen: samma form, men kontur i stället för fylld */
+.gift-btn-secondary { background: transparent; color: var(--text); border: 2px solid var(--border-hover); box-shadow: none; }
+.gift-btn-secondary:hover, .gift-btn-secondary:focus-visible { color: var(--text); background: var(--white-overlay-hover); border-color: var(--text-muted); }
 
 .gift-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px dashed var(--border-hover); }
 .gift-share-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-right: 0.25rem; }
@@ -339,6 +372,7 @@
     .jul-sky-overview .jul-hero::after, .gift-page::before { width: 120px; height: 120px; top: 4.6rem; right: -26px; }
     .jul-hero-art { max-width: 130px; }
     .gift-scene-wrap { height: 150px; }
+    .gift-stickers { grid-template-columns: 1fr; }
     /* På mobil staplas senaste klappen som de andra korten, men behåller etikett och beskrivning */
     .gift.is-latest .gift-link-card { display: flex; padding: 0 1.5rem 1.5rem; }
     .gift.is-latest .gift-scene-wrap { height: auto; min-height: 0; margin: 0 -1.5rem 1.25rem; border-radius: 17px 17px 0 0; }
@@ -348,7 +382,8 @@
 @media (prefers-reduced-motion: reduce) {
     .page-hero h1, .page-hero .hero-text, .jul-scene, .jul-hero-art, .jul::before { animation: none; }
     .jul-snow-toggle { display: none; }
-    .gift-link-card, .gift-parcel, .gift-cta, .gift-cta::after, .gift-btn, .gift-btn::after, .gift-more-card, .gift-more-cta::after { transition: none; }
+    .gift-link-card, .gift-parcel, .gift-cta, .gift-cta::after, .gift-btn, .gift-btn::after, .gift-more-card, .gift-more-cta::after, .gift-sticker-dl, .gift-sticker-zoom img, .gift-lightbox-close { transition: none; }
+    .gift-sticker-zoom:hover img, .gift-sticker-zoom:focus-visible img { transform: none; }
     .jul-sled-btn, .jul-sled, .jul-rider, .jul-santa-standing, .jul-bubble,
     .jul-santa.is-out .jul-sled-btn, .jul-santa.is-out .jul-sled, .jul-santa.is-out .jul-rider,
     .jul-santa.is-out .jul-santa-standing, .jul-bubble.is-visible { transition: none; }
@@ -358,7 +393,8 @@
 }
 
 @media (forced-colors: active) {
-    .gift-link-card, .gift-card, .gift-btn, .gift-more-card, .jul-snow-toggle { border: 1px solid CanvasText; }
+    .gift-link-card, .gift-card, .gift-btn, .gift-more-card, .jul-snow-toggle, .gift-sticker-dl, .gift-lightbox, .gift-lightbox-close { border: 1px solid CanvasText; }
+    .gift-sticker-zoom:focus-visible { outline-color: Highlight; }
     .gift-link:focus-visible::after, .jul-sled-btn:focus-visible { outline-color: Highlight; box-shadow: none; }
 }
 

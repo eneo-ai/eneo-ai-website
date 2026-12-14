@@ -3,42 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grafisk profil – Eneo AI</title>
-    <meta name="description" content="Eneo AI:s grafiska profil och designsystem. Riktlinjer för logotyp, färger, typografi, komponenter, tonalitet och sociala medier.">
-    <meta name="robots" content="noindex, nofollow">
-
+    <title>Grafisk profil - Eneo.ai</title>
+    <meta name="description" content="Eneos grafiska profil: logotyp, färger, typografi, komponenter, tonalitet och klistermärken att ladda ned och beställa tryck av.">
     <link rel="icon" type="image/x-icon" href="../public/favicon.ico">
+    <meta property="og:title" content="Grafisk profil - Eneo.ai" />
+    <meta property="og:description" content="Eneos grafiska profil: logotyp, färger, typografi, komponenter, tonalitet och klistermärken att ladda ned och beställa tryck av." />
+    <meta property="og:image" content="https://eneo.ai/public/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eneo AI" />
+    <meta property="og:url" content="https://eneo.ai/grafiskprofil/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eneo.ai" />
+    <meta property="og:locale" content="sv_SE" />
 
-    <meta property="og:title" content="Grafisk profil – Eneo AI">
-    <meta property="og:description" content="Designsystem och grafisk profil för Eneo AI.">
-    <meta property="og:image" content="https://eneo.ai/public/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Eneo AI">
-    <meta property="og:url" content="https://eneo.ai/grafiskprofil/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="sv_SE">
+    <!-- Analytics -->
+    <script defer src="https://analytics.eneo.ai/script.js" data-website-id="50c055f0-8d28-4e1e-9d62-0d12a7c5dd57"></script>
 
     <!-- Typsnitt (självhostade, förladdade) -->
     <link rel="preload" href="../public/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../public/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/fonts.css?v=1">
 
-    <!-- CSS Files (v2 design system) -->
+    <!-- CSS Files -->
     <link rel="stylesheet" href="../css/v2-variables.css?v=4">
-    <link rel="stylesheet" href="../css/v2-base.css?v=2">
+    <link rel="stylesheet" href="../css/v2-base.css?v=3">
     <link rel="stylesheet" href="../css/v2-components.css?v=2">
-    <link rel="stylesheet" href="../css/v2-layout.css?v=3">
-    <link rel="stylesheet" href="../css/pages/grafiskprofil.css?v=2">
-
-    <!-- Analytics -->
-    <script defer src="https://analytics.eneo.ai/script.js" data-website-id="50c055f0-8d28-4e1e-9d62-0d12a7c5dd57"></script>
+    <link rel="stylesheet" href="../css/v2-layout.css?v=6">
+    <link rel="stylesheet" href="../css/pages/grafiskprofil.css?v=3">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
-
     <!-- NAV -->
-    <nav class="v2-nav">
+    <nav class="v2-nav" aria-label="Huvudmeny">
         <div class="nav-inner">
             <a href="../index.html" class="nav-logo" aria-label="Eneo - till startsidan">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:30px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
@@ -57,6 +55,8 @@
                 <li><a href="../versioner.html">Versioner</a></li>
                 <li><a href="../roadmap.html">Roadmap</a></li>
                 <li><a href="../nyheter.html">Nyheter</a></li>
+                <li><a href="../vanliga-fragor.html">FAQ</a></li>
+                <li><a href="../jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a></li>
             </ul>
             <div class="nav-actions">
                 <button id="theme-toggle" class="theme-toggle" onclick="Eneo.toggleTheme()" aria-label="Byt tema">
@@ -69,7 +69,7 @@
                 </button>
             </div>
         </div>
-        <div id="mobile-nav" class="mobile-nav" aria-label="Mobil navigation">
+        <div id="mobile-nav" class="mobile-nav">
             <a href="../om-eneo.html">Om</a>
             <a href="../anvandningsfall.html">Användningsfall</a>
             <a href="../utbildningar.html">Utbildningar</a>
@@ -79,9 +79,12 @@
             <a href="../versioner.html">Versioner</a>
             <a href="../roadmap.html">Roadmap</a>
             <a href="../nyheter.html">Nyheter</a>
+            <a href="../vanliga-fragor.html">FAQ</a>
+            <a href="../jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a>
         </div>
     </nav>
 
+    <!-- Main Content -->
     <main id="main-content">
         <div class="gp-shell">
 
@@ -102,6 +105,7 @@
                     <a href="#rorelse">Rörelse</a>
                     <a href="#tonalitet">Röst & tonalitet</a>
                     <a href="#sociala">Sociala medier</a>
+                    <a href="#klistermarken">Klistermärken</a>
                     <a href="#tillganglighet">Tillgänglighet</a>
                     <a href="#resurser">Resurser</a>
                 </nav>
@@ -941,6 +945,96 @@
                     <div class="gp-callout"><strong>Bildregler:</strong> Använd alltid varumärkesblå bakgrund eller den mörka hero-glow-gradienten. Undvik stockfoton som inte representerar svensk offentlig sektor. Bilder ska vara läsbara även på liten skärm — text minst 32 px för OG-bilder.</div>
                 </section>
 
+                <!-- KLISTERMÄRKEN -->
+                <section class="gp-section" id="klistermarken">
+                    <h2>Klistermärken</h2>
+                    <p class="gp-lead">Fem mallar för klistermärken med Eneo, fria att ladda ned. Beställ tryck och sätt dem på datorn, termosen eller anslagstavlan. Klistermärkena får gärna vara lite lekfulla, men använd bara de officiella mallarna nedan så att logotyp och färger blir rätt.</p>
+
+                    <ul class="gp-sticker-grid">
+                        <li class="gp-sticker">
+                            <div class="gp-sticker-preview"><img src="../public/images/klistermarken/just-prompt-it-liten.png" alt="Klistermärke med texten Just prompt it! i blå och mörkblå skyltar ovanför ett sökfält med Eneos logotyp." width="720" height="360" loading="lazy"></div>
+                            <div class="gp-sticker-meta">
+                                <strong>Just prompt it!</strong>
+                                <span>PNG · 1774×887 · 1,2 MB</span>
+                            </div>
+                            <a class="gp-sticker-dl" href="../public/images/klistermarken/just-prompt-it.png" download>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Ladda hem PNG<span class="sr-only">: Just prompt it!</span>
+                            </a>
+                        </li>
+                        <li class="gp-sticker">
+                            <div class="gp-sticker-preview"><img src="../public/images/klistermarken/ai-du-faktiskt-far-titta-in-i-liten.png" alt="Klistermärke med Eneos logotyp och texten AI du faktiskt får titta in i." width="720" height="360" loading="lazy"></div>
+                            <div class="gp-sticker-meta">
+                                <strong>AI du faktiskt får titta in i</strong>
+                                <span>PNG · 1774×887 · 1,2 MB</span>
+                            </div>
+                            <a class="gp-sticker-dl" href="../public/images/klistermarken/ai-du-faktiskt-far-titta-in-i.png" download>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Ladda hem PNG<span class="sr-only">: AI du faktiskt får titta in i</span>
+                            </a>
+                        </li>
+                        <li class="gp-sticker">
+                            <div class="gp-sticker-preview"><img src="../public/images/klistermarken/min-ai-heter-liten.png" alt="Klistermärke med texten Min AI heter och en tom vit ruta att skriva ett namn i, mellan en kaffekopp med Eneos logotyp och en krukväxt." width="720" height="360" loading="lazy"></div>
+                            <div class="gp-sticker-meta">
+                                <strong>Min AI heter …</strong>
+                                <span>PNG · 1774×887 · 1,1 MB</span>
+                            </div>
+                            <a class="gp-sticker-dl" href="../public/images/klistermarken/min-ai-heter.png" download>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Ladda hem PNG<span class="sr-only">: Min AI heter …</span>
+                            </a>
+                        </li>
+                        <li class="gp-sticker">
+                            <div class="gp-sticker-preview"><img src="../public/images/klistermarken/motet-hade-kunnat-vara-en-prompt-liten.png" alt="Klistermärke med en trött robot som vilar huvudet mot ett skrivbord och texten Detta möte hade kunnat vara en prompt." width="720" height="480" loading="lazy"></div>
+                            <div class="gp-sticker-meta">
+                                <strong>Detta möte hade kunnat vara en prompt</strong>
+                                <span>PNG · 1536×1024 · 1,3 MB</span>
+                            </div>
+                            <a class="gp-sticker-dl" href="../public/images/klistermarken/motet-hade-kunnat-vara-en-prompt.png" download>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Ladda hem PNG<span class="sr-only">: Detta möte hade kunnat vara en prompt</span>
+                            </a>
+                        </li>
+                        <li class="gp-sticker">
+                            <div class="gp-sticker-preview"><img src="../public/images/klistermarken/varning-plotslig-produktivitet-liten.png" alt="Klistermärke med en glad robot vid en dator och texten Varning! Kan orsaka plötslig produktivitet." width="720" height="405" loading="lazy"></div>
+                            <div class="gp-sticker-meta">
+                                <strong>Varning! Kan orsaka plötslig produktivitet</strong>
+                                <span>PNG · 1672×941 · 1,4 MB</span>
+                            </div>
+                            <a class="gp-sticker-dl" href="../public/images/klistermarken/varning-plotslig-produktivitet.png" download>
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Ladda hem PNG<span class="sr-only">: Varning! Kan orsaka plötslig produktivitet</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="gp-resources gp-sticker-all">
+                        <a class="gp-resource" href="../public/images/klistermarken/klistermarken-eneo.zip" download>
+                            <span class="gp-resource-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+                            <span class="gp-resource-meta">
+                                <strong>Alla fem mallarna · ZIP</strong>
+                                <span>klistermarken-eneo.zip &middot; 6 MB</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <h3>Beställa tryck</h3>
+                    <div class="gp-voice-grid">
+                        <div class="gp-voice">
+                            <strong>Upplösning</strong>
+                            <p>Mallarna är PNG-bilder, ungefär 1&nbsp;800 pixlar breda. Det räcker gott till klistermärken på upp till cirka 15 centimeter.</p>
+                        </div>
+                        <div class="gp-voice">
+                            <strong>Tryckeri</strong>
+                            <p>Det finns flera tryckerier och webbtjänster som trycker klistermärken i små upplagor. Ofta går det att beställa paket från omkring 20–30 klistermärken.</p>
+                        </div>
+                        <div class="gp-voice">
+                            <strong>Form</strong>
+                            <p>Mallarna har vit bakgrund. Välj klistermärken som skärs ut efter motivet, eller en rak form med vit kant.</p>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- TILLGÄNGLIGHET -->
                 <section class="gp-section" id="tillganglighet">
                     <h2>Tillgänglighet</h2>
@@ -1036,6 +1130,7 @@
                 <div class="footer-box">
                     <p class="footer-heading">Ladda ned</p>
                     <a href="https://github.com/eneo-ai/eneo" target="_blank" rel="noopener">Källkod<span class="sr-only"> (öppnas i ny flik)</span></a>
+                    <a href="./" aria-current="page">Grafisk profil</a>
                 </div>
                 <div class="footer-box">
                     <p class="footer-heading">Tillgänglighet</p>

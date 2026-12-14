@@ -167,4 +167,51 @@
             });
         }
     }
+
+    // ── Förhandsvisning av mallar i en modal (klistermärkesklappen) ──
+    // Bildlänken pekar på originalbilden, så utan JavaScript (eller utan stöd för <dialog>)
+    // öppnas bilden direkt. <dialog> med showModal() håller fokus i rutan, stängs med Esc
+    // och gör resten av sidan otillgänglig medan den är öppen.
+    var lightbox = document.getElementById('gift-lightbox');
+    if (lightbox && typeof lightbox.showModal === 'function') {
+        var lbTitle = lightbox.querySelector('.gift-lightbox-title');
+        var lbImg = lightbox.querySelector('.gift-lightbox-img');
+        var lbDl = lightbox.querySelector('.gift-lightbox-dl');
+        var lbDlName = lightbox.querySelector('.gift-lightbox-dl-name');
+        var lbDlSize = lightbox.querySelector('.gift-lightbox-dl-size');
+        var lbOpener = null;
+
+        Array.prototype.forEach.call(document.querySelectorAll('.gift-sticker-zoom'), function (link) {
+            link.addEventListener('click', function (event) {
+                // Ctrl/Cmd-klick och mittenklick öppnar bilden i en ny flik som vanligt
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+                event.preventDefault();
+                lbOpener = link;
+                var title = link.getAttribute('data-title');
+                lbTitle.textContent = title;
+                lbImg.src = link.getAttribute('href');
+                lbImg.alt = link.getAttribute('data-alt');
+                lbDl.href = link.getAttribute('href');
+                lbDlName.textContent = ' ' + title + ',';
+                lbDlSize.textContent = link.getAttribute('data-size');
+                lightbox.showModal();
+            });
+        });
+
+        lightbox.querySelector('[data-lightbox-close]').addEventListener('click', function () {
+            lightbox.close();
+        });
+        // Klick på den mörka bakgrunden utanför rutan stänger den
+        lightbox.addEventListener('click', function (event) {
+            if (event.target === lightbox) {
+                var r = lightbox.getBoundingClientRect();
+                var inside = event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom;
+                if (!inside) lightbox.close();
+            }
+        });
+        lightbox.addEventListener('close', function () {
+            lbImg.removeAttribute('src');
+            if (lbOpener) lbOpener.focus();
+        });
+    }
 })();

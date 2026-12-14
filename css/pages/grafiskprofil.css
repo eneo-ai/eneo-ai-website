@@ -960,6 +960,90 @@
 }
 
 /* ============================================
+   Klistermärken
+   ============================================ */
+.gp-sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+.gp-sticker {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    overflow: hidden;
+}
+/* Mallarna har vit bakgrund, så förhandsvisningen är vit i båda teman */
+.gp-sticker-preview {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem;
+}
+.gp-sticker-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+}
+.gp-sticker-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem 0.75rem;
+}
+.gp-sticker-meta strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+}
+.gp-sticker-meta span {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.gp-sticker-dl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin: 0 1.1rem 1.1rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-smooth);
+}
+.gp-sticker-dl:hover,
+.gp-sticker-dl:focus-visible {
+    color: var(--brand-light);
+    border-color: var(--border-hover);
+    background: var(--brand-dim);
+    transform: translateY(-1px);
+}
+.gp-sticker-dl svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.gp-sticker-all {
+    margin-top: 1.25rem;
+}
+
+/* ============================================
    Tables
    ============================================ */
 .gp-table {
@@ -996,7 +1080,12 @@
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
     .gp-swatch,
-    .gp-resource {
+    .gp-resource,
+    .gp-sticker-dl {
         transition: none;
+    }
+    .gp-sticker-dl:hover,
+    .gp-sticker-dl:focus-visible {
+        transform: none;
     }
 }

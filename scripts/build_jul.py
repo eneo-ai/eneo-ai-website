@@ -30,6 +30,36 @@ ea = lambda s: html.escape(s, quote=True)
 # Varje klapp: nyaste överst. "points" är (rubrik, text); "terms" ger en ordlista i stället.
 # Det finns ingen förplanerad kalender: "day" sätts till den dag i december då klappen läggs till.
 GIFTS = [
+    dict(id="klistermarken", day=11, kind="Mallar",
+         title="Klistermärken med Eneo",
+         lead="Dagens klapp är fem mallar för klistermärken, som från och med i dag finns i Eneos grafiska profil. Ladda ned dem, beställ tryck och sätt dem på datorn eller termosen.",
+         # Klistermärkena har sitt permanenta hem i den grafiska profilen (grafiskprofil/#klistermarken).
+         # Klappen visar förhandsbilder med nedladdningslänkar: (fil, namn, alt-text, storlek).
+         # Filerna ligger i public/images/klistermarken/, med en förhandsbild <fil>-liten.png bredvid.
+         stickers_heading="Fem mallar att välja bland",
+         stickers=[
+             ("just-prompt-it", "Just prompt it!",
+              "Klistermärke med texten Just prompt it! i blå och mörkblå skyltar ovanför ett sökfält med Eneos logotyp.", "1,2 MB"),
+             ("ai-du-faktiskt-far-titta-in-i", "AI du faktiskt får titta in i",
+              "Klistermärke med Eneos logotyp och texten AI du faktiskt får titta in i.", "1,2 MB"),
+             ("min-ai-heter", "Min AI heter …",
+              "Klistermärke med texten Min AI heter och en tom vit ruta att skriva ett namn i, mellan en kaffekopp med Eneos logotyp och en krukväxt.", "1,1 MB"),
+             ("motet-hade-kunnat-vara-en-prompt", "Detta möte hade kunnat vara en prompt",
+              "Klistermärke med en trött robot som vilar huvudet mot ett skrivbord och texten Detta möte hade kunnat vara en prompt.", "1,3 MB"),
+             ("varning-plotslig-produktivitet", "Varning! Kan orsaka plötslig produktivitet",
+              "Klistermärke med en glad robot vid en dator och texten Varning! Kan orsaka plötslig produktivitet.", "1,4 MB"),
+         ],
+         points_heading="Så beställer du tryck",
+         points=[
+             ("Ladda ned mallarna", "Ladda ned dem här ovanför eller i Eneos grafiska profil. Mallarna är PNG-bilder i hög upplösning. Det räcker gott till klistermärken på upp till cirka 15 centimeter."),
+             ("Välj ett tryckeri", "Det finns flera tryckerier och webbtjänster som trycker klistermärken i små upplagor. Ofta går det att beställa paket från omkring 20–30 klistermärken."),
+             ("Välj form", "Mallarna har vit bakgrund. Välj klistermärken som skärs ut efter motivet, eller en rak form med vit kant."),
+         ],
+         href="public/images/klistermarken/klistermarken-eneo.zip", link="Ladda ned alla fem (zip, 6 MB)", ext=False, download=True,
+         secondary=("grafiskprofil/#klistermarken", "Klistermärkena i den grafiska profilen"),
+         # Delningsbilden är ett av klistermärkena (1200×630, vit bakgrund), inte julens standardbild
+         og_image=("public/images/klistermarken/delning-motet-hade-kunnat-vara-en-prompt.png",
+                   "Klistermärke med en trött robot som vilar huvudet mot ett skrivbord och texten Detta möte hade kunnat vara en prompt.")),
     dict(id="ai-pa-10-minuter", day=2, kind="Utbildning",
          title="AI på 10 minuter",
          lead="Årets första klapp är en snabbkurs i AI för dig som arbetar i offentlig sektor. Fem korta kapitel, en kontrollfråga i varje och inga förkunskaper.",
@@ -42,6 +72,10 @@ GIFTS = [
          href="ai-pa-10-minuter.html", link="Starta snabbkursen", ext=False),
 ]
 assert len({g["id"] for g in GIFTS}) == len(GIFTS)
+
+# Förhandsbildernas höjd (bredd 720), så att sidan inte hoppar när de laddas
+STICKER_H = {"just-prompt-it": 360, "ai-du-faktiskt-far-titta-in-i": 360, "min-ai-heter": 360,
+             "motet-hade-kunnat-vara-en-prompt": 480, "varning-plotslig-produktivitet": 405}
 
 # Versionen ingår i delningsbildernas filnamn. Höj den när bilderna ändras: Teams, LinkedIn och
 # Slack sparar bilder efter adress och hämtar inte en ny bild med samma filnamn.
@@ -250,7 +284,7 @@ def shell(title, desc, url, image, image_alt, prefix):
     top = top.replace('<meta property="og:image:alt" content="Eneo AI" />',
                       f'<meta property="og:image:alt" content="{ea(image_alt)}" />')
     top = top.replace('<link rel="stylesheet" href="css/pages/utbildningar.css?v=13">',
-                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=7">')
+                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=12">')
     top = top.replace('<a href="utbildningar.html" class="nav-active">', '<a href="utbildningar.html">')
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul nav-active" aria-current="page">', 1)
@@ -258,7 +292,7 @@ def shell(title, desc, url, image, image_alt, prefix):
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul" aria-current="page">', 1)
     bottom = BOTTOM.replace('<script src="js/main.js?v=4"></script>',
-                            '<script src="js/main.js?v=4"></script>\n    <script src="js/jul-med-eneo.js?v=2"></script>')
+                            '<script src="js/main.js?v=4"></script>\n    <script src="js/jul-med-eneo.js?v=3"></script>')
     assert "jul-med-eneo.css" in top and top.count("nav-active") == 1 and "jul-med-eneo.js" in bottom
     assert f'{SITE}{image}' in top and ea(image_alt) in top
     if prefix:
@@ -271,11 +305,37 @@ def local(href, prefix):
     return href if href.startswith(("http", "mailto:")) else prefix + href
 
 
-def link_html(cls, href, text, ext, prefix=""):
+def link_html(cls, href, text, ext, prefix="", download=False):
+    if download:
+        return f'<a class="{cls}" href="{ea(local(href, prefix))}" download>{e(text)}</a>'
     if ext:
         return (f'<a class="{cls}" href="{ea(href)}" target="_blank" rel="noopener">{e(text)}'
                 f'<span class="sr-only"> (öppnas i ny flik)</span></a>')
     return f'<a class="{cls}" href="{ea(local(href, prefix))}">{e(text)}</a>'
+
+
+def lightbox_html(g):
+    """Förhandsvisning av en mall i en modal (öppnas av js/jul-med-eneo.js). Bara för klappar med mallar."""
+    if "stickers" not in g:
+        return ""
+    return """                <!-- Förhandsvisning av en mall. Utan JavaScript öppnar bildlänken originalbilden direkt. -->
+                <dialog class="gift-lightbox" id="gift-lightbox" aria-labelledby="gift-lightbox-title">
+                    <div class="gift-lightbox-head">
+                        <h2 class="gift-lightbox-title" id="gift-lightbox-title"></h2>
+                        <button type="button" class="gift-lightbox-close" data-lightbox-close aria-label="Stäng förhandsvisningen"><span aria-hidden="true">×</span></button>
+                    </div>
+                    <div class="gift-lightbox-frame"><img class="gift-lightbox-img" alt=""></div>
+                    <a class="gift-sticker-dl gift-lightbox-dl" download><span>Ladda ned<span class="sr-only gift-lightbox-dl-name"></span> PNG, <span class="gift-lightbox-dl-size"></span></span></a>
+                </dialog>
+"""
+
+
+def secondary_html(g):
+    """En andra, mindre framträdande knapp bredvid huvudknappen (valfri)."""
+    if "secondary" not in g:
+        return ""
+    href, text = g["secondary"]
+    return f'                            {link_html("gift-btn gift-btn-secondary", href, text, False, "../")}\n'
 
 
 # ── Översikten ──
@@ -454,6 +514,15 @@ def body_html(g, prefix):
         parts.append(f"""                        <div class="gift-video">
                             <iframe src="https://www.youtube.com/embed/{vid}" title="{ea(vtitle)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         </div>""")
+    if "stickers" in g:
+        items = "\n".join(f'''                            <li>
+                                <a class="gift-sticker-zoom" href="{prefix}public/images/klistermarken/{f}.png" data-title="{ea(name)}" data-alt="{ea(alt)}" data-size="{ea(size)}"><span class="sr-only">Visa större: </span><img src="{prefix}public/images/klistermarken/{f}-liten.png" alt="{ea(alt)}" width="720" height="{STICKER_H[f]}" loading="lazy"></a>
+                                <a class="gift-sticker-dl" href="{prefix}public/images/klistermarken/{f}.png" download><span>Ladda ned<span class="sr-only"> {e(name)},</span> PNG, {size}</span></a>
+                            </li>''' for f, name, alt, size in g["stickers"])
+        parts.append(f'                        <h2 class="gift-section-title">{e(g["stickers_heading"])}</h2>\n'
+                     f'                        <ul class="gift-stickers">\n{items}\n                        </ul>')
+    if "points_heading" in g:
+        parts.append(f'                        <h2 class="gift-section-title">{e(g["points_heading"])}</h2>')
     if "terms" in g:
         rows = "\n".join(f"                            <div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>" for t, d in g["terms"])
         parts.append(f'                        <dl class="gift-points">\n{rows}\n                        </dl>')
@@ -466,8 +535,11 @@ def body_html(g, prefix):
 def build_gift(i, g):
     url = f"jul/{g['id']}.html"
     title = f"{g['title']} - Jul med Eneo - Eneo.ai"
-    top, bottom = shell(title, g["lead"], url, f"public/images/jul/{g['id']}-{OG_VERSION}.png",
-                        f"Tidig julklapp från Eneo: {g['title']}", "../")
+    # En klapp kan ha en egen delningsbild (og_image, og_alt); annars byggs en i julens stil
+    image, image_alt = g.get("og_image", (f"public/images/jul/{g['id']}-{OG_VERSION}.png",
+                                          f"Tidig julklapp från Eneo: {g['title']}"))
+    assert (repo / image).is_file() or "og_image" not in g, f"delningsbilden saknas: {image}"
+    top, bottom = shell(title, g["lead"], url, image, image_alt, "../")
     share = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(SITE + url, safe="")
     main = f"""<main id="main-content" class="jul jul-sky">
         <section class="gift-page" data-publiceras="{YEAR}-12-{g['day']:02d}">
@@ -489,8 +561,8 @@ def build_gift(i, g):
                         <p class="gift-lead">{e(g['lead'])}</p>
 {body_html(g, "../")}
                         <div class="gift-actions">
-                            {link_html("gift-btn", g['href'], g['link'], g['ext'], "../")}
-                        </div>
+                            {link_html("gift-btn", g['href'], g['link'], g['ext'], "../", g.get('download', False))}
+{secondary_html(g)}                        </div>
                         <div class="gift-share">
                             <span class="gift-share-label">Dela klappen</span>
                             <a class="gift-share-link" href="{ea(share)}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (öppnas i ny flik)</span></a>
@@ -500,6 +572,7 @@ def build_gift(i, g):
                     </div>
                 </article>
 
+{lightbox_html(g)}
                 <!-- Visas i stället för klappen om någon hittar hit före utdelningsdagen -->
                 <div class="gift-locked" id="gift-locked" hidden>
                     {GIFT_ICON}
@@ -594,7 +667,7 @@ async def build_images():
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(__file__).with_name("og-tmp.html")
     jobs = [("jul-med-eneo", "December 2026", "Tidiga julklappar från Eneo")]
-    jobs += [(g["id"], f"Tidig julklapp · {g['kind']}", g["title"]) for g in GIFTS]
+    jobs += [(g["id"], f"Tidig julklapp · {g['kind']}", g["title"]) for g in GIFTS if "og_image" not in g]
     only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--image=")]
     if only:
         jobs = [j for j in jobs if j[0] in only]
