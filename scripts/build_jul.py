@@ -35,9 +35,7 @@ GIFTS = [
     dict(id="onska-av-tomten", day=15, kind="Önskelista",
          title="Vad önskar du dig i Eneo?",
          lead="Dagens klapp är din egen önskan. Tomten är nyfiken på vad du saknar i Eneo: skriv till honom, så lägger han önskan i säcken.",
-         # hidden: sidan byggs men listas inte i översikten och får noindex (test i produktion).
-         # Ta bort raden när klappen ska delas ut.
-         wishform=True, hidden=True),
+         wishform=True, scene="santa"),
     dict(id="klistermarken", day=11, kind="Mallar",
          title="Klistermärken med Eneo",
          lead="Dagens klapp är fem mallar för klistermärken, som från och med i dag finns i Eneos grafiska profil. Ladda ned dem, beställ tryck och sätt dem på datorn eller termosen.",
@@ -280,8 +278,9 @@ SANTA_CURIOUS = ('<svg class="wish-santa-art" viewBox="-80 -92 170 184" aria-hid
                  # yvigt skägg
                  '<path d="M-35-6Q-48 44-18 66Q0 78 18 66Q48 44 35-6Q26 14 0 12Q-26 14-35-6Z" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1.2"/>'
                  '<path d="M-24 34Q-20 48-8 54M24 34Q20 48 8 54M0 40V60" fill="none" stroke="#cfd9e6" stroke-width="2" stroke-linecap="round"/>'
-                 # mun: liten och rund när han undrar, ett leende när han är glad
-                 '<ellipse class="wish-mood-curious wish-mood-checking" cx="0" cy="23" rx="3.6" ry="4.6" fill="#8a3b36"/>'
+                 # mun: ett litet snett leende när han undrar, rak när han är misstänksam, ett leende när han är glad
+                 '<path class="wish-mood-curious" d="M-7 21Q-1 26.5 7 19" fill="none" stroke="#8a3b36" stroke-width="2.8" stroke-linecap="round"/>'
+                 '<path class="wish-mood-checking" d="M-6 23Q0 21.5 6 23" fill="none" stroke="#8a3b36" stroke-width="2.8" stroke-linecap="round"/>'
                  '<path class="wish-mood-happy" d="M-9 20Q0 30 9 20Q0 25-9 20Z" fill="#8a3b36" stroke="#8a3b36" stroke-width="2" stroke-linejoin="round"/>'
                  # mustasch och näsa
                  '<path d="M0 10Q-11 1-24 9Q-13 20 0 14Q13 20 24 9Q11 1 0 10Z" fill="#f6f8fb" stroke="#b9c7d9" stroke-width="1"/>'
@@ -319,12 +318,13 @@ STAMP = ('<svg class="wish-stamp" viewBox="0 0 64 76" aria-hidden="true" focusab
          '<path d="M32 16 46 42H38L48 58H16L26 42H18Z" fill="#2f6f5e"/><rect x="29" y="58" width="6" height="5" fill="#7a5a3c"/>'
          '<path d="m32 11 1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" fill="#e9b44c"/></svg>')
 
-# Formulärtjänstens adress för önskelistan. Sidan använder den lokala tjänsten på localhost (se
-# js/jul-onskelista.js). Före publicering: ta bort localhost:8081 ur WISH_CSP.
+# Formulärtjänstens adress för önskelistan. På localhost använder skriptet den lokala tjänsten
+# (js/jul-onskelista.js); för att testa lokalt, lägg tillfälligt till http://localhost:8081 i
+# connect-src i WISH_CSP – men publicera aldrig CSP:n med localhost kvar.
 WISH_API = "https://formular.sundsvall.dev/api/v1/forms/jul-onskningar-2026"
 WISH_API_LOCAL = "http://localhost:8081/api/v1/forms/jul-onskningar-2026"
 WISH_CSP = ("default-src 'self'; script-src 'self' https://analytics.eneo.ai; "
-            "connect-src 'self' https://analytics.eneo.ai https://formular.sundsvall.dev http://localhost:8081; "
+            "connect-src 'self' https://analytics.eneo.ai https://formular.sundsvall.dev; "
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'none'; "
             "object-src 'none'; base-uri 'self'; form-action 'none'")
 
@@ -394,7 +394,7 @@ def shell(title, desc, url, image, image_alt, prefix):
     top = top.replace('<meta property="og:image:alt" content="Eneo AI" />',
                       f'<meta property="og:image:alt" content="{ea(image_alt)}" />')
     top = top.replace('<link rel="stylesheet" href="css/pages/utbildningar.css?v=13">',
-                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=13">')
+                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=15">')
     top = top.replace('<a href="utbildningar.html" class="nav-active">', '<a href="utbildningar.html">')
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul nav-active" aria-current="page">', 1)
@@ -474,8 +474,15 @@ def parcel_body(v):
 SCENE_SKIES = [("#a9d8f5", "#d6eefc"), ("#b5e6cf", "#dcf5e9"), ("#fbc9c4", "#fde6e2"), ("#fbdc93", "#fdf0cc"), ("#cfc8f4", "#e8e4fb")]
 
 
-def gift_scene(i):
-    """En liten julscen till ett klappkort: kvällshimmel, snö, ett stort paket och en figur bredvid."""
+def santa_portrait():
+    """Önskelistans tomte (SANTA_CURIOUS, samma som på klappsidan) utan yttre <svg>, för klappkortets scen.
+    Minen styrs med CSS: i kortet visas bara den nyfikna (se .gift-scene-santa i jul-med-eneo.css)."""
+    return re.search(r'<svg[^>]*>(.*)</svg>', SANTA_CURIOUS, re.S).group(1)
+
+
+def gift_scene(i, scene=None):
+    """En liten julscen till ett klappkort: kvällshimmel, snö, ett stort paket och en figur bredvid.
+    scene="santa" ställer jultomten med ett önskebrev bredvid paketet (önskelistan)."""
     v = i % 5
     gid = f"jul-kort-glow-{i}"
     sky, sky2 = SCENE_SKIES[v]
@@ -488,7 +495,19 @@ def gift_scene(i):
              + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity="{o}"/>' for x, y, r, o in
                        [(66, 74, 3, .95), (150, 46, 2.4, .9), (232, 92, 3, .95), (304, 112, 2.4, .85), (18, 112, 2.6, .9),
                         (180, 104, 2.2, .85), (96, 30, 2.2, .9), (226, 14, 2.2, .85), (20, 58, 2, .85), (136, 86, 2, .8)]))
-    if v == 0:
+    # Paketets plats; i tomtescenen är paketet mindre och åt sidan, så att tomten står i fokus
+    parcel_at = "translate(44 28) scale(1.38)"
+    if scene == "santa":
+        # Inzoomat på tomtens ansikte: luvan når nästan upp till kanten och rocken försvinner bakom snödrivan
+        parcel_at = "translate(4 78) scale(.8)"
+        prop = (tree(306, 92, 0.24)
+                + f'<g class="gift-scene-santa" transform="translate(196 104) rotate(-6) scale(1.32)">{santa_portrait()}</g>'
+                # en hög med klappar till vänster om tomten, runt det stora röda paketet (x 18–86, y 116–148)
+                + parcel(86, 118, 30, 30, "#0d64b3")
+                + parcel(28, 96, 26, 20, "#e9b44c", "#c0504d")
+                + parcel(60, 100, 24, 18, "#2f8f72")
+                + parcel(40, 82, 16, 14, "#a8544f", "#dbe3ee"))
+    elif v == 0:
         prop = tree(244, 44, 0.42)
     elif v == 1:
         prop = f'<g transform="translate(246 84) scale(.82)">{tomte(0, 0)}</g>'
@@ -502,7 +521,7 @@ def gift_scene(i):
             + glow(gid) + decor
             + '<path d="M0 150Q70 122 160 140T320 128V180H0Z" fill="#eaf2fa"/>'
             + prop
-            + f'<g transform="translate(44 28) scale(1.38)"><g class="gift-parcel">{parcel_body((i * 2 + 1) % 5)}</g></g>'
+            + f'<g transform="{parcel_at}"><g class="gift-parcel">{parcel_body((i * 2 + 1) % 5)}</g></g>'
             + '<path d="M0 162Q90 146 190 158T320 152V180H0Z" fill="#fff"/>'
             + '</svg>')
 
@@ -527,7 +546,7 @@ def overview_card(i, g):
     # kortet med CSS, så att skärmläsare får ett kort länknamn och klapparna går att nå via rubriker.
     return f"""                    <li class="gift" data-publiceras="{YEAR}-12-{g['day']:02d}">
                         <div class="gift-link-card">
-                            <span class="gift-scene-wrap" style="background:{SCENE_SKIES[i % 5][0]}">{gift_scene(i)}</span>
+                            <span class="gift-scene-wrap" style="background:{SCENE_SKIES[i % 5][0]}">{gift_scene(i, g.get("scene"))}</span>
                             {SNOWCAP}
                             <div class="gift-text">
                                 <p class="gift-latest-label">Senaste klappen</p>

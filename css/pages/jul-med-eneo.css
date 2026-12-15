@@ -490,3 +490,10 @@
 @media print {
     .wish-actions, .wish-santa-art { display: none; }
 }
+
+/* Jämnare radbrytning i klapprubrikerna, så att ett ord inte hamnar ensamt på sista raden */
+.gift-title, .gift-body h1 { text-wrap: balance; }
+
+/* Önskelistans tomte i klappkortets scen: bara den nyfikna minen */
+.gift-scene-santa [class*="wish-mood-"] { display: none; }
+.gift-scene-santa .wish-mood-curious { display: inline; }
