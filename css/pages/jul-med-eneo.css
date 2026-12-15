@@ -403,3 +403,90 @@
     .gift-page, .jul-sky-overview, .jul-sky-overview .gifts-section { background: none; }
     .gift-page::before, .jul-sky::before, .jul-hero-forest, .jul-sky-overview .jul-hero::after { display: none; }
 }
+
+/* ── Önskelistan (jul/onska-av-tomten.html, js/jul-onskelista.js) ──
+   Tomten i en pratbubbla och ett brev till honom. Brevpapperet är ljust i båda teman. */
+.wish { margin-top: 0.5rem; }
+.wish-santa { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 1.1rem; align-items: center; margin-bottom: 2rem; }
+.wish-santa-art { display: block; width: 100%; height: auto; overflow: visible; }
+.wish-santa-head { transform-box: view-box; transform-origin: 47% 72%; transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.wish-santa [class*="wish-mood-"] { display: none; }
+.wish-santa[data-mood="curious"] .wish-mood-curious,
+.wish-santa[data-mood="checking"] .wish-mood-checking,
+.wish-santa[data-mood="happy"] .wish-mood-happy { display: inline; }
+.wish-santa[data-mood="curious"] .wish-santa-head { transform: rotate(-9deg); animation: wishWonder 4.5s ease-in-out infinite; }
+.wish-santa[data-mood="checking"] .wish-santa-head { transform: rotate(6deg); }
+.wish-santa[data-mood="happy"] .wish-santa-head { transform: rotate(0); animation: wishHop 0.6s ease 2; }
+.wish-magnifier { transform-box: fill-box; transform-origin: 20% 100%; animation: wishScan 1.4s ease-in-out infinite; }
+@keyframes wishWonder { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(-4deg); } }
+@keyframes wishHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7px); } }
+@keyframes wishScan { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-10px, -4px) rotate(-8deg); } }
+
+/* Pratbubblan, med en spets mot tomten */
+.wish-bubble { position: relative; padding: 1.15rem 1.35rem; border-radius: 18px; background: var(--white-overlay); border: 1px solid var(--border-hover); }
+.wish-bubble::before { content: ''; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; background: var(--bg-card); border-left: 1px solid var(--border-hover); border-bottom: 1px solid var(--border-hover); transform: translateY(-50%) rotate(45deg); }
+.wish-bubble-name { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); margin: 0 0 0.35rem; }
+.wish-say p { color: var(--text); font-size: 1.02rem; line-height: 1.6; margin: 0; }
+.wish-say p + p { margin-top: 0.55rem; }
+.wish-say strong { font-weight: 700; }
+.wish-tries { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wish-tries[hidden] { display: none; }
+
+/* Brevet: krämfärgat papper med linjer, lite på sned, och ett frimärke i hörnet */
+.wish-letter { position: relative; padding: 2rem 2.1rem 1.6rem; border-radius: 6px; color: #2b2118;
+    background: #fffaf0; box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.45), 0 0 0 1px #e7d6b3; transform: rotate(-0.5deg); }
+.wish-stamp { position: absolute; top: 1.1rem; right: 1.3rem; width: 56px; height: auto; transform: rotate(6deg); }
+.wish-greeting { display: block; padding-right: 4.5rem; margin-bottom: 0.9rem; font-family: var(--font-display); font-style: italic; font-size: 1.45rem; font-weight: 600; line-height: 1.3; color: #3b2a1a; }
+.wish-letter textarea { display: block; width: 100%; min-height: 12.5rem; padding: 0.25rem 0.6rem; resize: vertical; border: 2px solid #7d6a4a; border-radius: 6px;
+    font-family: var(--font-display); font-style: italic; font-size: 1.2rem; line-height: 2rem; color: #2b2118;
+    background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #e3d3b2 calc(2rem - 1px) 2rem) 0 0.25rem / 100% 2rem local, #fffdf8; }
+.wish-letter textarea::placeholder { color: #8a7a62; opacity: 1; }
+.wish-letter textarea:focus-visible { outline: 3px solid #0f2740; outline-offset: 3px; }
+.wish-letter textarea[aria-invalid="true"] { border-color: #a61b1b; }
+.wish-letter .field-error { margin: 0.45rem 0 0; color: #a61b1b; font-size: 0.92rem; font-weight: 600; }
+.wish-hint { margin: 0.55rem 0 0; color: #5b4a36; font-size: 0.9rem; line-height: 1.5; }
+.wish-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wish-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wish-signature { margin: 1rem 0 0; text-align: right; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: #3b2a1a; }
+.wish-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.2rem; }
+.wish-actions .gift-btn { border: 0; font-family: inherit; cursor: pointer; }
+.wish-actions .gift-btn-secondary { border: 2px solid #7d6a4a; color: #2b2118; }
+.wish-actions .gift-btn-secondary:hover, .wish-actions .gift-btn-secondary:focus-visible { color: #2b2118; background: #f3e6cc; border-color: #5b4a36; }
+.wish-actions .gift-btn:focus-visible { outline: 3px solid #0f2740; outline-offset: 3px; }
+.wish-actions .gift-btn[disabled] { opacity: 0.75; cursor: progress; transform: none; }
+.wish-actions [hidden] { display: none; }
+
+/* När önskan har kommit fram: brevet får tomtens poststämpel */
+.wish-letter.is-sent { animation: wishSent 0.7s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.wish-letter.is-sent::after { content: 'Mottagen\A av tomten'; content: 'Mottagen\A av tomten' / ''; white-space: pre; position: absolute; right: 2.6rem; top: 9.5rem; width: 8.4rem; height: 8.4rem;
+    display: grid; place-items: center; border-radius: 50%; border: 4px double #a61b1b; background: rgba(255, 250, 240, 0.8); color: #a61b1b; text-align: center;
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; transform: rotate(-14deg); pointer-events: none; }
+@keyframes wishSent { 0% { transform: rotate(-0.5deg); } 35% { transform: rotate(1.2deg) translateY(-8px) scale(0.985); } 100% { transform: rotate(-0.5deg); } }
+
+.wish-noscript { margin: 0 0 1.2rem; padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid var(--border-hover); color: var(--text); }
+.wish-privacy { margin: 1.6rem 0 0; color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; }
+
+@media (max-width: 600px) {
+    .wish-santa { grid-template-columns: 92px minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+    .wish-bubble { padding: 0.95rem 1rem; }
+    .wish-bubble::before { top: 2.2rem; }
+    .wish-say p { font-size: 0.97rem; }
+    .wish-letter { padding: 1.5rem 1.1rem 1.3rem; transform: none; }
+    .wish-stamp { width: 44px; top: 0.9rem; right: 0.9rem; }
+    .wish-greeting { font-size: 1.25rem; padding-right: 3.4rem; }
+    .wish-letter.is-sent::after { right: 1.4rem; top: 7.5rem; width: 6.6rem; height: 6.6rem; font-size: 0.66rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wish-santa-head, .wish-santa[data-mood] .wish-santa-head, .wish-magnifier, .wish-letter.is-sent { animation: none; transition: none; }
+}
+
+@media (forced-colors: active) {
+    .wish-bubble, .wish-letter { border: 1px solid CanvasText; }
+    .wish-letter textarea { border-color: CanvasText; background: Canvas; color: CanvasText; }
+    .wish-letter.is-sent::after { border-color: CanvasText; color: CanvasText; }
+}
+
+@media print {
+    .wish-actions, .wish-santa-art { display: none; }
+}

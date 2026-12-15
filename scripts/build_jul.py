@@ -30,6 +30,14 @@ ea = lambda s: html.escape(s, quote=True)
 # Varje klapp: nyaste överst. "points" är (rubrik, text); "terms" ger en ordlista i stället.
 # Det finns ingen förplanerad kalender: "day" sätts till den dag i december då klappen läggs till.
 GIFTS = [
+    # Önskelistan är en tillfällig klapp utan permanent hem: formuläret skickar till formulärtjänsten
+    # (repot eneo-formular, formuläret jul-onskningar-2026, stänger 6 januari 2027). Se wish_html().
+    dict(id="onska-av-tomten", day=15, kind="Önskelista",
+         title="Vad önskar du dig i Eneo?",
+         lead="Dagens klapp är din egen önskan. Tomten är nyfiken på vad du saknar i Eneo: skriv till honom, så lägger han önskan i säcken.",
+         # hidden: sidan byggs men listas inte i översikten och får noindex (test i produktion).
+         # Ta bort raden när klappen ska delas ut.
+         wishform=True, hidden=True),
     dict(id="klistermarken", day=11, kind="Mallar",
          title="Klistermärken med Eneo",
          lead="Dagens klapp är fem mallar för klistermärken, som från och med i dag finns i Eneos grafiska profil. Ladda ned dem, beställ tryck och sätt dem på datorn eller termosen.",
@@ -257,6 +265,108 @@ SANTA_STANDING = ('<svg class="jul-santa-standing" id="jul-santa-standing" viewB
                   '<circle cx="28" cy="-10" r="5.5" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
                   '</svg>')
 
+# Önskelistans tomte: porträtt med läsglasögon och huvudet på sned. Minen styrs av data-mood på
+# omgivande .wish-santa (se jul-med-eneo.css): nyfiken (curious), misstänksam med förstoringsglas
+# under Grinch-kontrollen (checking) och glad när önskan har kommit fram (happy).
+SANTA_CURIOUS = ('<svg class="wish-santa-art" viewBox="-80 -92 170 184" aria-hidden="true" focusable="false">'
+                 # axlar: röd rock med vit pälskant
+                 '<path d="M-66 92Q-64 44-30 34H30Q64 44 66 92Z" fill="#c0504d"/>'
+                 '<path d="M-6 40H6V92H-6Z" fill="#e8edf4"/>'
+                 '<g class="wish-santa-head">'
+                 # öron, ansikte och kinder
+                 '<circle cx="-31" cy="-6" r="7" fill="#dd9a7c"/><circle cx="31" cy="-6" r="7" fill="#dd9a7c"/>'
+                 '<circle cx="0" cy="-8" r="31" fill="#e3a98c"/>'
+                 '<circle cx="-19" cy="4" r="6.5" fill="#e07a6e" opacity=".45"/><circle cx="19" cy="4" r="6.5" fill="#e07a6e" opacity=".45"/>'
+                 # yvigt skägg
+                 '<path d="M-35-6Q-48 44-18 66Q0 78 18 66Q48 44 35-6Q26 14 0 12Q-26 14-35-6Z" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1.2"/>'
+                 '<path d="M-24 34Q-20 48-8 54M24 34Q20 48 8 54M0 40V60" fill="none" stroke="#cfd9e6" stroke-width="2" stroke-linecap="round"/>'
+                 # mun: liten och rund när han undrar, ett leende när han är glad
+                 '<ellipse class="wish-mood-curious wish-mood-checking" cx="0" cy="23" rx="3.6" ry="4.6" fill="#8a3b36"/>'
+                 '<path class="wish-mood-happy" d="M-9 20Q0 30 9 20Q0 25-9 20Z" fill="#8a3b36" stroke="#8a3b36" stroke-width="2" stroke-linejoin="round"/>'
+                 # mustasch och näsa
+                 '<path d="M0 10Q-11 1-24 9Q-13 20 0 14Q13 20 24 9Q11 1 0 10Z" fill="#f6f8fb" stroke="#b9c7d9" stroke-width="1"/>'
+                 '<circle cx="0" cy="5" r="6.5" fill="#dd9a7c"/>'
+                 # ögon: öppna (nyfiken), kisande (misstänksam), glada bågar
+                 '<g class="wish-mood-curious"><circle cx="-11" cy="-11" r="3.4" fill="#2b3340"/><circle cx="11" cy="-11" r="3.4" fill="#2b3340"/>'
+                 '<circle cx="-10" cy="-12.2" r="1.1" fill="#fff"/><circle cx="12" cy="-12.2" r="1.1" fill="#fff"/></g>'
+                 '<g class="wish-mood-checking"><path d="M-15-11H-7M7-11H15" stroke="#2b3340" stroke-width="3" stroke-linecap="round"/></g>'
+                 '<g class="wish-mood-happy"><path d="M-15-10Q-11-16-7-10M7-10Q11-16 15-10" fill="none" stroke="#2b3340" stroke-width="2.6" stroke-linecap="round"/></g>'
+                 # ögonbryn: ett höjt när han undrar, båda neddragna när han är misstänksam
+                 '<path class="wish-mood-curious" d="M-19-23Q-12-30-4-24M5-19Q12-21 19-18" fill="none" stroke="#e8edf4" stroke-width="4.5" stroke-linecap="round"/>'
+                 '<path class="wish-mood-checking" d="M-19-22Q-11-20-4-16M4-16Q11-20 19-22" fill="none" stroke="#e8edf4" stroke-width="4.5" stroke-linecap="round"/>'
+                 '<path class="wish-mood-happy" d="M-19-21Q-12-26-4-22M4-22Q12-26 19-21" fill="none" stroke="#e8edf4" stroke-width="4.5" stroke-linecap="round"/>'
+                 # läsglasögon
+                 '<g fill="rgba(255,255,255,.18)" stroke="#c98f1f" stroke-width="2"><circle cx="-11" cy="-11" r="8.5"/><circle cx="11" cy="-11" r="8.5"/></g>'
+                 '<path d="M-2.5-12Q0-14 2.5-12" fill="none" stroke="#c98f1f" stroke-width="2"/>'
+                 # luva med vit kant och tofs som hänger åt sidan
+                 '<path d="M-33-26Q-30-66 4-70Q38-68 52-32Q42-48 28-42Q32-34 33-26Z" fill="#c0504d"/>'
+                 '<path d="M-8-62Q4-56 2-44" fill="none" stroke="#a8433f" stroke-width="2" stroke-linecap="round" opacity=".6"/>'
+                 '<rect x="-38" y="-33" width="76" height="15" rx="7.5" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+                 '<circle cx="53" cy="-30" r="8.5" fill="#e8edf4" stroke="#b9c7d9" stroke-width="1"/>'
+                 '</g>'
+                 # förstoringsglaset (bara under Grinch-kontrollen)
+                 '<g class="wish-mood-checking wish-magnifier">'
+                 '<path d="M44 62 58 34" stroke="#7a5a3c" stroke-width="7" stroke-linecap="round"/>'
+                 '<circle cx="64" cy="20" r="17" fill="rgba(214,236,252,.55)" stroke="#c98f1f" stroke-width="4.5"/>'
+                 '<path d="M55 12Q60 6 67 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>'
+                 '<circle cx="44" cy="64" r="9" fill="#2b3340"/></g>'
+                 '</svg>')
+
+# Frimärket i brevets hörn: en liten gran på ett tandat frimärke
+STAMP = ('<svg class="wish-stamp" viewBox="0 0 64 76" aria-hidden="true" focusable="false">'
+         '<path d="M4 0h56a4 4 0 0 0 4 4v68a4 4 0 0 0-4 4H4a4 4 0 0 0-4-4V4a4 4 0 0 0 4-4Z" fill="#fff" stroke="#d8c7a6" stroke-width="1.5" stroke-dasharray="3 3"/>'
+         '<rect x="8" y="8" width="48" height="60" rx="2" fill="#c0504d"/>'
+         '<path d="M32 16 46 42H38L48 58H16L26 42H18Z" fill="#2f6f5e"/><rect x="29" y="58" width="6" height="5" fill="#7a5a3c"/>'
+         '<path d="m32 11 1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" fill="#e9b44c"/></svg>')
+
+# Formulärtjänstens adress för önskelistan. Sidan använder den lokala tjänsten på localhost (se
+# js/jul-onskelista.js). Före publicering: ta bort localhost:8081 ur WISH_CSP.
+WISH_API = "https://formular.sundsvall.dev/api/v1/forms/jul-onskningar-2026"
+WISH_API_LOCAL = "http://localhost:8081/api/v1/forms/jul-onskningar-2026"
+WISH_CSP = ("default-src 'self'; script-src 'self' https://analytics.eneo.ai; "
+            "connect-src 'self' https://analytics.eneo.ai https://formular.sundsvall.dev http://localhost:8081; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'none'; "
+            "object-src 'none'; base-uri 'self'; form-action 'none'")
+
+
+def wish_html():
+    """Önskelistans innehåll: tomten med pratbubbla och brevet till honom (js/jul-onskelista.js)."""
+    return f"""                        <div class="wish" id="wish">
+                            <div class="wish-santa" id="wish-santa" data-mood="curious">
+                                {SANTA_CURIOUS}
+                                <div class="wish-bubble">
+                                    <p class="wish-bubble-name" aria-hidden="true">Tomten</p>
+                                    <div class="wish-say" id="wish-say" role="status" aria-atomic="true">
+                                        <p>Ho ho … nämen hej! Jag har hört att du använder Eneo, och nu är jag så nyfiken att skägget kliar.</p>
+                                        <p>Vad önskar du dig? En assistent som kan något nytt? En knapp du saknar? Något som borde gå fortare? Skriv till mig, så lägger jag önskan i säcken.</p>
+                                    </div>
+                                    <p class="wish-tries" id="wish-tries" aria-hidden="true" hidden></p>
+                                </div>
+                            </div>
+
+                            <noscript><p class="wish-noscript">Tomtens brevlåda behöver JavaScript för att ta emot önskningar. Slå på JavaScript i webbläsaren och ladda om sidan.</p></noscript>
+
+                            <form class="wish-letter" id="wish-form" novalidate data-api="{WISH_API}" data-api-local="{WISH_API_LOCAL}">
+                                {STAMP}
+                                <label class="wish-greeting" for="wish-text">Kära tomten, jag önskar mig&nbsp;…</label>
+                                <textarea id="wish-text" name="wish" rows="6" required maxlength="500" aria-describedby="wish-hint" placeholder="… att Eneo kunde …"></textarea>
+                                <p class="wish-hint" id="wish-hint">Skriv inte ditt namn eller något annat som pekar ut en person. Högst 500 tecken. <span class="wish-count" id="wish-count" aria-hidden="true"></span></p>
+                                <!-- Honungsfält: dolt för människor, fylls bara i av robotar -->
+                                <div class="wish-honey" aria-hidden="true">
+                                    <label for="wish-website">Lämna tomt</label>
+                                    <input id="wish-website" name="website" tabindex="-1" autocomplete="off">
+                                </div>
+                                <p class="wish-signature" aria-hidden="true">God jul! / En Eneo-vän</p>
+                                <div class="wish-actions">
+                                    <button type="submit" class="gift-btn wish-send" id="wish-send">Lägg önskan i säcken</button>
+                                    <button type="button" class="gift-btn gift-btn-secondary wish-again" id="wish-again" hidden>Skriv en önskan till</button>
+                                </div>
+                            </form>
+
+                            <p class="wish-privacy">Vi sparar bara själva önskan, inte vem som skickat den.</p>
+                        </div>"""
+
+
 # Kälkens spår i snön: slingrar sig tvärs över hela sidan, nedanför illustrationerna
 TRACK_PATH = "M0 34C90 8 170 92 300 74S470 6 600 40S800 108 900 78S970 56 1000 60"
 TRACKS = ('<svg class="jul-tracks-lines" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
@@ -284,7 +394,7 @@ def shell(title, desc, url, image, image_alt, prefix):
     top = top.replace('<meta property="og:image:alt" content="Eneo AI" />',
                       f'<meta property="og:image:alt" content="{ea(image_alt)}" />')
     top = top.replace('<link rel="stylesheet" href="css/pages/utbildningar.css?v=13">',
-                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=12">')
+                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=13">')
     top = top.replace('<a href="utbildningar.html" class="nav-active">', '<a href="utbildningar.html">')
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul nav-active" aria-current="page">', 1)
@@ -446,7 +556,7 @@ def santa_html():
 def build_overview():
     top, bottom = shell(OVERVIEW_TITLE, OVERVIEW_DESC, "jul-med-eneo.html", f"public/images/jul/jul-med-eneo-{OG_VERSION}.png",
                         "Jul med Eneo: tidiga julklappar under december", "")
-    cards = "\n".join(overview_card(i, g) for i, g in enumerate(GIFTS))
+    cards = "\n".join(overview_card(i, g) for i, g in enumerate(g for g in GIFTS if not g.get("hidden")))
     teaser_scene = ('<svg class="gift-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
                     + glow("jul-kort-glow-t") + '<rect width="320" height="180" fill="#dbe7f3"/>'
                     + star4(40, 34, 6, 1) + star4(280, 30, 4.5, 0.9) + star4(170, 22, 3.5, 0.8)
@@ -540,6 +650,27 @@ def build_gift(i, g):
                                           f"Tidig julklapp från Eneo: {g['title']}"))
     assert (repo / image).is_file() or "og_image" not in g, f"delningsbilden saknas: {image}"
     top, bottom = shell(title, g["lead"], url, image, image_alt, "../")
+    if g.get("hidden"):
+        # Dold klapp: går att nå med direktlänk men indexeras inte
+        top = top.replace('    <meta name="viewport"', '    <meta name="robots" content="noindex, nofollow">\n    <meta name="viewport"', 1)
+        assert 'name="robots"' in top
+    if g.get("wishform"):
+        # Önskelistan: eget innehåll, en CSP som bara släpper fram formulärtjänsten och ett eget skript
+        content = wish_html()
+        top = top.replace('    <meta charset="UTF-8">\n',
+                          f'    <meta charset="UTF-8">\n    <meta http-equiv="Content-Security-Policy" content="{WISH_CSP}">\n', 1)
+        bottom = bottom.replace('<script src="../js/jul-med-eneo.js?v=3"></script>',
+                                '<script src="../js/jul-med-eneo.js?v=3"></script>\n    <script src="../js/jul-onskelista.js?v=2"></script>')
+        # CSP:n tillåter inga inline-händelsehanterare: temaknappen och mobilmenyn kopplas i stället
+        # in från js/jul-onskelista.js
+        for handler in (' onclick="Eneo.toggleTheme()"', ' onclick="Eneo.toggleMobileMenu()"'):
+            assert top.count(handler) == 1
+            top = top.replace(handler, "")
+        assert "Content-Security-Policy" in top and "jul-onskelista.js" in bottom and " onclick=" not in top + bottom
+    else:
+        content = (body_html(g, "../") + '\n                        <div class="gift-actions">\n'
+                   f'                            {link_html("gift-btn", g['href'], g['link'], g['ext'], "../", g.get('download', False))}\n'
+                   f'{secondary_html(g)}                        </div>')
     share = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(SITE + url, safe="")
     main = f"""<main id="main-content" class="jul jul-sky">
         <section class="gift-page" data-publiceras="{YEAR}-12-{g['day']:02d}">
@@ -559,10 +690,7 @@ def build_gift(i, g):
                         <p class="gift-kind">{e(g['kind'])}</p>
                         <h1>{e(g['title'])}</h1>
                         <p class="gift-lead">{e(g['lead'])}</p>
-{body_html(g, "../")}
-                        <div class="gift-actions">
-                            {link_html("gift-btn", g['href'], g['link'], g['ext'], "../", g.get('download', False))}
-{secondary_html(g)}                        </div>
+{content}
                         <div class="gift-share">
                             <span class="gift-share-label">Dela klappen</span>
                             <a class="gift-share-link" href="{ea(share)}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (öppnas i ny flik)</span></a>
@@ -647,7 +775,7 @@ body {{ width: 1200px; height: 630px; overflow: hidden; position: relative; font
 .scene svg {{ width: 100%; height: 100%; }}
 .text {{ position: absolute; left: 80px; width: 620px; top: 150px; }}
 .label {{ font-size: 23px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3262d; margin-bottom: 20px; }}
-h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: #0b1f3a; }}
+h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: #0b1f3a; text-wrap: balance; }}
 .logo {{ position: absolute; left: 80px; bottom: 40px; }}
 .site {{ position: absolute; left: 80px; top: 92px; font-size: 22px; font-weight: 600; color: #2c4a6e; }}
 </style></head><body>
