@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T05:16:43.386Z",
+  "generatedAt": "2026-12-18T12:39:58.849Z",
   "source": {
     "owner": "eneo-ai",
     "project": "5",
@@ -183,20 +183,6 @@
       "group": "later"
     },
     {
-      "number": 1181,
-      "url": "https://github.com/eneo-ai/eneo/issues/1181",
-      "title": "Användare kan forma sin personliga chatt med egna Skills",
-      "summary": "Många vill att deras personliga chatt ska följa deras egna preferenser, till exempel korta svar i punktform, utan att behöva bygga en assistent. I dag kör den personliga chatten endast de Skills som en administratör väljer för hela organisationen, och de flesta roller kan inte skapa Skills alls. Denna epic låter en person skapa Skills i sitt personliga utrymme och välja, per Skill, om den personliga chatten alltid ska använda den, vid behov eller inte alls. Organisationens egna Skills körs fortfarande först och kan inte stängas av av användaren.",
-      "status": "Todo",
-      "roadmapVersion": "Unscheduled",
-      "area": "Other",
-      "priority": "",
-      "startDate": "",
-      "targetDate": "",
-      "sponsor": "",
-      "group": "later"
-    },
-    {
       "number": 722,
       "url": "https://github.com/eneo-ai/eneo/issues/722",
       "title": "Låt organisationer välja och styra webbsökning",
@@ -330,6 +316,20 @@
       "status": "Done",
       "roadmapVersion": "Unscheduled",
       "area": "Frontend",
+      "priority": "",
+      "startDate": "",
+      "targetDate": "",
+      "sponsor": "",
+      "group": "delivered"
+    },
+    {
+      "number": 1181,
+      "url": "https://github.com/eneo-ai/eneo/issues/1181",
+      "title": "Användare kan forma sin personliga chatt med egna Skills",
+      "summary": "Många vill att deras personliga chatt ska följa deras egna preferenser, till exempel korta svar i punktform, utan att behöva bygga en assistent. I dag kör den personliga chatten endast de Skills som en administratör väljer för hela organisationen, och de flesta roller kan inte skapa Skills alls. Denna epic låter en person skapa Skills i sitt personliga utrymme och välja, per Skill, om den personliga chatten alltid ska använda den, vid behov eller inte alls. Organisationens egna Skills körs fortfarande först och kan inte stängas av av användaren.",
+      "status": "Done",
+      "roadmapVersion": "Unscheduled",
+      "area": "Other",
       "priority": "",
       "startDate": "",
       "targetDate": "",
