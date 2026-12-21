@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:34:13.627Z",
+  "generatedAt": "2026-12-21T15:10:12.491Z",
   "source": {
     "owner": "eneo-ai",
     "project": "5",
@@ -85,6 +85,48 @@
       "group": "later"
     },
     {
+      "number": 1663,
+      "url": "https://github.com/eneo-ai/eneo/issues/1663",
+      "title": "Håll SharePoint-webbplatssidor uppdaterade oberoende av dokumentändringar",
+      "summary": null,
+      "status": "Todo",
+      "roadmapVersion": "2.5",
+      "area": "Backend",
+      "priority": "P1",
+      "startDate": "",
+      "targetDate": "",
+      "sponsor": "",
+      "group": "later"
+    },
+    {
+      "number": 1665,
+      "url": "https://github.com/eneo-ai/eneo/issues/1665",
+      "title": "Visa när SharePoint-synkronisering kan försökas igen och vad användaren bör göra härnäst",
+      "summary": null,
+      "status": "Todo",
+      "roadmapVersion": "2.5",
+      "area": "Frontend",
+      "priority": "P2",
+      "startDate": "",
+      "targetDate": "",
+      "sponsor": "",
+      "group": "later"
+    },
+    {
+      "number": 1666,
+      "url": "https://github.com/eneo-ai/eneo/issues/1666",
+      "title": "Mät synkroniseringsfördröjningar i SharePoint och håll äldre arbete i rörelse mellan tenanter",
+      "summary": null,
+      "status": "Todo",
+      "roadmapVersion": "2.5–2.6",
+      "area": "Backend",
+      "priority": "P2",
+      "startDate": "",
+      "targetDate": "",
+      "sponsor": "",
+      "group": "later"
+    },
+    {
       "number": 1168,
       "url": "https://github.com/eneo-ai/eneo/issues/1168",
       "title": "Kommunanställda kan prognostisera dagliga siffror från egna filer",
@@ -116,7 +158,7 @@
       "number": 845,
       "url": "https://github.com/eneo-ai/eneo/issues/845",
       "title": "Inbäddningsbara widgetar",
-      "summary": "En kommun ska kunna publicera en Eneo-assistent som en chattwidget på sin egen offentliga webbplats med en enda skripttagg. Besökare får strömmade svar med källhänvisningar utan ett Eneo-konto; kommunen styr var widgeten får visas, hur mycket den får kosta per dag, hur länge konversationer sparas, och kan pausa den med ett klick. Beslutsunderlag: `docs/adr/embeddable-widgets/` (PR #844).",
+      "summary": "En kommun kan bädda in en publicerad Eneo-assistent på sin webbplats med en enda skript-tagg. Besökare kan ställa frågor utan konto och få strömmade svar med källhänvisningar när källor är aktiverade. Kommunen styr var chatten kan visas, vad besökare har tillgång till, hur länge konversationer sparas och när widgeten ska pausas.\n\n**9 av 12 uppgifter klara den 21 december 2026.** Kärnwidgeten är sammanslagen i `develop` via #867, med senare ändringar av säkerhet (#1413), specialister (#1591) och publiceringsgranskning (#1632). Detta epic förblir öppet medan vi beslutar hur vi ska hantera de tre uppföljningspunkterna nedan.",
       "status": "Todo",
       "roadmapVersion": "Unscheduled",
       "area": "Backend",

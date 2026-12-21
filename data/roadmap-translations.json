@@ -62,9 +62,9 @@
       "summary": "Användare ska kunna granska en källa som citeras i chatten när den kunskapen är tillgänglig via någon av deras ytor. Detta inkluderar centralt insamlad organisationskunskap, så att samma webbplats kan betjäna många användare utan dubblerad insamling."
     },
     "845": {
-      "hash": "d497298fbd791bce535a1fd3d09abde9ea9a59d0620b60d83866b80f2512b94b",
+      "hash": "c8abe717583b1ac3b6b7cd289a88dc7f074232ce77b84008ef466d8d8f49b03f",
       "title": "Inbäddningsbara widgetar",
-      "summary": "En kommun ska kunna publicera en Eneo-assistent som en chattwidget på sin egen offentliga webbplats med en enda skripttagg. Besökare får strömmade svar med källhänvisningar utan ett Eneo-konto; kommunen styr var widgeten får visas, hur mycket den får kosta per dag, hur länge konversationer sparas, och kan pausa den med ett klick. Beslutsunderlag: `docs/adr/embeddable-widgets/` (PR #844)."
+      "summary": "En kommun kan bädda in en publicerad Eneo-assistent på sin webbplats med en enda skript-tagg. Besökare kan ställa frågor utan konto och få strömmade svar med källhänvisningar när källor är aktiverade. Kommunen styr var chatten kan visas, vad besökare har tillgång till, hur länge konversationer sparas och när widgeten ska pausas.\n\n**9 av 12 uppgifter klara den 21 december 2026.** Kärnwidgeten är sammanslagen i `develop` via #867, med senare ändringar av säkerhet (#1413), specialister (#1591) och publiceringsgranskning (#1632). Detta epic förblir öppet medan vi beslutar hur vi ska hantera de tre uppföljningspunkterna nedan."
     },
     "934": {
       "hash": "c1982a277577e3b1aa99f9ca2abd67e79ee0c62c1f83d95bec2678e31002b63f",
@@ -115,6 +115,21 @@
       "hash": "c125dfc65f8211b55b17006999ee9c3096a5d4a634652e7a5af317a7d3ce06a5",
       "title": "Säkerhetsnivå för användare, via användargrupper och en standard för organisationen",
       "summary": "En administratör kan ge användare en säkerhetsnivå: på en användargrupp eller som standard för organisationen. Nivån är en av organisationens säkerhetsklassificeringar och fungerar som en lägstanivå. I användarens personliga utrymme erbjuds och används endast modeller och MCP-servrar som klassificerats på den nivån eller högre, och ett delat utrymme som användaren skapar startar på den nivån.\n\nIdag kan en klassificering endast sättas på ett delat utrymme. Den personliga chatten och personliga assistenter har ingen lägstanivå (#772), ett nytt delat utrymme startar utan klassificering, och en administratör kan inte ange att en enhet arbetar på nivå X eller högre.\n\nInget ändras vid uppgradering. Alla nivåer är tomma tills en administratör sätter en."
+    },
+    "1663": {
+      "hash": "564bd87aac76a6a8d1156bbf86e0c4fd8a757d42eba456a5fa4d4bf3ef632639",
+      "title": "Håll SharePoint-webbplatssidor uppdaterade oberoende av dokumentändringar",
+      "summary": ""
+    },
+    "1665": {
+      "hash": "7238c33eaad592cde2f52f8e548dab6bc5e4c6b7c8e659a2b6949317a4d6ecd0",
+      "title": "Visa när SharePoint-synkronisering kan försökas igen och vad användaren bör göra härnäst",
+      "summary": ""
+    },
+    "1666": {
+      "hash": "f5a05be1c034cb3720ecc44b965f987e8a25ee38da57d3b48a0e932df3209016",
+      "title": "Mät synkroniseringsfördröjningar i SharePoint och håll äldre arbete i rörelse mellan tenanter",
+      "summary": ""
     }
   }
 }
