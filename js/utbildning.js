@@ -196,7 +196,9 @@
         player.hidden = false;
         alignPlayer();
         $('ut-zoom').hidden = true;
-        const start = () => { try { pvid.currentTime = t; } catch (e) { /* metadata saknas än */ } updateBack(); pvid.play().catch(() => {}); };
+        // Landa en aning efter starttiden: hoppar Chromium exakt till en textningsrads gräns
+        // ligger föregående rad kvar på skärmen tillsammans med nästa.
+        const start = () => { try { pvid.currentTime = t > 0 ? t + 0.05 : 0; } catch (e) { /* metadata saknas än */ } updateBack(); pvid.play().catch(() => {}); };
         if (pvid.readyState >= 1) start();
         else { pvid.preload = 'metadata'; pvid.addEventListener('loadedmetadata', start, { once: true }); pvid.load(); }
         updateBack();
