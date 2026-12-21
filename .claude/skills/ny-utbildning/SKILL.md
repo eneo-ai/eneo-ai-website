@@ -25,10 +25,14 @@ när en ny fas börjar.
   `manus.py` och `kontrollera_sidan.py` körs med `python3` direkt;
   den senare använder systemets Playwright.
 - ElevenLabs MCP (`creative_*`-verktygen). Kontrollera tidigt med ToolSearch
-  att `creative_generate_speech` finns. Saknas den eller ger den
-  autentiseringsfel: be användaren köra `/mcp` och logga in på
-  `plugin:elevenlabs:elevenlabs`, och fortsätt med allt som inte kräver rösten
-  under tiden.
+  att `creative_generate_speech` finns, och anropa `creative_list_voices`
+  (gratis) för att se att inloggningen fungerar. Saknas pluginet: kör
+  `claude plugin marketplace add elevenlabs/plugin` och
+  `claude plugin install elevenlabs@elevenlabs` (fråga först). Ett plugin
+  laddas inte i en öppen session, så be användaren skriva `/reload-plugins`
+  och sedan `/mcp` för att logga in på `plugin:elevenlabs:elevenlabs`.
+  Fortsätt med allt som inte kräver rösten under tiden. Guiden finns även på
+  https://eneo.ai/skapa-utbildningar.html#koppla-elevenlabs.
 
 ## 0. Fråga efter videon
 

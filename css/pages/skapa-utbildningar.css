@@ -1,7 +1,9 @@
 /* Skapa utbildningar för Eneo – guide för den som vill bidra med utbildningar.
    Bygger på v2-tokens och följer samma formspråk som integrationer.css. */
 
-.su-page a:not(.btn):not(.su-btn-ghost) {
+/* Länkar i löptext. :where() håller specificiteten låg, så att knappar och
+   innehållsförteckningen kan ha egna stilar utan understrykning. */
+.su-page :where(a:not(.btn):not(.su-btn-ghost)) {
     color: var(--brand-light);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -175,7 +177,18 @@
     font-size: 0.78rem;
 }
 .su-page .su-toc a:hover,
-.su-page .su-toc a:focus-visible { border-color: var(--brand-bright); background: var(--brand-dim); }
+.su-page .su-toc a:focus-visible {
+    border-color: var(--brand-bright);
+    background: var(--brand-dim);
+    color: var(--brand-light);
+}
+.su-page .su-toc a:hover::before,
+.su-page .su-toc a:focus-visible::before { background: var(--brand-light); color: var(--bg-card); }
+.su-toc a::before { transition: background var(--transition-smooth), color var(--transition-smooth); }
+@media (prefers-reduced-motion: reduce) {
+    .su-page .su-toc a,
+    .su-toc a::before { transition: none; }
+}
 
 /* ── Förberedelser ── */
 .su-req .su-card { display: flex; flex-direction: column; }
@@ -431,3 +444,144 @@
 }
 .su-page .su-prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .su-agent-steps ul { list-style: disc; }
+
+/* Kopiera-knapp i exempelrutan */
+.su-copy { position: relative; margin: 1rem 0; }
+.su-copy .su-prompt { margin: 0; padding-top: 3.6rem; }
+.su-copy-btn {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-smooth), border-color var(--transition-smooth);
+}
+.su-copy-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); }
+.su-copy-btn:focus-visible { outline: 2px solid #8ec8ff; outline-offset: 2px; }
+.su-copy-btn.is-copied { background: rgba(52, 211, 153, 0.22); border-color: rgba(52, 211, 153, 0.7); }
+@media (prefers-reduced-motion: reduce) { .su-copy-btn { transition: none; } }
+
+/* ── Koppla ElevenLabs: kort guide med skärmbild ── */
+.su-setup {
+    margin-top: 2.75rem;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+.su-setup-lead { font-size: 0.99rem; line-height: 1.65; color: var(--text-muted); max-width: 46rem; margin-bottom: 1.5rem; }
+.su-setup-steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: su-setup;
+    display: grid;
+    gap: 1.4rem;
+}
+.su-setup-steps > li {
+    counter-increment: su-setup;
+    position: relative;
+    padding-left: 3rem;
+    min-width: 0;
+}
+.su-setup-steps > li::before {
+    content: counter(su-setup);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--brand), var(--brand-bright));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.su-setup-steps h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.35rem; line-height: 2rem; }
+.su-setup-steps p { font-size: 0.97rem; line-height: 1.65; }
+.su-setup-steps p + p { margin-top: 0.6rem; }
+.su-setup-steps .su-copy { margin: 0.75rem 0; }
+.su-setup-steps .su-copy .su-code { padding-top: 3.6rem; }
+
+.su-shot { margin: 2rem 0 0; }
+.su-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+}
+.su-shot figcaption { margin-top: 0.75rem; font-size: 0.88rem; color: var(--text-muted); }
+
+.su-setup-rest { margin-top: 1.5rem; }
+.su-setup-rest .su-table td:first-child { width: auto; white-space: nowrap; font-weight: 600; }
+.su-setup-rest .su-table { margin-top: 1rem; }
+
+@media (max-width: 720px) {
+    .su-setup { padding: 1.5rem 1.1rem; }
+    .su-setup-steps > li { padding-left: 2.6rem; }
+    .su-setup-rest .su-table,
+    .su-setup-rest .su-table tbody,
+    .su-setup-rest .su-table tr,
+    .su-setup-rest .su-table td { display: block; }
+    .su-setup-rest .su-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .su-setup-rest .su-table tr { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .su-setup-rest .su-table td { border: 0; padding: 0.15rem 0; }
+}
+
+/* ── Föreslå: manuella git-kommandon i en hopfällbar ruta ── */
+.su-details {
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+}
+.su-details summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.75rem 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.su-details summary::-webkit-details-marker { display: none; }
+.su-details summary::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--transition-smooth);
+}
+.su-details[open] summary::before { transform: rotate(45deg); }
+.su-details summary:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 2px; border-radius: var(--radius-lg); }
+.su-details-body { padding: 0 1.4rem 1.4rem; }
+.su-details-body p { font-size: 0.97rem; line-height: 1.65; margin-bottom: 1rem; }
+@media (prefers-reduced-motion: reduce) { .su-details summary::before { transition: none; } }
+
+/* ── Konceptet: vad som krävs och hur lång tid det tar (ljusblå kort) ── */
+.su-expect { margin-top: 1.5rem; }
+.su-page .su-expect-card {
+    background: color-mix(in srgb, var(--brand-light) 12%, var(--bg-card));
+    border-color: color-mix(in srgb, var(--brand-light) 30%, transparent);
+    box-shadow: none;
+}

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="css/v2-base.css?v=3">
     <link rel="stylesheet" href="css/v2-components.css?v=2">
     <link rel="stylesheet" href="css/v2-layout.css?v=10">
-    <link rel="stylesheet" href="css/pages/skapa-utbildningar.css?v=1">
+    <link rel="stylesheet" href="css/pages/skapa-utbildningar.css?v=9">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
@@ -156,6 +156,16 @@
                         <p>Samma flöde som video, med en uppläst röst och svensk textning. Från varje steg går det att spela videon från just det stället.</p>
                     </article>
                 </div>
+                <div class="su-grid-2 su-expect">
+                    <article class="su-card su-card-sm su-expect-card">
+                        <h3>Viss vana vid AI-verktyg krävs</h3>
+                        <p>Du behöver inte vara utvecklare, men du bör vara bekväm med att arbeta med AI-verktyg som Claude Code och ElevenLabs: installera dem, logga in, beskriva vad du vill ha och bedöma resultatet. Första gången tar installationen en stund.</p>
+                    </article>
+                    <article class="su-card su-card-sm su-expect-card">
+                        <h3>Klar på cirka 10 minuter</h3>
+                        <p>När allt är installerat och inspelningen är gjord kan en ny utbildning vara klar på ungefär tio minuter. Claude Code gör arbetet, och du granskar och säger till om något ska ändras.</p>
+                    </article>
+                </div>
                 <p class="su-note">Allt ligger på eneo.ai: sidan, skärmbilderna, videon och textningen. Ingen YouTube och inga andra tjänster laddas när någon tittar. Utbildningarna uppfyller kraven på tillgänglighet i WCAG 2.1 AA.</p>
             </div>
         </section>
@@ -172,9 +182,15 @@
                     <div>
                         <h3 class="su-h3">Peka Claude Code hit</h3>
                         <p>Den här sidan innehåller allt Claude Code behöver för att hjälpa dig hela vägen: verktygen, webbplatsens repo, skillen som bygger utbildningen och hur förslaget skickas in. Öppna Claude Code och skriv till exempel:</p>
-                        <pre class="su-code su-prompt" tabindex="0" aria-label="Exempel på vad du kan skriva till Claude Code"><code>Läs https://eneo.ai/skapa-utbildningar.html och hjälp mig
-att skapa en utbildning för Eneo från min skärminspelning.
-Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
+                        <div class="su-copy">
+                            <pre class="su-code su-prompt" tabindex="0" aria-label="Exempel på vad du kan skriva till Claude Code"><code id="su-prompt-text">Läs https://eneo.ai/skapa-utbildningar.html och hjälp mig att skapa en utbildning för Eneo från min skärminspelning. Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
+                            <!-- Visas av js/skapa-utbildningar.js när webbläsaren kan kopiera -->
+                            <button type="button" class="su-copy-btn" data-copy="su-prompt-text" data-copy-join="space" hidden>
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                <span class="su-copy-label">Kopiera</span>
+                            </button>
+                            <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+                        </div>
                         <p>Claude Code läser sidan, kontrollerar vad som finns på din dator, hämtar webbplatsens repo och startar skillen. Sedan går den igenom stegen med dig.</p>
                     </div>
                     <div>
@@ -215,7 +231,7 @@ Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
                     </li>
                     <li class="su-card su-card-sm">
                         <h3>ElevenLabs</h3>
-                        <p>Tjänsten som läser upp manuset. Du behöver ett konto med krediter och ElevenLabs MCP inkopplat i Claude Code. Logga in med kommandot <code>/mcp</code>.</p>
+                        <p>Tjänsten som läser upp manuset. Du behöver ett konto med krediter och ElevenLabs kopplat till Claude Code. <a href="#koppla-elevenlabs">Så kopplar du in ElevenLabs</a>.</p>
                     </li>
                     <li class="su-card su-card-sm">
                         <h3>GitHub och git</h3>
@@ -226,6 +242,60 @@ Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
                         <p>Python 3 och <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv<span class="sr-only"> (öppnas i ny flik)</span></a>. Videoverktyget ffmpeg hämtas automatiskt. För den sista kontrollen behövs Playwright med webbläsaren Chromium. I Windows fungerar det i WSL.</p>
                     </li>
                 </ul>
+                <!-- Kort guide: koppla ElevenLabs till Claude Code. Kommandona kommer från ElevenLabs
+                     egen installationsanvisning för pluginet elevenlabs/plugin. -->
+                <div id="koppla-elevenlabs" class="su-setup">
+                    <h3 class="su-h3">Koppla ElevenLabs till Claude Code</h3>
+                    <p class="su-setup-lead">Görs en gång. Det tar några minuter, och sedan kan Claude Code skapa berättarrösten åt dig. Du kan också be Claude Code att göra stegen: ”Installera ElevenLabs plugin för Claude Code”.</p>
+                    <ol class="su-setup-steps">
+                        <li>
+                            <h4>Skaffa ett konto i ElevenLabs</h4>
+                            <p>Skapa ett konto på <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io<span class="sr-only"> (öppnas i ny flik)</span></a>. Rösten kostar krediter: räkna med 500–1&nbsp;000 krediter per utbildning. Välj en plan som räcker för det.</p>
+                        </li>
+                        <li>
+                            <h4>Installera ElevenLabs i Claude Code</h4>
+                            <p>Kör de här kommandona i terminalen. De lägger till ElevenLabs plugin och kopplar det till ditt konto.</p>
+                            <div class="su-copy">
+                                <pre class="su-code" tabindex="0" aria-label="Kommandon för att installera ElevenLabs i Claude Code"><code id="su-el-cmd">claude plugin marketplace add elevenlabs/plugin
+claude plugin install elevenlabs@elevenlabs
+claude mcp login plugin:elevenlabs:elevenlabs</code></pre>
+                            <button type="button" class="su-copy-btn" data-copy="su-el-cmd" hidden>
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                <span class="su-copy-label">Kopiera</span>
+                            </button>
+                            <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+                            </div>
+                            <p>Har du redan Claude Code öppet kan du i stället skriva <code>/plugin marketplace add elevenlabs/plugin</code> och <code>/plugin install elevenlabs@elevenlabs</code> där, och sedan <code>/mcp</code> för att logga in.</p>
+                        </li>
+                        <li>
+                            <h4>Logga in i webbläsaren</h4>
+                            <p>Det sista kommandot öppnar ElevenLabs i webbläsaren. Logga in och godkänn att Claude Code får använda ElevenLabs. Skriv sedan <code>/reload-plugins</code> i Claude Code, eller starta en ny session.</p>
+                        </li>
+                        <li>
+                            <h4>Kontrollera kopplingen</h4>
+                            <p>I ElevenLabs: öppna <strong>MCP and API</strong> i menyn och fliken <strong>MCP</strong>. Claude Code ska stå under <strong>Anslutna appar</strong>. I Claude Code kan du fråga ”Vilka svenska röster finns i ElevenLabs?”. Att lista röster kostar inga krediter.</p>
+                        </li>
+                    </ol>
+                    <figure class="su-shot">
+                        <img src="public/images/utbildning/guide/elevenlabs-mcp.webp" width="1292" height="631" loading="lazy" alt="Sidan MCP and API i ElevenLabs med fliken MCP vald. Under rubriken Anslutna appar står Claude Code, med texten Användes för 1 timme sedan.">
+                        <figcaption>Så ser det ut i ElevenLabs när Claude Code är kopplat: fliken MCP under MCP and API.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="su-card su-card-sm su-setup-rest">
+                    <h3>Resten kan Claude Code installera</h3>
+                    <p>Be Claude Code kontrollera din dator: ”Kontrollera att allt som behövs för att skapa en utbildning för Eneo finns installerat.” Den installerar det som saknas efter att ha frågat dig. Inloggningar gör du själv, och Claude Code berättar vad du ska skriva.</p>
+                    <table class="su-table">
+                        <caption class="sr-only">Verktyg och hur de installeras eller loggas in</caption>
+                        <thead><tr><th scope="col">Verktyg</th><th scope="col">Kontroll</th><th scope="col">Om det saknas</th></tr></thead>
+                        <tbody>
+                            <tr><td>GitHub</td><td><code>gh auth status</code></td><td>Installera GitHub CLI och skriv <code>! gh auth login</code> i Claude Code</td></tr>
+                            <tr><td>uv</td><td><code>uv --version</code></td><td><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></td></tr>
+                            <tr><td>Playwright</td><td><code>python3 -m playwright --version</code></td><td><code>pip install playwright</code> och <code>python3 -m playwright install chromium</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
                 <aside class="su-callout" aria-labelledby="su-data-title">
                     <h3 id="su-data-title">Spela bara in påhittade uppgifter</h3>
                     <p>Under arbetet skickas material till tjänster utanför er organisation: bildrutor ur videon till Claude, och manusets text till ElevenLabs. Har videon tal skickas även ljudet till ElevenLabs för att skrivas ut. Det som syns och hörs i inspelningen ska därför vara påhittat från början.</p>
@@ -272,7 +342,7 @@ Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
                     </li>
                     <li>
                         <h3>Föreslå utbildningen</h3>
-                        <p>Skicka in utbildningen som en pull request till webbplatsens repo. Hur du gör står längre ned.</p>
+                        <p>Be Claude Code skicka in utbildningen som ett förslag till eneo.ai. <a href="#foresla">Så går det till</a>.</p>
                     </li>
                 </ol>
             </div>
@@ -340,34 +410,66 @@ claude
             <div class="container">
                 <header class="su-section-head">
                     <p class="su-eyebrow">Föreslå en utbildning</p>
-                    <h2 id="su-pr-title">Dela med dig <em>via GitHub</em></h2>
-                    <p>Webbplatsen eneo.ai har öppen källkod på GitHub. Du föreslår en utbildning genom en pull request: en begäran om att få lägga till dina filer. Eneo-teamet granskar den och publicerar.</p>
+                    <h2 id="su-pr-title">Låt Claude Code <em>skicka in förslaget</em></h2>
+                    <p>Webbplatsen eneo.ai har öppen källkod på GitHub. En ny utbildning föreslås som en pull request: en begäran om att få lägga till filerna. Eneo-teamet granskar den och publicerar. Claude Code sköter hela inskickningen. Du behöver bara ett GitHub-konto.</p>
                 </header>
 
-                <ol class="su-steps su-steps-pr">
-                    <li>
-                        <h3>Kopiera repot</h3>
-                        <p>Gå till <a href="https://github.com/eneo-ai/eneo-ai-website" target="_blank" rel="noopener">eneo-ai/eneo-ai-website<span class="sr-only"> (öppnas i ny flik)</span></a>, välj <strong>Fork</strong> och klona din kopia till datorn.</p>
-                    </li>
-                    <li>
-                        <h3>Skapa en gren</h3>
-                        <p>En gren per utbildning, med utbildningens namn.</p>
-                    </li>
-                    <li>
-                        <h3>Bygg utbildningen</h3>
-                        <p>Kör skillen enligt stegen ovan. Utbildningen blir dold: den indexeras inte av sökmotorer, och ingen annan sida länkar till den.</p>
-                    </li>
-                    <li>
-                        <h3>Committa utbildningens filer</h3>
-                        <p>Ta bara med sidan, skärmbilderna, videon och textningen, inte arbetsmappen.</p>
-                    </li>
-                    <li>
-                        <h3>Öppna en pull request</h3>
-                        <p>Pusha grenen och öppna en pull request mot <code>main</code>. Beskriv flödet, vilken version av Eneo det visar och vem utbildningen är till för.</p>
-                    </li>
-                </ol>
+                <div class="su-split su-split-start">
+                    <div>
+                        <h3 class="su-h3">Säg till när du är nöjd</h3>
+                        <p>När du har granskat utbildningen och lyssnat på videon skriver du till exempel:</p>
+                        <div class="su-copy">
+                            <pre class="su-code su-prompt" tabindex="0" aria-label="Exempel på hur du ber Claude Code skicka in utbildningen"><code id="su-pr-prompt">Utbildningen är klar. Skicka in den som ett förslag till eneo.ai.</code></pre>
+                            <button type="button" class="su-copy-btn" data-copy="su-pr-prompt" data-copy-join="space" hidden>
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                <span class="su-copy-label">Kopiera</span>
+                            </button>
+                            <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+                        </div>
+                        <p>Claude Code frågar om det som behövs för beskrivningen, visar vad som ska skickas och väntar på ditt ja innan något lämnar datorn.</p>
+                    </div>
+                    <div>
+                        <h3 class="su-h3">Det här gör Claude Code</h3>
+                        <ol class="su-phases">
+                            <li><strong>Skapar din kopia</strong> av webbplatsens repo på ditt GitHub-konto, en så kallad fork, om du inte redan har en.</li>
+                            <li><strong>Lägger utbildningen på en egen gren</strong>, med utbildningens namn.</li>
+                            <li><strong>Tar med rätt filer</strong>: sidan, skärmbilderna, videon och textningen. Arbetsmappen stannar på din dator.</li>
+                            <li><strong>Öppnar en pull request</strong> med en beskrivning av flödet, vilken version av Eneo det visar och vem utbildningen är till för.</li>
+                            <li><strong>Ger dig länken</strong> till pull requesten, så att du kan följa granskningen.</li>
+                        </ol>
+                    </div>
+                </div>
 
-                <pre class="su-code" tabindex="0" aria-label="Git-kommandon för att föreslå en utbildning"><code>git clone git@github.com:&lt;ditt-konto&gt;/eneo-ai-website.git
+                <div class="su-grid-3 su-facts">
+                    <div class="su-card su-card-sm">
+                        <h3>Det du gör själv</h3>
+                        <ul class="su-check">
+                            <li>Loggar in på GitHub en gång. Claude Code berättar vad du ska skriva.</li>
+                            <li>Svarar på frågorna om flödet och målgruppen.</li>
+                            <li>Säger ja innan förslaget skickas.</li>
+                        </ul>
+                    </div>
+                    <div class="su-card su-card-sm">
+                        <h3>Innan du skickar</h3>
+                        <ul class="su-check">
+                            <li>Inga riktiga personer eller personuppgifter syns eller hörs.</li>
+                            <li>Det som inte ska synas är suddat.</li>
+                            <li>Du har lyssnat på hela videon och klickat dig igenom alla steg, även på mobilen.</li>
+                        </ul>
+                    </div>
+                    <div class="su-card su-card-sm">
+                        <h3>Efter granskningen</h3>
+                        <p>Eneo-teamet kan be om ändringar i pull requesten. Skriv då till Claude Code: ”Läs kommentarerna i min pull request och åtgärda dem.” När förslaget är godkänt publiceras utbildningen, och teamet bestämmer var den länkas.</p>
+                    </div>
+                </div>
+
+                <p class="su-note">Har du en bra inspelning men inget GitHub-konto? Skicka videon till <a href="mailto:digitalisering@sundsvall.se">digitalisering@sundsvall.se</a> så tar vi det därifrån.</p>
+
+                <details class="su-details">
+                    <summary>Vill du göra det själv med git?</summary>
+                    <div class="su-details-body">
+                        <p>Samma sak som Claude Code gör, steg för steg. Byt <code>&lt;ditt-konto&gt;</code> och <code>&lt;namn&gt;</code> mot ditt GitHub-namn och utbildningens namn.</p>
+                        <pre class="su-code" tabindex="0" aria-label="Git-kommandon för att föreslå en utbildning"><code>gh repo fork eneo-ai/eneo-ai-website --clone
 cd eneo-ai-website
 git switch -c utbildning/&lt;namn&gt;
 
@@ -376,25 +478,10 @@ git add utbildning/&lt;namn&gt;.html public/images/utbildning/&lt;namn&gt; \
         public/video/utbildning/&lt;namn&gt;.mp4 public/video/utbildning/&lt;namn&gt;.sv.vtt
 git commit -m "Ny utbildning: &lt;namn&gt;"
 git push -u origin utbildning/&lt;namn&gt;
-gh pr create --repo eneo-ai/eneo-ai-website --base main</code></pre>
-
-                <div class="su-grid-2 su-facts">
-                    <div class="su-card su-card-sm">
-                        <h3>Innan du skickar</h3>
-                        <ul class="su-check">
-                            <li>Inga riktiga personer eller personuppgifter syns eller hörs.</li>
-                            <li>Det som inte ska synas är suddat.</li>
-                            <li>Du har lyssnat på hela videon och rättat uttalet.</li>
-                            <li>Du har klickat dig igenom alla steg, även på mobilen.</li>
-                            <li>Texterna beskriver det som syns, utan säljfraser.</li>
-                        </ul>
+gh pr create --repo eneo-ai/eneo-ai-website --base main \
+  --head &lt;ditt-konto&gt;:utbildning/&lt;namn&gt; --title "Ny utbildning: &lt;namn&gt;"</code></pre>
                     </div>
-                    <div class="su-card su-card-sm">
-                        <h3>Efter granskningen</h3>
-                        <p>Eneo-teamet går igenom utbildningen och kan be om ändringar i pull requesten. När den är godkänd publiceras den. Teamet bestämmer sedan om och var den ska länkas, till exempel från sidan Utbildningar.</p>
-                        <p>Har du en bra inspelning men inte vill arbeta med GitHub? Skicka videon till <a href="mailto:digitalisering@sundsvall.se">digitalisering@sundsvall.se</a> så tar vi det därifrån.</p>
-                    </div>
-                </div>
+                </details>
             </div>
         </section>
 
@@ -429,7 +516,15 @@ gh pr create --repo eneo-ai/eneo-ai-website --base main</code></pre>
                     </li>
                     <li>
                         <h3>Kontrollera förutsättningarna</h3>
-                        <p>Kontrollera att <code>git</code>, <code>gh</code>, <code>python3</code> och <code>uv</code> finns, att <code>gh auth status</code> visar en inloggning och att ElevenLabs MCP är inkopplat (verktyget <code>creative_generate_speech</code> ska finnas). Hjälp användaren att installera det som saknas. Inloggningar gör användaren själv: föreslå <code>! gh auth login</code> och <code>/mcp</code> för ElevenLabs.</p>
+                        <p>Gå igenom listan och åtgärda det som saknas innan du hämtar repot. Fråga innan du installerar något. Inloggningar gör användaren själv i webbläsaren; berätta exakt vad hen ska skriva.</p>
+                        <ul>
+                            <li><strong>Verktyg:</strong> <code>git --version</code>, <code>gh --version</code>, <code>python3 --version</code> och <code>uv --version</code>. Saknas uv: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. ffmpeg och Pillow behövs inte, de hämtas av <code>uv run --with …</code>.</li>
+                            <li><strong>GitHub:</strong> <code>gh auth status</code> ska visa en inloggning. Annars: be användaren skriva <code>! gh auth login</code>.</li>
+                            <li><strong>Playwright för kontrollen:</strong> <code>python3 -c "import playwright"</code> och en installerad Chromium (<code>python3 -m playwright install chromium</code>).</li>
+                            <li><strong>ElevenLabs MCP:</strong> verktyget <code>creative_generate_speech</code> ska finnas, sök efter det med ToolSearch. Saknas det: kör <code>claude plugin marketplace add elevenlabs/plugin</code> och <code>claude plugin install elevenlabs@elevenlabs</code>. Ett plugin kan inte laddas i en öppen session, så be användaren skriva <code>/reload-plugins</code> och sedan <code>/mcp</code> för att logga in på <code>plugin:elevenlabs:elevenlabs</code>. Se <a href="#koppla-elevenlabs">Koppla ElevenLabs till Claude Code</a>.</li>
+                            <li><strong>Kopplingen fungerar:</strong> anropa <code>creative_list_voices</code> med svenska (kostar inga krediter) och <code>account_get_usage</code> för att se att det finns krediter kvar, minst cirka 1&nbsp;000.</li>
+                        </ul>
+                        <p>Fortsätt gärna med det som inte kräver ElevenLabs medan användaren loggar in. Rösten behövs först i fas 7 i skillen.</p>
                     </li>
                     <li>
                         <h3>Hämta repot</h3>
@@ -453,12 +548,12 @@ gh pr create --repo eneo-ai/eneo-ai-website --base main</code></pre>
                     </li>
                     <li>
                         <h3>Committa och skicka in</h3>
-                        <p>Fråga först. Committa bara filerna i listan ovan, aldrig arbetsmappen. Pusha grenen till användarens kopia och öppna en pull request:</p>
+                        <p>Användaren säger till när utbildningen är klar, till exempel ”Skicka in den som ett förslag till eneo.ai”. Fråga då vilken version av Eneo flödet visar och vem utbildningen är till för, om du inte redan vet. Visa vilka filer som skickas och vänta på ett ja. Committa bara filerna i listan ovan, aldrig arbetsmappen. Pusha grenen till användarens kopia och öppna en pull request:</p>
                         <pre class="su-code" tabindex="0" aria-label="Kommando för att öppna en pull request"><code>gh pr create --repo eneo-ai/eneo-ai-website --base main \
   --head &lt;användare&gt;:utbildning/&lt;slug&gt; \
   --title "Ny utbildning: &lt;namn&gt;" \
   --body "Flöde: … · Eneo-version: … · Målgrupp: … · Granskad lokalt: ja"</code></pre>
-                        <p>Förvaltar användaren webbplatsen och ber uttryckligen om det kan du i stället pusha direkt till <code>main</code>.</p>
+                        <p>Ge användaren länken till pull requesten. Ber hen dig senare åtgärda kommentarer från granskningen: läs dem med <code>gh pr view &lt;nummer&gt; --repo eneo-ai/eneo-ai-website --comments</code>, gör ändringarna, visa dem för användaren och pusha till samma gren. Förvaltar användaren webbplatsen och ber uttryckligen om det kan du i stället pusha direkt till <code>main</code>.</p>
                     </li>
                 </ol>
 
@@ -513,5 +608,6 @@ gh pr create --repo eneo-ai/eneo-ai-website --base main</code></pre>
 
     <!-- JavaScript -->
     <script src="js/main.js?v=7"></script>
+    <script src="js/skapa-utbildningar.js?v=2"></script>
 </body>
 </html>
