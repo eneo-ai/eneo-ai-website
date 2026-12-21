@@ -511,7 +511,7 @@ def house(x, y, roof="#a8544f"):
             '<rect x="6" y="-14" width="7" height="7" rx="1" fill="#f6d58a"/><rect x="18" y="-12" width="7" height="12" rx="1" fill="#7a5a3c"/></g>')
 
 
-def gift_scene(i, scene=None):
+def gift_scene(i, scene=None, with_sky=True):
     """En liten julscen till ett klappkort: kvällshimmel, snö, ett stort paket och en figur bredvid.
     scene="santa" ställer jultomten med ett önskebrev bredvid paketet (önskelistan)."""
     v = i % 5
@@ -520,7 +520,7 @@ def gift_scene(i, scene=None):
     # mjuk vintersol, glittrande stjärnor och stora snöflingor
     decor = (f'<defs><linearGradient id="jul-kort-sky-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky}"/>'
              f'<stop offset="1" stop-color="{sky2}"/></linearGradient></defs>'
-             f'<rect width="320" height="180" fill="url(#jul-kort-sky-{i})"/>'
+             + (f'<rect width="320" height="180" fill="url(#jul-kort-sky-{i})"/>' if with_sky else '')
              + ('' if scene == "integration" else '<circle cx="270" cy="40" r="46" fill="#fff" opacity=".28"/><circle cx="270" cy="40" r="26" fill="#fffbe8" opacity=".85"/>')
              + star4(40, 36, 7, 1) + star4(196, 30, 4.5, 0.9) + star4(118, 56, 3.5, 0.8)
              + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity="{o}"/>' for x, y, r, o in
@@ -816,7 +816,7 @@ OG_COLORS = ("--jul-far-1:#9fcdbd;--jul-far-2:#aed7c8;--jul-far-3:#bce0d2;--jul-
              "--jul-tree-snow:#f4f8fc;--jul-snow:#f6fafd;--jul-snow-back:#e6f1fa")
 
 
-def og_html(label, title):
+def og_html(label, title, scene=None):
     """Delningsbild 1200×630: vinterlandskap med skogen och julgranen, texten till vänster mot ren himmel."""
     size = 78 if len(title) <= 22 else 66 if len(title) <= 30 else 56
     fonts = (repo / "public/fonts").as_uri()
@@ -841,6 +841,11 @@ body {{ width: 1200px; height: 630px; overflow: hidden; position: relative; font
 .ground {{ position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: var(--jul-snow); }}
 .scene {{ position: absolute; left: 790px; bottom: 34px; width: 330px; height: 510px; }}
 .scene svg {{ width: 100%; height: 100%; }}
+/* Klappens egen scen (gift_scene utan himmel) till höger, i stället för granen med tomten */
+.gift-og-scene {{ position: absolute; right: -20px; bottom: 0; width: 720px; height: 405px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 70px); }}
+.gift-og-scene svg {{ width: 100%; height: 100%; }}
+.gift-sign-text {{ font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }}
 .text {{ position: absolute; left: 80px; width: 620px; top: 150px; }}
 .label {{ font-size: 23px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3262d; margin-bottom: 20px; }}
 h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: #0b1f3a; text-wrap: balance; }}
@@ -848,9 +853,9 @@ h1 {{ font-family: 'Newsreader', serif; font-size: {size}px; font-weight: 700; l
 .site {{ position: absolute; left: 80px; top: 92px; font-size: 22px; font-weight: 600; color: #2c4a6e; }}
 </style></head><body>
 <div class="sun"></div><div class="flakes"></div>
-<div class="forest">{forest()}</div>
+{'' if scene else f'<div class="forest">{forest()}</div>'}
 <div class="edge">{SNOW_EDGE}</div><div class="ground"></div>
-<div class="scene">{SCENE_LEFT}</div>
+{f'<div class="gift-og-scene">{scene}</div>' if scene else f'<div class="scene">{SCENE_LEFT}</div>'}
 <p class="site">Jul med Eneo</p>
 <div class="text"><p class="label">{e(label)}</p><h1>{e(title)}</h1></div>
 <div class="logo">{LOGO}</div>
@@ -862,8 +867,11 @@ async def build_images():
     out = repo / "public/images/jul"
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(__file__).with_name("og-tmp.html")
-    jobs = [("jul-med-eneo", "December 2026", "Tidiga julklappar från Eneo")]
-    jobs += [(g["id"], f"Tidig julklapp · {g['kind']}", g["title"]) for g in GIFTS if "og_image" not in g]
+    jobs = [("jul-med-eneo", "December 2026", "Tidiga julklappar från Eneo", None)]
+    # En klapp med egen scen (scene="integration") får scenen i delningsbilden; övriga får granen med tomten
+    jobs += [(g["id"], f"Tidig julklapp · {g['kind']}", g["title"],
+              gift_scene(i, g["scene"], with_sky=False) if g.get("scene") == "integration" else None)
+             for i, g in enumerate(GIFTS) if "og_image" not in g]
     only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--image=")]
     if only:
         jobs = [j for j in jobs if j[0] in only]
@@ -873,8 +881,8 @@ async def build_images():
         import os
         b = await p.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None, args=["--no-sandbox"])
         pg = await b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        for name, label, title in jobs:
-            tmp.write_text(og_html(label, title), encoding="utf-8")
+        for name, label, title, scene in jobs:
+            tmp.write_text(og_html(label, title, scene), encoding="utf-8")
             await pg.goto(tmp.as_uri())
             await pg.evaluate("document.fonts.ready")
             await pg.screenshot(path=str(out / f"{name}-{OG_VERSION}.png"))
