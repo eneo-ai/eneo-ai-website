@@ -111,13 +111,14 @@
                 <!-- Alternativet: hela flödet som video, i en mörk ruta som skiljer sig från utbildningen ovanför -->
                 <div class="ut-intro-video">
                     <div class="ut-intro-video-text">
-                        <p class="ut-video-eyebrow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg> Video · 3 minuter · utan ljud</p>
+                        <p class="ut-video-eyebrow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg> Video · 3 minuter · med speakerröst och textning</p>
                         <h2 id="ut-video-title">Hellre titta? Se hela flödet som video</h2>
                         <p id="ut-video-desc">Samma flöde som i utbildningen, från budgetfilen till rapporten i Word, utan att du behöver klicka.</p>
                     </div>
                     <video controls playsinline preload="none" poster="../public/images/utbildning/personlig-assistent/steg-01.webp" width="1358" height="786" aria-labelledby="ut-video-title" aria-describedby="ut-video-desc">
-                        <source src="../public/video/utbildning/personlig-assistent.mp4" type="video/mp4">
-                        <a href="../public/video/utbildning/personlig-assistent.mp4">Ladda ned videon (mp4, 8 MB)</a>
+                        <source src="../public/video/utbildning/personlig-assistent.mp4?v=2" type="video/mp4">
+                        <track kind="captions" src="../public/video/utbildning/personlig-assistent.sv.vtt?v=1" srclang="sv" label="Svenska" default>
+                        <a href="../public/video/utbildning/personlig-assistent.mp4?v=2">Ladda ned videon (mp4, 10 MB)</a>
                     </video>
                 </div>
             </section>
@@ -143,9 +144,10 @@
                     <div class="ut-view" id="ut-view"><div class="ut-inner" id="ut-inner"><img id="ut-shot" alt="" width="1358" height="786"></div></div>
                     <!-- Videoläge: videon spelas på exakt samma yta som skärmbilden -->
                     <div class="ut-player" id="ut-player" hidden>
-                        <video id="ut-player-video" controls playsinline preload="none" width="1358" height="786" aria-label="Flödet i video, utan ljud">
-                            <source src="../public/video/utbildning/personlig-assistent.mp4" type="video/mp4">
-                            <a href="../public/video/utbildning/personlig-assistent.mp4">Ladda ned videon (mp4, 8 MB)</a>
+                        <video id="ut-player-video" controls playsinline preload="none" width="1358" height="786" aria-label="Flödet i video, med speakerröst och textning">
+                            <source src="../public/video/utbildning/personlig-assistent.mp4?v=2" type="video/mp4">
+                            <track kind="captions" src="../public/video/utbildning/personlig-assistent.sv.vtt?v=1" srclang="sv" label="Svenska" default>
+                            <a href="../public/video/utbildning/personlig-assistent.mp4?v=2">Ladda ned videon (mp4, 10 MB)</a>
                         </video>
                         <button type="button" class="ut-player-back" id="ut-player-back"><span aria-hidden="true">←</span> <span id="ut-player-back-text">Tillbaka till utbildningen</span></button>
                     </div>
@@ -166,7 +168,7 @@
                 <div class="ut-cta">
                     <div>
                         <h2>Vill du se hela flödet i en video?</h2>
-                        <p>Drygt 3 minuter, utan ljud. Bra att visa för kollegor.</p>
+                        <p>Drygt 3 minuter, med speakerröst och textning. Bra att visa för kollegor.</p>
                     </div>
                     <button type="button" class="ut-btn ut-btn-primary" data-ut-video="0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg> Se videon</button>
                 </div>
