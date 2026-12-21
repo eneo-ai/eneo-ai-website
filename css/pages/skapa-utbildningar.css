@@ -1,0 +1,433 @@
+/* Skapa utbildningar för Eneo – guide för den som vill bidra med utbildningar.
+   Bygger på v2-tokens och följer samma formspråk som integrationer.css. */
+
+.su-page a:not(.btn):not(.su-btn-ghost) {
+    color: var(--brand-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.su-page a:focus-visible {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+}
+
+.su-page h1 em,
+.su-page h2 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--brand-light), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+@media (forced-colors: active) {
+    .su-page h1 em,
+    .su-page h2 em {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+    }
+}
+
+.su-page code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.88em;
+    padding: 0.1em 0.4em;
+    border-radius: 6px;
+    background: var(--brand-dim);
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* ── Gemensamt ── */
+.su-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-light);
+    margin-bottom: 0.75rem;
+}
+.su-section { padding: 5.5rem 0; scroll-margin-top: var(--header-height); }
+.su-section-raised { background: var(--bg-raised); }
+
+.su-section-head { max-width: 46rem; margin-bottom: 2.75rem; }
+.su-section-head h2 {
+    font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 1rem;
+}
+.su-section-head > p:not(.su-eyebrow) { font-size: 1.08rem; color: var(--text-muted); }
+
+.su-grid-3,
+.su-grid-2 { display: grid; gap: 1.5rem; list-style: none; padding: 0; }
+.su-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.su-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.su-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+}
+.su-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.6rem; }
+.su-card p { font-size: 0.97rem; line-height: 1.65; }
+.su-card p + p { margin-top: 0.75rem; }
+.su-card-sm { padding: 1.5rem; }
+.su-card-sm h3 { font-size: 1.12rem; }
+
+.su-note {
+    max-width: 46rem;
+    margin-top: 2rem;
+    font-size: 0.97rem;
+    color: var(--text-muted);
+}
+
+.su-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.su-actions .btn-primary { min-height: 48px; }
+.su-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-hover);
+    background: var(--white-overlay);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background var(--transition-smooth), border-color var(--transition-smooth);
+}
+.su-btn-ghost:hover,
+.su-btn-ghost:focus-visible { background: var(--brand-dim); border-color: var(--brand-bright); }
+
+/* ── Hero ── */
+.su-hero {
+    position: relative;
+    padding: calc(var(--header-height) + 5rem) 0 4.5rem;
+    overflow: hidden;
+}
+.su-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 55% 55% at 80% 30%, rgba(5, 85, 148, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 90%, rgba(56, 189, 248, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+.su-hero .container { position: relative; }
+.su-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 100px;
+    background: var(--brand-dim);
+    border: 1px solid var(--brand-glow);
+    color: var(--brand-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.75rem;
+}
+.su-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-light); }
+.su-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.08; margin-bottom: 1.5rem; max-width: 46rem; }
+.su-lead { font-size: 1.15rem; line-height: 1.7; max-width: 44rem; margin-bottom: 2.25rem; }
+
+/* Innehållsförteckning: sidans fem delar som numrerade länkar */
+.su-toc { margin-top: 3rem; }
+.su-toc ol {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    counter-reset: su-toc;
+}
+.su-toc li { counter-increment: su-toc; }
+.su-page .su-toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--transition-smooth), background var(--transition-smooth);
+}
+.su-toc a::before {
+    content: counter(su-toc);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--brand-dim);
+    color: var(--brand-light);
+    font-size: 0.78rem;
+}
+.su-page .su-toc a:hover,
+.su-page .su-toc a:focus-visible { border-color: var(--brand-bright); background: var(--brand-dim); }
+
+/* ── Förberedelser ── */
+.su-req .su-card { display: flex; flex-direction: column; }
+
+.su-callout {
+    margin-top: 2rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+    background: var(--amber-dim);
+    max-width: 52rem;
+}
+.su-callout h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.su-callout h3::before {
+    content: '!';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--amber);
+    color: #1a1204;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+.su-callout p { font-size: 0.97rem; line-height: 1.65; }
+
+/* ── Steg för steg: numrerad tidslinje ── */
+.su-steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: su-step;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+}
+.su-steps li {
+    counter-increment: su-step;
+    position: relative;
+    padding: 1.5rem 1.5rem 1.5rem 4.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+}
+.su-steps li::before {
+    content: counter(su-step);
+    position: absolute;
+    left: 1.5rem;
+    top: 1.45rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--brand), var(--brand-bright));
+    color: #fff;
+    font-weight: 700;
+}
+.su-steps h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 0.4rem; }
+.su-steps p { font-size: 0.97rem; line-height: 1.65; }
+.su-steps-pr { margin-bottom: 2rem; }
+
+/* ── Skillen ── */
+.su-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+.su-split > div > p { font-size: 0.99rem; line-height: 1.7; margin-top: 1rem; }
+.su-h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+
+.su-phases {
+    list-style: none;
+    padding: 0;
+    counter-reset: su-phase;
+    display: grid;
+    gap: 0.7rem;
+}
+.su-phases li {
+    counter-increment: su-phase;
+    position: relative;
+    padding-left: 2.4rem;
+    font-size: 0.97rem;
+    line-height: 1.6;
+}
+.su-phases li::before {
+    content: counter(su-phase);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-dim);
+    color: var(--brand-light);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.su-code {
+    margin: 0;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-lg);
+    background: #0b1a2e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e6eef8;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-x: auto;
+}
+.su-page .su-code code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    overflow-wrap: normal;
+    white-space: pre;
+}
+.su-code:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+
+.su-facts { margin-top: 2rem; }
+.su-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0 1rem;
+    font-size: 0.92rem;
+}
+.su-table th,
+.su-table td {
+    text-align: left;
+    padding: 0.55rem 0.5rem 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+.su-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+
+.su-check { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.su-check li {
+    position: relative;
+    padding-left: 1.75rem;
+    font-size: 0.97rem;
+    line-height: 1.55;
+}
+.su-check li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    background: var(--green);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── Mindre skärmar ── */
+@media (max-width: 960px) {
+    .su-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .su-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+    .su-section { padding: 4rem 0; }
+    .su-grid-3,
+    .su-grid-2,
+    .su-steps { grid-template-columns: minmax(0, 1fr); }
+    .su-steps li { padding-left: 4.25rem; }
+    .su-steps li::before { left: 1.25rem; }
+}
+
+/* Filnamn i tabellen bryts bara vid snedstreck (<wbr>), inte mitt i ord */
+.su-page .su-table code { overflow-wrap: normal; word-break: normal; }
+.su-table td:first-child { width: 58%; }
+
+/* ── Ingen utvecklare krävs ── */
+.su-split-start { margin-bottom: 0; }
+.su-prompt { margin: 1rem 0; }
+.su-small { font-size: 0.9rem; color: var(--text-muted); }
+.su-split .su-check { margin-bottom: 1.25rem; }
+
+/* ── För AI-agenter ── */
+.su-agent-facts { margin-bottom: 2rem; }
+.su-dl { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; }
+.su-dl > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.su-dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.su-dl dt { font-weight: 700; font-size: 0.95rem; }
+.su-dl dd { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
+
+.su-agent-steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: su-agent;
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.su-agent-steps > li {
+    counter-increment: su-agent;
+    position: relative;
+    padding: 1.4rem 1.5rem 1.4rem 4.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    min-width: 0;
+}
+.su-agent-steps > li::before {
+    content: counter(su-agent);
+    position: absolute;
+    left: 1.5rem;
+    top: 1.3rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-dim);
+    color: var(--brand-light);
+    font-weight: 700;
+}
+.su-agent-steps h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 0.4rem; }
+.su-agent-steps p,
+.su-agent-steps li li { font-size: 0.96rem; line-height: 1.65; }
+.su-agent-steps p + p,
+.su-agent-steps pre + p { margin-top: 0.75rem; }
+.su-agent-steps ul { margin: 0.6rem 0 0 1.1rem; display: grid; gap: 0.35rem; }
+.su-agent-steps pre { margin-top: 0.75rem; }
+
+@media (max-width: 720px) {
+    .su-dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .su-agent-steps > li { padding-left: 4.25rem; }
+    .su-agent-steps > li::before { left: 1.25rem; }
+}
+.su-page .su-prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.su-agent-steps ul { list-style: disc; }

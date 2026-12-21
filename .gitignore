@@ -6,3 +6,6 @@ node_modules/
 
 # Lokala hemligheter (t.ex. ANTHROPIC_API_KEY för scripts/build-roadmap.mjs)
 .env
+
+# Python-cache från skripten i .claude/skills
+__pycache__/

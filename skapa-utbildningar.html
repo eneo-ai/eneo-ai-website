@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skapa utbildningar för Eneo - Eneo.ai</title>
+    <meta name="description" content="Guide för dig som vill skapa en utbildning för Eneo: vad du behöver, hur en skärminspelning blir en klickbar utbildning med berättarröst steg för steg, skillen ny-utbildning och hur du föreslår utbildningen via GitHub.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+
+    <!-- OG Meta Tags -->
+    <meta property="og:title" content="Skapa utbildningar för Eneo - Eneo.ai" />
+    <meta property="og:description" content="Guide för dig som vill skapa en utbildning för Eneo: vad du behöver, hur en skärminspelning blir en klickbar utbildning med berättarröst steg för steg, skillen ny-utbildning och hur du föreslår utbildningen via GitHub." />
+    <meta property="og:image" content="https://eneo.ai/public/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eneo AI" />
+    <meta property="og:url" content="https://eneo.ai/skapa-utbildningar.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eneo.ai" />
+    <meta property="og:locale" content="sv_SE" />
+
+    <!-- Analytics -->
+    <script defer src="https://analytics.eneo.ai/script.js" data-website-id="50c055f0-8d28-4e1e-9d62-0d12a7c5dd57"></script>
+
+    <!-- Typsnitt (självhostade, förladdade) -->
+    <link rel="preload" href="public/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="public/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css?v=1">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/v2-variables.css?v=5">
+    <link rel="stylesheet" href="css/v2-base.css?v=3">
+    <link rel="stylesheet" href="css/v2-components.css?v=2">
+    <link rel="stylesheet" href="css/v2-layout.css?v=10">
+    <link rel="stylesheet" href="css/pages/skapa-utbildningar.css?v=1">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
+
+    <!-- NAV -->
+    <nav class="v2-nav" aria-label="Huvudmeny">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Eneo - till startsidan">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:30px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
+                    <path fill="#1a7ad4" d="M 107.5,-0.5 C 114.833,-0.5 122.167,-0.5 129.5,-0.5C 176.816,9.15707 202.149,38.1571 205.5,86.5C 203.389,125.423 184.389,152.257 148.5,167C 142.419,168.71 136.419,170.21 130.5,171.5C 123.5,171.5 116.5,171.5 109.5,171.5C 93.3852,168.947 78.7185,162.781 65.5,153C 57.3188,144.986 49.3188,136.819 41.5,128.5C 61.6527,107.847 81.9861,87.3471 102.5,67C 111.582,60.8816 121.249,59.8816 131.5,64C 144.46,73.9171 146.96,86.0837 139,100.5C 131.833,107.667 124.667,114.833 117.5,122C 138.893,122.044 151.726,111.544 156,90.5C 156.442,68.8872 146.275,55.0539 125.5,49C 112.803,46.9218 101.803,50.2552 92.5,59C 86.6667,64.8333 80.8333,70.6667 75,76.5C 63.5,65 52,53.5 40.5,42C 50.2305,31.5999 60.5639,21.9333 71.5,13C 82.7423,6.20074 94.7423,1.70074 107.5,-0.5 Z"/>
+                    <path class="logo-text" d="M 649.5,76.5 C 649.5,82.1667 649.5,87.8333 649.5,93.5C 640.846,129.635 617.846,147.135 580.5,146C 552.923,141.09 535.59,125.09 528.5,98C 514.833,97.6667 501.167,97.3333 487.5,97C 480.994,93.8341 478.494,88.6674 480,81.5C 480.979,78.3749 482.813,75.8749 485.5,74C 498.401,72.538 511.401,72.038 524.5,72.5C 521.764,64.5453 516.764,58.3786 509.5,54C 488.763,45.1354 472.596,50.3021 461,69.5C 453.601,90.9824 459.767,107.149 479.5,118C 492.365,122.56 504.198,120.727 515,112.5C 519.225,119.939 523.725,127.272 528.5,134.5C 511.022,146.856 492.022,149.689 471.5,143C 466.51,141.335 462.01,138.835 458,135.5C 457.502,138.817 457.335,142.15 457.5,145.5C 448.833,145.5 440.167,145.5 431.5,145.5C 431.667,123.497 431.5,101.497 431,79.5C 426.715,61.265 415.215,51.265 396.5,49.5C 377.785,51.265 366.285,61.265 362,79.5C 361.5,101.497 361.333,123.497 361.5,145.5C 352.833,145.5 344.167,145.5 335.5,145.5C 335.5,129.5 335.5,113.5 335.5,97.5C 322.163,97.6666 308.829,97.4999 295.5,97C 287.991,92.8092 285.824,86.6426 289,78.5C 290.663,76.0833 292.829,74.25 295.5,73C 307.829,72.5001 320.162,72.3335 332.5,72.5C 327.027,58.2227 316.527,50.556 301,49.5C 282.085,51.1142 270.419,61.1142 266,79.5C 264.719,101.205 274.553,114.705 295.5,120C 303.532,121.06 311.032,119.56 318,115.5C 318.667,124.833 318.667,134.167 318,143.5C 289.265,150.965 266.265,142.631 249,118.5C 233.274,88.8088 237.108,61.9755 260.5,38C 285.142,19.8768 310.476,18.8768 336.5,35C 340.981,38.3143 344.981,42.1476 348.5,46.5C 369.825,23.1077 395.158,17.6077 424.5,30C 432.127,34.3166 438.794,39.8166 444.5,46.5C 465.825,23.1077 491.158,17.6077 520.5,30C 528.127,34.3166 534.794,39.8166 540.5,46.5C 561.825,23.1077 587.158,17.6077 616.5,30C 634.762,40.3615 645.762,55.8615 649.5,76.5 Z M 583.5,49.5 C 610.442,49.9416 623.609,63.6083 623,90.5C 619.82,107.013 609.987,116.846 593.5,120C 572.335,120.831 559.169,110.998 554,90.5C 552.92,68.7752 562.753,55.1085 583.5,49.5 Z"/>
+                    <path fill="#1a7ad4" d="M -0.5,87.5 C -0.5,85.8333 -0.5,84.1667 -0.5,82.5C 10.1734,71.9931 21.0067,61.6598 32,51.5C 43.9725,62.3055 55.4725,73.6388 66.5,85.5C 55.5,97.1667 44.1667,108.5 32.5,119.5C 21.4793,108.812 10.4793,98.1453 -0.5,87.5 Z"/>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn" data-nav-toggle="dropdown" aria-expanded="false" aria-controls="nav-om-menu">Om Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <ul id="nav-om-menu" class="nav-submenu" hidden>
+                        <li><a href="om-eneo.html">Om Eneo</a></li>
+                        <li><a href="tidslinje.html">Historik</a></li>
+                        <li><a href="samarbetsforum.html">Samarbete</a></li>
+                        <li><a href="vanliga-fragor.html">FAQ</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn" data-nav-toggle="dropdown" aria-expanded="false" aria-controls="nav-anv-menu">Använda Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <ul id="nav-anv-menu" class="nav-submenu" hidden>
+                        <li><a href="anvandningsfall.html">Användningsfall</a></li>
+                        <li><a href="integrationer.html">Integrera med Eneo</a></li>
+                    </ul>
+                </li>
+                <li><a href="utbildningar.html">Utbildningar</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="versioner.html">Versioner</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="nyheter.html">Nyheter</a></li>
+                <li><a href="jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" onclick="Eneo.toggleTheme()" aria-label="Byt tema">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Meny" onclick="Eneo.toggleMobileMenu()">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-nav" class="mobile-nav">
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-toggle" data-nav-toggle="mobile" aria-expanded="false" aria-controls="mobile-om-menu">Om Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div id="mobile-om-menu" class="mobile-nav-sub" hidden>
+                    <a href="om-eneo.html">Om Eneo</a>
+                    <a href="tidslinje.html">Historik</a>
+                    <a href="samarbetsforum.html">Samarbete</a>
+                    <a href="vanliga-fragor.html">FAQ</a>
+                </div>
+            </div>
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-toggle" data-nav-toggle="mobile" aria-expanded="false" aria-controls="mobile-anv-menu">Använda Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div id="mobile-anv-menu" class="mobile-nav-sub" hidden>
+                    <a href="anvandningsfall.html">Användningsfall</a>
+                    <a href="integrationer.html">Integrera med Eneo</a>
+                </div>
+            </div>
+            <a href="utbildningar.html">Utbildningar</a>
+            <a href="docs.html">Docs</a>
+            <a href="versioner.html">Versioner</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="nyheter.html">Nyheter</a>
+            <a href="jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main id="main-content" class="su-page">
+
+        <!-- ============ HERO ============ -->
+        <section class="su-hero" aria-labelledby="su-title">
+            <div class="container">
+                <p class="su-badge"><span class="dot" aria-hidden="true"></span> Guide · För dig som vill bidra</p>
+                <h1 id="su-title">Skapa utbildningar <em>för Eneo</em></h1>
+                <p class="su-lead">En skärminspelning av ett arbetsflöde i Eneo blir en klickbar utbildning i steg och en video med uppläst berättarröst och textning. Den här guiden visar vad du behöver, hur du gör steg för steg och hur du föreslår din utbildning för eneo.ai.</p>
+                <div class="su-actions">
+                    <a href="#med-claude-code" class="btn btn-primary"><span>Kom igång med Claude Code</span></a>
+                    <a href="utbildning/skapa-skill.html" class="su-btn-ghost">Se ett exempel <span aria-hidden="true">→</span></a>
+                </div>
+                <nav class="su-toc" aria-label="Innehåll på sidan">
+                    <ol>
+                        <li><a href="#konceptet">Konceptet</a></li>
+                        <li><a href="#med-claude-code">Ingen utvecklare krävs</a></li>
+                        <li><a href="#forberedelser">Innan du börjar</a></li>
+                        <li><a href="#steg-for-steg">Steg för steg</a></li>
+                        <li><a href="#skillen">Skillen ny-utbildning</a></li>
+                        <li><a href="#foresla">Föreslå en utbildning</a></li>
+                        <li><a href="#for-ai-agenter">För AI-agenter</a></li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ============ KONCEPTET ============ -->
+        <section id="konceptet" class="su-section su-section-raised" aria-labelledby="su-concept-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">Konceptet</p>
+                    <h2 id="su-concept-title">En inspelning, <em>två sätt att lära</em></h2>
+                    <p>Alla utbildningar byggs på samma sätt och ser likadana ut. Det enda som skiljer dem åt är flödet som spelas in.</p>
+                </header>
+                <div class="su-grid-2">
+                    <article class="su-card">
+                        <h3>Klickbar utbildning</h3>
+                        <p>Skärmbilder ur videon, en per steg, med en pratbubbla som berättar vad som händer. Användaren klickar själv där en orange ram visar var, eller klickar på numrerade ytor för att läsa mer om det som syns.</p>
+                    </article>
+                    <article class="su-card">
+                        <h3>Video med berättarröst</h3>
+                        <p>Samma flöde som video, med en uppläst röst och svensk textning. Från varje steg går det att spela videon från just det stället.</p>
+                    </article>
+                </div>
+                <p class="su-note">Allt ligger på eneo.ai: sidan, skärmbilderna, videon och textningen. Ingen YouTube och inga andra tjänster laddas när någon tittar. Utbildningarna uppfyller kraven på tillgänglighet i WCAG 2.1 AA.</p>
+            </div>
+        </section>
+
+        <!-- ============ INGEN UTVECKLARE KRÄVS ============ -->
+        <section id="med-claude-code" class="su-section" aria-labelledby="su-cc-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">Ingen utvecklare krävs</p>
+                    <h2 id="su-cc-title">Du beskriver, <em>Claude Code gör resten</em></h2>
+                    <p>Du behöver inte kunna programmera, git eller GitHub. Claude Code arbetar i terminalen, men du skriver till den på vanlig svenska. Den installerar det som saknas, kör kommandona, förklarar vad den gör och frågar innan något skickas i väg. Du spelar in, bedömer resultatet och säger ja eller nej.</p>
+                </header>
+                <div class="su-split su-split-start">
+                    <div>
+                        <h3 class="su-h3">Peka Claude Code hit</h3>
+                        <p>Den här sidan innehåller allt Claude Code behöver för att hjälpa dig hela vägen: verktygen, webbplatsens repo, skillen som bygger utbildningen och hur förslaget skickas in. Öppna Claude Code och skriv till exempel:</p>
+                        <pre class="su-code su-prompt" tabindex="0" aria-label="Exempel på vad du kan skriva till Claude Code"><code>Läs https://eneo.ai/skapa-utbildningar.html och hjälp mig
+att skapa en utbildning för Eneo från min skärminspelning.
+Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
+                        <p>Claude Code läser sidan, kontrollerar vad som finns på din dator, hämtar webbplatsens repo och startar skillen. Sedan går den igenom stegen med dig.</p>
+                    </div>
+                    <div>
+                        <h3 class="su-h3">Så samarbetar ni</h3>
+                        <ul class="su-check">
+                            <li>Skriv som till en kollega: ”Steg 5 borde visa hela tabellen” eller ”Uppläsaren säger fel ord vid 0:47”.</li>
+                            <li>Fråga när något är oklart, till exempel ”Vad är en pull request?”.</li>
+                            <li>Claude Code frågar innan den pushar, öppnar en pull request eller använder krediter i ElevenLabs.</li>
+                            <li>Behöver du logga in någonstans, till exempel på GitHub, berättar Claude Code exakt vad du ska skriva.</li>
+                        </ul>
+                        <p class="su-small">Claude Code finns för Windows, macOS och Linux, i terminalen och i VS Code. Installation och inloggning beskrivs i <a href="https://code.claude.com/docs" target="_blank" rel="noopener">dokumentationen för Claude Code<span class="sr-only"> (öppnas i ny flik)</span></a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FÖRBEREDELSER ============ -->
+        <section id="forberedelser" class="su-section su-section-raised" aria-labelledby="su-prep-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">Steg 0</p>
+                    <h2 id="su-prep-title">Innan du börjar: <em>verktyg och tjänster</em></h2>
+                    <p>Det här behöver du ha på plats. Det mesta görs en gång, och sedan kan du göra hur många utbildningar som helst. Har du Claude Code installerat hjälper det dig med resten av listan.</p>
+                </header>
+                <ul class="su-grid-3 su-req">
+                    <li class="su-card su-card-sm">
+                        <h3>Eneo med påhittade uppgifter</h3>
+                        <p>Ett konto i den version av Eneo som utbildningen ska visa, med demodata, till exempel Smultronhamns kommun. Inga riktiga personer, ärenden eller personuppgifter.</p>
+                    </li>
+                    <li class="su-card su-card-sm">
+                        <h3>Skärminspelare</h3>
+                        <p>Ett program som spelar in ett fönster som mp4, till exempel Klippverktyget i Windows.</p>
+                        <p>Har du PowerPoint fungerar <strong>Infoga, Skärminspelning</strong> bra. Markera det område som ska spelas in, spela in och högerklicka sedan på videon och välj <strong>Spara medium som</strong> för att få en mp4.</p>
+                    </li>
+                    <li class="su-card su-card-sm">
+                        <h3>Claude Code</h3>
+                        <p>Anthropics AI-verktyg för kodning, i terminalen eller i VS Code. Det kör skillen som bygger utbildningen. Du behöver ett konto med tillgång till Claude.</p>
+                    </li>
+                    <li class="su-card su-card-sm">
+                        <h3>ElevenLabs</h3>
+                        <p>Tjänsten som läser upp manuset. Du behöver ett konto med krediter och ElevenLabs MCP inkopplat i Claude Code. Logga in med kommandot <code>/mcp</code>.</p>
+                    </li>
+                    <li class="su-card su-card-sm">
+                        <h3>GitHub och git</h3>
+                        <p>Ett GitHub-konto för att kopiera webbplatsens repo och föreslå din utbildning, och git på datorn.</p>
+                    </li>
+                    <li class="su-card su-card-sm">
+                        <h3>Python och uv</h3>
+                        <p>Python 3 och <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv<span class="sr-only"> (öppnas i ny flik)</span></a>. Videoverktyget ffmpeg hämtas automatiskt. För den sista kontrollen behövs Playwright med webbläsaren Chromium. I Windows fungerar det i WSL.</p>
+                    </li>
+                </ul>
+                <aside class="su-callout" aria-labelledby="su-data-title">
+                    <h3 id="su-data-title">Spela bara in påhittade uppgifter</h3>
+                    <p>Under arbetet skickas material till tjänster utanför er organisation: bildrutor ur videon till Claude, och manusets text till ElevenLabs. Har videon tal skickas även ljudet till ElevenLabs för att skrivas ut. Det som syns och hörs i inspelningen ska därför vara påhittat från början.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============ STEG FÖR STEG ============ -->
+        <section id="steg-for-steg" class="su-section" aria-labelledby="su-steps-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">Steg för steg</p>
+                    <h2 id="su-steps-title">Från idé till <em>färdig utbildning</em></h2>
+                    <p>Det är du som spelar in och bedömer resultatet. Skillen gör arbetet däremellan.</p>
+                </header>
+                <ol class="su-steps">
+                    <li>
+                        <h3>Välj ett flöde</h3>
+                        <p>Ett riktigt arbetsflöde med en tydlig början och ett tydligt slut, till exempel från en budgetfil i Excel till en rapport i Word. Två till fyra minuter räcker. Det blir 15–20 steg i 4–6 kapitel.</p>
+                    </li>
+                    <li>
+                        <h3>Spela in</h3>
+                        <p>Spela in ett fönster i fast storlek under hela inspelningen. Arbeta i lugnt tempo och låt muspekaren stanna en stund på det du klickar på. Vänta tills svar och dokument är klara innan du går vidare. Ljud behövs inte.</p>
+                    </li>
+                    <li>
+                        <h3>Kontrollera och justera videon</h3>
+                        <p>Titta igenom inspelningen innan du bygger utbildningen. Mindre justeringar, som att korta början och slutet, ta bort en lång väntan eller sudda något som inte ska synas, kan Claude göra åt dig i Claude Code eller på claude.ai. Beskriv vad som ska ändras och var i videon. Gör justeringarna först, eftersom alla tider i utbildningen utgår från videon.</p>
+                    </li>
+                    <li>
+                        <h3>Starta skillen</h3>
+                        <p>Öppna Claude Code i webbplatsens repo och skriv <code>/ny-utbildning</code>. Skillen frågar bara var videofilen ligger. Sedan bygger den utbildningen och berättar kort vad den gör i varje fas.</p>
+                    </li>
+                    <li>
+                        <h3>Granska stegen</h3>
+                        <p>Gå igenom utbildningen lokalt. Säg till med vanliga ord om något ska ändras, till exempel: ”Mellan steg 3 och 4 borde instruktionerna nämnas” eller ”Ta bort kommentaren om Markdown i steg 4”.</p>
+                    </li>
+                    <li>
+                        <h3>Lyssna på rösten</h3>
+                        <p>Lyssna på hela videon. Engelska lånord följer svenska uttalsregler, så ”skillen” kan bli ”schillen”. Ange tiden, så skriver skillen om just den meningen och gör om bara det klippet.</p>
+                    </li>
+                    <li>
+                        <h3>Testa en sista gång</h3>
+                        <p>Klicka dig igenom alla steg, spela videon från några steg och prova på mobilen. Skillen har redan kontrollerat klickytorna, textningen och tillgängligheten, men ditt intryck som användare är viktigast.</p>
+                    </li>
+                    <li>
+                        <h3>Föreslå utbildningen</h3>
+                        <p>Skicka in utbildningen som en pull request till webbplatsens repo. Hur du gör står längre ned.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ SKILLEN ============ -->
+        <section id="skillen" class="su-section su-section-raised" aria-labelledby="su-skill-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">Skillen ny-utbildning</p>
+                    <h2 id="su-skill-title">Du ger den en video. <em>Den bygger resten.</em></h2>
+                    <p>En skill är instruktioner och verktyg som Claude Code följer för en viss uppgift. Skillen <code>ny-utbildning</code> finns i webbplatsens repo, i mappen <code>.claude/skills/ny-utbildning</code>, och laddas automatiskt när du öppnar Claude Code där.</p>
+                </header>
+
+                <div class="su-split">
+                    <div>
+                        <h3 class="su-h3">Så startar du den</h3>
+                        <pre class="su-code" tabindex="0" aria-label="Kommandon för att starta skillen"><code>cd eneo-ai-website
+claude
+/ny-utbildning</code></pre>
+                        <p>Ange sökvägen till videon när skillen frågar. Ligger videon i Windows fungerar en sökväg som <code>D:\inspelningar\flode.mp4</code> också i WSL.</p>
+                        <p>Skillen arbetar sedan på egen hand. När något behöver ditt beslut, eller när allt är klart, frågar den dig. Den committar och pushar aldrig utan att du har sagt ja.</p>
+                    </div>
+                    <div>
+                        <h3 class="su-h3">Det här gör den</h3>
+                        <ol class="su-phases">
+                            <li><strong>Läser videon</strong> bildruta för bildruta och skriver en logg över allt som händer.</li>
+                            <li><strong>Suddar</strong> det som inte ska synas, till exempel nätverksenheter i en filväljare.</li>
+                            <li><strong>Skriver stegen</strong> med kapitel, texter och klickytor, och kontrollerar varje yta mot skärmbilden.</li>
+                            <li><strong>Bygger sidan</strong> ur mallen för utbildningar.</li>
+                            <li><strong>Skriver manuset</strong> och kortar meningar som inte hinner läsas upp.</li>
+                            <li><strong>Skapar rösten</strong> i ElevenLabs, provar två segment först och mixar sedan ljudet med videon.</li>
+                            <li><strong>Testar</strong> klickytor, video, textning och tillgänglighet i en webbläsare.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="su-grid-2 su-facts">
+                    <div class="su-card su-card-sm">
+                        <h3>Det här skapas</h3>
+                        <table class="su-table">
+                            <caption class="sr-only">Filer som skillen skapar</caption>
+                            <thead><tr><th scope="col">Fil</th><th scope="col">Innehåll</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>utbildning/<wbr>&lt;namn&gt;.html</code></td><td>Utbildningens sida</td></tr>
+                                <tr><td><code>public/<wbr>images/<wbr>utbildning/<wbr>&lt;namn&gt;/<wbr></code></td><td>En skärmbild per steg</td></tr>
+                                <tr><td><code>public/<wbr>video/<wbr>utbildning/<wbr>&lt;namn&gt;.mp4</code></td><td>Videon med berättarröst</td></tr>
+                                <tr><td><code>public/<wbr>video/<wbr>utbildning/<wbr>&lt;namn&gt;<wbr>.sv.vtt</code></td><td>Textningen</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Arbetsfilerna, som manus, steglista och ljudklipp, hamnar i en mapp bredvid videon. De behövs om utbildningen ska ändras senare.</p>
+                    </div>
+                    <div class="su-card su-card-sm">
+                        <h3>Röst och kostnad</h3>
+                        <p>Alla utbildningar har samma röst, Elin, så att de hänger ihop som en serie. Manuset skrivs i vi-form, och rösten läser ungefär två ord i sekunden.</p>
+                        <p>Rösten kostar krediter i ElevenLabs. En video på knappt två minuter kostade omkring 570 krediter, inklusive tre klipp som gjordes om. En video på tre minuter kostade omkring 950.</p>
+                    </div>
+                </div>
+                <p class="su-note">Hela arbetsgången, med skälen bakom varje steg, finns också som text i repot: <code>UTBILDNINGS-GUIDE.md</code>. Den är bra att läsa om du vill ändra något för hand.</p>
+            </div>
+        </section>
+
+        <!-- ============ FÖRESLÅ ============ -->
+        <section id="foresla" class="su-section" aria-labelledby="su-pr-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">Föreslå en utbildning</p>
+                    <h2 id="su-pr-title">Dela med dig <em>via GitHub</em></h2>
+                    <p>Webbplatsen eneo.ai har öppen källkod på GitHub. Du föreslår en utbildning genom en pull request: en begäran om att få lägga till dina filer. Eneo-teamet granskar den och publicerar.</p>
+                </header>
+
+                <ol class="su-steps su-steps-pr">
+                    <li>
+                        <h3>Kopiera repot</h3>
+                        <p>Gå till <a href="https://github.com/eneo-ai/eneo-ai-website" target="_blank" rel="noopener">eneo-ai/eneo-ai-website<span class="sr-only"> (öppnas i ny flik)</span></a>, välj <strong>Fork</strong> och klona din kopia till datorn.</p>
+                    </li>
+                    <li>
+                        <h3>Skapa en gren</h3>
+                        <p>En gren per utbildning, med utbildningens namn.</p>
+                    </li>
+                    <li>
+                        <h3>Bygg utbildningen</h3>
+                        <p>Kör skillen enligt stegen ovan. Utbildningen blir dold: den indexeras inte av sökmotorer, och ingen annan sida länkar till den.</p>
+                    </li>
+                    <li>
+                        <h3>Committa utbildningens filer</h3>
+                        <p>Ta bara med sidan, skärmbilderna, videon och textningen, inte arbetsmappen.</p>
+                    </li>
+                    <li>
+                        <h3>Öppna en pull request</h3>
+                        <p>Pusha grenen och öppna en pull request mot <code>main</code>. Beskriv flödet, vilken version av Eneo det visar och vem utbildningen är till för.</p>
+                    </li>
+                </ol>
+
+                <pre class="su-code" tabindex="0" aria-label="Git-kommandon för att föreslå en utbildning"><code>git clone git@github.com:&lt;ditt-konto&gt;/eneo-ai-website.git
+cd eneo-ai-website
+git switch -c utbildning/&lt;namn&gt;
+
+# Bygg utbildningen med /ny-utbildning i Claude Code, sedan:
+git add utbildning/&lt;namn&gt;.html public/images/utbildning/&lt;namn&gt; \
+        public/video/utbildning/&lt;namn&gt;.mp4 public/video/utbildning/&lt;namn&gt;.sv.vtt
+git commit -m "Ny utbildning: &lt;namn&gt;"
+git push -u origin utbildning/&lt;namn&gt;
+gh pr create --repo eneo-ai/eneo-ai-website --base main</code></pre>
+
+                <div class="su-grid-2 su-facts">
+                    <div class="su-card su-card-sm">
+                        <h3>Innan du skickar</h3>
+                        <ul class="su-check">
+                            <li>Inga riktiga personer eller personuppgifter syns eller hörs.</li>
+                            <li>Det som inte ska synas är suddat.</li>
+                            <li>Du har lyssnat på hela videon och rättat uttalet.</li>
+                            <li>Du har klickat dig igenom alla steg, även på mobilen.</li>
+                            <li>Texterna beskriver det som syns, utan säljfraser.</li>
+                        </ul>
+                    </div>
+                    <div class="su-card su-card-sm">
+                        <h3>Efter granskningen</h3>
+                        <p>Eneo-teamet går igenom utbildningen och kan be om ändringar i pull requesten. När den är godkänd publiceras den. Teamet bestämmer sedan om och var den ska länkas, till exempel från sidan Utbildningar.</p>
+                        <p>Har du en bra inspelning men inte vill arbeta med GitHub? Skicka videon till <a href="mailto:digitalisering@sundsvall.se">digitalisering@sundsvall.se</a> så tar vi det därifrån.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FÖR AI-AGENTER ============
+             Avsnittet är skrivet för en AI-agent (till exempel Claude Code) som har fått
+             den här sidans adress av en användare. Håll det fullständigt och i ordning. -->
+        <section id="for-ai-agenter" class="su-section su-section-raised" aria-labelledby="su-agent-title">
+            <div class="container">
+                <header class="su-section-head">
+                    <p class="su-eyebrow">För AI-agenter</p>
+                    <h2 id="su-agent-title">Instruktioner för <em>Claude Code och andra agenter</em></h2>
+                    <p>Det här avsnittet är skrivet för en AI-agent som en användare har bett att hjälpa till att skapa en utbildning för Eneo. Följ stegen i ordning. Användaren behöver inte vara utvecklare: förklara på svenska vad du gör, och fråga innan du gör något som syns utanför datorn.</p>
+                </header>
+
+                <div class="su-card su-agent-facts">
+                    <h3>Fakta</h3>
+                    <dl class="su-dl">
+                        <div><dt>Repo</dt><dd><code>https://github.com/eneo-ai/eneo-ai-website</code>, standardgren <code>main</code>. Webbplatsen publiceras med GitHub Pages från <code>main</code>.</dd></div>
+                        <div><dt>Skill</dt><dd><code>.claude/skills/ny-utbildning/SKILL.md</code> i repot, med skript i <code>scripts/</code>. Den bygger hela utbildningen från en video.</dd></div>
+                        <div><dt>Teknisk guide</dt><dd><code>UTBILDNINGS-GUIDE.md</code> i repots rot: format för steg och manus, kontroller och vanliga fel.</dd></div>
+                        <div><dt>Mall</dt><dd><code>utbildning/personlig-assistent.html</code>. Exempel: <code>utbildning/skapa-skill.html</code>.</dd></div>
+                        <div><dt>Filer i ett förslag</dt><dd><code>utbildning/&lt;slug&gt;.html</code>, <code>public/images/utbildning/&lt;slug&gt;/</code>, <code>public/video/utbildning/&lt;slug&gt;.mp4</code>, <code>public/video/utbildning/&lt;slug&gt;.sv.vtt</code></dd></div>
+                        <div><dt>Gren och PR</dt><dd>Gren <code>utbildning/&lt;slug&gt;</code>. Pull request mot <code>eneo-ai/eneo-ai-website</code>, gren <code>main</code>.</dd></div>
+                        <div><dt>Språk</dt><dd>Svenska, på klarspråk. Sidor ska uppfylla WCAG 2.1 AA och får inte ladda något från andra domäner än eneo.ai och analytics.eneo.ai.</dd></div>
+                    </dl>
+                </div>
+
+                <ol class="su-agent-steps">
+                    <li>
+                        <h3>Fråga efter videon</h3>
+                        <p>Be användaren om sökvägen till skärminspelningen, om den inte redan har angetts. En Windows-sökväg som <code>D:\mapp\fil.mp4</code> motsvarar <code>/mnt/d/mapp/fil.mp4</code> i WSL.</p>
+                    </li>
+                    <li>
+                        <h3>Kontrollera förutsättningarna</h3>
+                        <p>Kontrollera att <code>git</code>, <code>gh</code>, <code>python3</code> och <code>uv</code> finns, att <code>gh auth status</code> visar en inloggning och att ElevenLabs MCP är inkopplat (verktyget <code>creative_generate_speech</code> ska finnas). Hjälp användaren att installera det som saknas. Inloggningar gör användaren själv: föreslå <code>! gh auth login</code> och <code>/mcp</code> för ElevenLabs.</p>
+                    </li>
+                    <li>
+                        <h3>Hämta repot</h3>
+                        <p>Står du redan i en klon av repot: använd den. Annars, kontrollera behörigheten med <code>gh repo view eneo-ai/eneo-ai-website --json viewerPermission</code>.</p>
+                        <ul>
+                            <li><code>ADMIN</code>, <code>MAINTAIN</code> eller <code>WRITE</code>: användaren förvaltar webbplatsen. Klona repot direkt.</li>
+                            <li>Annat: skapa en egen kopia med <code>gh repo fork eneo-ai/eneo-ai-website --clone</code>.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <h3>Läs och följ skillen</h3>
+                        <p>Startades Claude Code i repots mapp finns skillen som <code>/ny-utbildning</code>. Klonades repot under sessionen laddas den inte automatiskt: läs då <code>.claude/skills/ny-utbildning/SKILL.md</code> och följ den. Läs även avsnitten om steg och manus i <code>UTBILDNINGS-GUIDE.md</code>.</p>
+                    </li>
+                    <li>
+                        <h3>Bygg utbildningen</h3>
+                        <p>Följ skillens faser. Skapa grenen <code>utbildning/&lt;slug&gt;</code> när du har valt slug. Föreslå justeringar av videon innan stegen skrivs. Fråga innan du använder krediter i ElevenLabs utöver det skillen beskriver.</p>
+                    </li>
+                    <li>
+                        <h3>Låt användaren granska</h3>
+                        <p>Starta den lokala servern, ge användaren adressen och låt hen klicka igenom stegen och lyssna på videon. Gör de ändringar hen ber om.</p>
+                    </li>
+                    <li>
+                        <h3>Committa och skicka in</h3>
+                        <p>Fråga först. Committa bara filerna i listan ovan, aldrig arbetsmappen. Pusha grenen till användarens kopia och öppna en pull request:</p>
+                        <pre class="su-code" tabindex="0" aria-label="Kommando för att öppna en pull request"><code>gh pr create --repo eneo-ai/eneo-ai-website --base main \
+  --head &lt;användare&gt;:utbildning/&lt;slug&gt; \
+  --title "Ny utbildning: &lt;namn&gt;" \
+  --body "Flöde: … · Eneo-version: … · Målgrupp: … · Granskad lokalt: ja"</code></pre>
+                        <p>Förvaltar användaren webbplatsen och ber uttryckligen om det kan du i stället pusha direkt till <code>main</code>.</p>
+                    </li>
+                </ol>
+
+                <div class="su-card su-card-sm su-agent-rules">
+                    <h3>Regler</h3>
+                    <ul class="su-check">
+                        <li>Pusha aldrig till <code>main</code> i <code>eneo-ai/eneo-ai-website</code> om användaren inte förvaltar webbplatsen och uttryckligen ber om det.</li>
+                        <li>Utbildningen ska vara dold: <code>noindex</code> och ingen länk från andra sidor. Eneo-teamet bestämmer var den länkas.</li>
+                        <li>Inga personuppgifter i bild, ljud eller text. Sudda det som inte ska synas.</li>
+                        <li>Fråga innan varje push, pull request och användning av krediter.</li>
+                        <li>Upprepa aldrig ett generationsanrop i ElevenLabs för att försöka igen, eftersom varje anrop kostar. Kontrollera först om det redan har startat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ SAJTENS FOOTER ============ -->
+    <footer class="v2-footer">
+        <div class="container">
+            <div class="footer-intro">
+                <div class="footer-logo">
+                    <svg role="img" aria-label="Eneo logotyp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:22px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
+                        <path fill="#1a7ad4" d="M 107.5,-0.5 C 114.833,-0.5 122.167,-0.5 129.5,-0.5C 176.816,9.15707 202.149,38.1571 205.5,86.5C 203.389,125.423 184.389,152.257 148.5,167C 142.419,168.71 136.419,170.21 130.5,171.5C 123.5,171.5 116.5,171.5 109.5,171.5C 93.3852,168.947 78.7185,162.781 65.5,153C 57.3188,144.986 49.3188,136.819 41.5,128.5C 61.6527,107.847 81.9861,87.3471 102.5,67C 111.582,60.8816 121.249,59.8816 131.5,64C 144.46,73.9171 146.96,86.0837 139,100.5C 131.833,107.667 124.667,114.833 117.5,122C 138.893,122.044 151.726,111.544 156,90.5C 156.442,68.8872 146.275,55.0539 125.5,49C 112.803,46.9218 101.803,50.2552 92.5,59C 86.6667,64.8333 80.8333,70.6667 75,76.5C 63.5,65 52,53.5 40.5,42C 50.2305,31.5999 60.5639,21.9333 71.5,13C 82.7423,6.20074 94.7423,1.70074 107.5,-0.5 Z"/>
+                        <path class="logo-text" d="M 649.5,76.5 C 649.5,82.1667 649.5,87.8333 649.5,93.5C 640.846,129.635 617.846,147.135 580.5,146C 552.923,141.09 535.59,125.09 528.5,98C 514.833,97.6667 501.167,97.3333 487.5,97C 480.994,93.8341 478.494,88.6674 480,81.5C 480.979,78.3749 482.813,75.8749 485.5,74C 498.401,72.538 511.401,72.038 524.5,72.5C 521.764,64.5453 516.764,58.3786 509.5,54C 488.763,45.1354 472.596,50.3021 461,69.5C 453.601,90.9824 459.767,107.149 479.5,118C 492.365,122.56 504.198,120.727 515,112.5C 519.225,119.939 523.725,127.272 528.5,134.5C 511.022,146.856 492.022,149.689 471.5,143C 466.51,141.335 462.01,138.835 458,135.5C 457.502,138.817 457.335,142.15 457.5,145.5C 448.833,145.5 440.167,145.5 431.5,145.5C 431.667,123.497 431.5,101.497 431,79.5C 426.715,61.265 415.215,51.265 396.5,49.5C 377.785,51.265 366.285,61.265 362,79.5C 361.5,101.497 361.333,123.497 361.5,145.5C 352.833,145.5 344.167,145.5 335.5,145.5C 335.5,129.5 335.5,113.5 335.5,97.5C 322.163,97.6666 308.829,97.4999 295.5,97C 287.991,92.8092 285.824,86.6426 289,78.5C 290.663,76.0833 292.829,74.25 295.5,73C 307.829,72.5001 320.162,72.3335 332.5,72.5C 327.027,58.2227 316.527,50.556 301,49.5C 282.085,51.1142 270.419,61.1142 266,79.5C 264.719,101.205 274.553,114.705 295.5,120C 303.532,121.06 311.032,119.56 318,115.5C 318.667,124.833 318.667,134.167 318,143.5C 289.265,150.965 266.265,142.631 249,118.5C 233.274,88.8088 237.108,61.9755 260.5,38C 285.142,19.8768 310.476,18.8768 336.5,35C 340.981,38.3143 344.981,42.1476 348.5,46.5C 369.825,23.1077 395.158,17.6077 424.5,30C 432.127,34.3166 438.794,39.8166 444.5,46.5C 465.825,23.1077 491.158,17.6077 520.5,30C 528.127,34.3166 534.794,39.8166 540.5,46.5C 561.825,23.1077 587.158,17.6077 616.5,30C 634.762,40.3615 645.762,55.8615 649.5,76.5 Z M 583.5,49.5 C 610.442,49.9416 623.609,63.6083 623,90.5C 619.82,107.013 609.987,116.846 593.5,120C 572.335,120.831 559.169,110.998 554,90.5C 552.92,68.7752 562.753,55.1085 583.5,49.5 Z"/>
+                        <path fill="#1a7ad4" d="M -0.5,87.5 C -0.5,85.8333 -0.5,84.1667 -0.5,82.5C 10.1734,71.9931 21.0067,61.6598 32,51.5C 43.9725,62.3055 55.4725,73.6388 66.5,85.5C 55.5,97.1667 44.1667,108.5 32.5,119.5C 21.4793,108.812 10.4793,98.1453 -0.5,87.5 Z"/>
+                    </svg>
+                </div>
+                <p>Ett initiativ från Sundsvalls kommun och Ånge kommun för hela offentliga Sverige.</p>
+            </div>
+            <div class="footer-grid">
+                <div class="footer-box">
+                    <p class="footer-heading">Kontakt</p>
+                    <a href="mailto:digitalisering@sundsvall.se">digitalisering@sundsvall.se</a>
+                </div>
+                <div class="footer-box">
+                    <p class="footer-heading">Ladda ned</p>
+                    <a href="https://github.com/eneo-ai/eneo" target="_blank" rel="noopener">Källkod<span class="sr-only"> (öppnas i ny flik)</span></a>
+                    <a href="grafiskprofil/">Grafisk profil</a>
+                </div>
+                <div class="footer-box">
+                    <p class="footer-heading">Tillgänglighet</p>
+                    <a href="tillganglighetsredogorelse.html">Tillgänglighetsredogörelse</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© Sundsvalls kommun och Ånge kommun</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js?v=7"></script>
+</body>
+</html>
