@@ -135,27 +135,32 @@
 .ut-bar { width: 160px; height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
 .ut-bar i { display: block; height: 100%; width: 0; background: var(--brand-light); transition: width 0.3s; }
 
-/* ── Startvy: ett kort med rubrik, tre steg och en startknapp ── */
+/* ── Startvy: ett kort med rubrik, tre steg och en startknapp, och under det videon ── */
 .ut-intro {
     width: 100%;
     max-width: 68rem;
-    margin: 1rem auto 0;
+    margin: 0.5rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.ut-intro-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    padding: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+    gap: 1.5rem;
 }
 .ut-intro p { margin: 0; }
-.ut-intro-head { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
-.ut-intro h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0; line-height: 1.08; }
+.ut-intro-head { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+.ut-intro h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0; line-height: 1.08; }
 .ut-intro h1:focus { outline: none; }
 .ut-lead { font-size: 1.1rem; max-width: 44ch; }
 .ut-meta { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
 .ut-btn-large { font-size: 1.05rem; padding: 0.8rem 1.6rem; }
-.ut-intro-go { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.ut-intro-go { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; }
 .ut-intro-go p { font-size: 0.9rem; }
 
 /* Tre steg med små illustrationer */
@@ -176,7 +181,7 @@
 /* Illustrationerna: ett förenklat Eneo-fönster */
 .ut-demo {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     background: #f6f8fb;
@@ -361,17 +366,35 @@
 .ut-copy-status:empty { display: none; }
 
 /* ── Video ── */
+/* Videorutan: mörkblå i båda teman, så att den syns som ett eget alternativ */
 .ut-intro-video {
     display: grid;
-    gap: 0.6rem;
-    justify-items: center;
-    text-align: center;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-xl);
+    background:
+        radial-gradient(ellipse 70% 90% at 100% 0%, rgba(56, 152, 236, 0.28) 0%, transparent 70%),
+        linear-gradient(135deg, #0b1f3a 0%, #0d3561 100%);
+    color: #fff;
 }
-.ut-intro-video h2 { font-size: 1.25rem; margin: 0; }
-.ut-intro-video p { font-size: 0.92rem; }
-.ut-intro-video video { display: block; width: 100%; height: auto; max-width: 46rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: #fff; }
+:root[data-theme="dark"] .ut-intro-video { background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(120, 190, 255, 0.3) 0%, transparent 70%), linear-gradient(135deg, #0d4a86 0%, #1565b0 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ut-intro-video { background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(120, 190, 255, 0.3) 0%, transparent 70%), linear-gradient(135deg, #0d4a86 0%, #1565b0 100%); } }
+.ut-intro-video-text { display: flex; flex-direction: column; gap: 0.6rem; }
+.ut-video-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    width: fit-content;
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #d6e8fb !important;
+    font-size: 0.8rem; font-weight: 600;
+}
+.ut-intro-video h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin: 0; color: #fff; }
+.ut-intro-video p { font-size: 0.98rem; color: #d6e6f7; }
+.ut-intro-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+.ut-intro-video video:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .ut-video-link {
     display: inline-flex; align-items: center; gap: 0.45rem;
     align-self: flex-start;
@@ -440,6 +463,7 @@
 /* ── Smal skärm ── */
 @media (max-width: 900px) {
     .ut-guide-steps { grid-template-columns: minmax(0, 1fr); max-width: 30rem; margin: 0 auto; }
+    .ut-intro-video { grid-template-columns: minmax(0, 1fr); }
 }
 /* Smal skärm: bubblan ligger under bilden i stället för ovanpå */
 @media (max-width: 759px) {

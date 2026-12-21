@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="../css/v2-variables.css?v=5">
     <link rel="stylesheet" href="../css/v2-base.css?v=3">
     <link rel="stylesheet" href="../css/v2-layout.css?v=10">
-    <link rel="stylesheet" href="../css/utbildning.css?v=14">
+    <link rel="stylesheet" href="../css/utbildning.css?v=16">
 </head>
 <body class="ut-page">
     <a class="skip-link" href="#main-content">Hoppa till utbildningen</a>
@@ -66,6 +66,7 @@
 
             <!-- Start: förklarar konceptet och hur man gör -->
             <section class="ut-intro" id="ut-intro" aria-labelledby="ut-intro-title">
+                <div class="ut-intro-card">
                 <header class="ut-intro-head">
                     <p class="ut-eyebrow">Klickbar utbildning</p>
                     <h1 id="ut-intro-title" tabindex="-1">Personlig assistent i Eneo</h1>
@@ -105,9 +106,15 @@
                     <button type="button" class="ut-btn ut-btn-primary ut-btn-large" data-ut-start>Starta utbildningen <span aria-hidden="true">→</span></button>
                     <p>Allt är skärmbilder. Du kan inte göra fel, och du kan börja om när du vill.</p>
                 </div>
+                </div>
+
+                <!-- Alternativet: hela flödet som video, i en mörk ruta som skiljer sig från utbildningen ovanför -->
                 <div class="ut-intro-video">
-                    <h2 id="ut-video-title">Hellre titta? Se hela flödet som video</h2>
-                    <p id="ut-video-desc">Samma flöde som i utbildningen, utan att du behöver klicka. Videon är drygt 3 minuter lång och har inget ljud.</p>
+                    <div class="ut-intro-video-text">
+                        <p class="ut-video-eyebrow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg> Video · 3 minuter · utan ljud</p>
+                        <h2 id="ut-video-title">Hellre titta? Se hela flödet som video</h2>
+                        <p id="ut-video-desc">Samma flöde som i utbildningen, från budgetfilen till rapporten i Word, utan att du behöver klicka.</p>
+                    </div>
                     <video controls playsinline preload="none" poster="../public/images/utbildning/personlig-assistent/steg-01.webp" width="1358" height="786" aria-labelledby="ut-video-title" aria-describedby="ut-video-desc">
                         <source src="../public/video/utbildning/personlig-assistent.mp4" type="video/mp4">
                         <a href="../public/video/utbildning/personlig-assistent.mp4">Ladda ned videon (mp4, 8 MB)</a>
