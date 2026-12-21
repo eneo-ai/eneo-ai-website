@@ -244,6 +244,66 @@ function createIntersectionObserver(callback, options = {}) {
     });
 })();
 
+// Undermenyer (disclosure-mönster): knappar med data-nav-toggle visar/döljer
+// listan som aria-controls pekar på. Stängs med Escape, klick utanför eller
+// när fokus lämnar undermenyn (gäller skrivbordsmenyn).
+(function () {
+    function setOpen(btn, open) {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!panel) return;
+        if (open) alignSubmenu(btn, panel);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.hidden = !open;
+    }
+    // Den vågräta undermenyn börjar rakt under knappens text
+    function alignSubmenu(btn, panel) {
+        if (!panel.classList.contains('nav-submenu')) return;
+        var nav = btn.closest('.v2-nav');
+        var navLeft = nav ? nav.getBoundingClientRect().left : 0;
+        var textStart = btn.getBoundingClientRect().left + parseFloat(getComputedStyle(btn).paddingLeft || 0);
+        panel.style.setProperty('--nav-sub-start', Math.round(textStart - navLeft) + 'px');
+        var r = btn.getBoundingClientRect();
+        panel.style.setProperty('--nav-sub-arrow', Math.round(r.left + r.width / 2 - navLeft) + 'px');
+    }
+    window.addEventListener('resize', function () {
+        document.querySelectorAll('[data-nav-toggle="dropdown"][aria-expanded="true"]').forEach(function (btn) {
+            var panel = document.getElementById(btn.getAttribute('aria-controls'));
+            if (panel) alignSubmenu(btn, panel);
+        });
+    });
+    function closeAll(except) {
+        document.querySelectorAll('[data-nav-toggle="dropdown"][aria-expanded="true"]').forEach(function (btn) {
+            if (btn !== except) setOpen(btn, false);
+        });
+    }
+    document.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-nav-toggle]');
+        if (btn) {
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            closeAll(btn);
+            setOpen(btn, open);
+            return;
+        }
+        if (!event.target.closest('.nav-dropdown')) closeAll();
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        var open = document.querySelector('[data-nav-toggle="dropdown"][aria-expanded="true"]');
+        if (open) {
+            setOpen(open, false);
+            open.focus();
+        }
+    });
+    document.addEventListener('focusin', function (event) {
+        document.querySelectorAll('.nav-dropdown').forEach(function (wrap) {
+            if (!wrap.contains(event.target)) {
+                var btn = wrap.querySelector('[data-nav-toggle]');
+                if (btn && btn.getAttribute('aria-expanded') === 'true') setOpen(btn, false);
+            }
+        });
+    });
+})();
+
 // Export functions for potential use in other scripts
 window.Eneo = {
     toggleMobileMenu,

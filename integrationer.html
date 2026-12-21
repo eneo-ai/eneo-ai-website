@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrera med Eneo - Eneo.ai</title>
+    <meta name="description" content="Eneo är både chatten för det dagliga arbetet och en underliggande motor för AI i andra tjänster. Se de fyra sätten att integrera: kunskapskällor, MCP, Eneos API och webbwidgeten, med ett praktiskt exempel.">
+
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+
+    <!-- OG Meta Tags -->
+    <meta property="og:title" content="Integrera med Eneo - Eneo.ai" />
+    <meta property="og:description" content="Eneo är både chatten för det dagliga arbetet och en underliggande motor för AI i andra tjänster. Se de fyra sätten att integrera: kunskapskällor, MCP, Eneos API och webbwidgeten, med ett praktiskt exempel." />
+    <meta property="og:image" content="https://eneo.ai/public/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eneo AI" />
+    <meta property="og:url" content="https://eneo.ai/integrationer.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eneo.ai" />
+    <meta property="og:locale" content="sv_SE" />
+
+    <!-- Analytics -->
+    <script defer src="https://analytics.eneo.ai/script.js" data-website-id="50c055f0-8d28-4e1e-9d62-0d12a7c5dd57"></script>
+
+    <!-- Typsnitt (självhostade, förladdade) -->
+    <link rel="preload" href="public/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="public/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css?v=1">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/v2-variables.css?v=5">
+    <link rel="stylesheet" href="css/v2-base.css?v=3">
+    <link rel="stylesheet" href="css/v2-components.css?v=2">
+    <link rel="stylesheet" href="css/v2-layout.css?v=10">
+    <link rel="stylesheet" href="css/pages/integrationer.css?v=4">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
+
+    <!-- NAV -->
+    <nav class="v2-nav" aria-label="Huvudmeny">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Eneo - till startsidan">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:30px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
+                    <path fill="#1a7ad4" d="M 107.5,-0.5 C 114.833,-0.5 122.167,-0.5 129.5,-0.5C 176.816,9.15707 202.149,38.1571 205.5,86.5C 203.389,125.423 184.389,152.257 148.5,167C 142.419,168.71 136.419,170.21 130.5,171.5C 123.5,171.5 116.5,171.5 109.5,171.5C 93.3852,168.947 78.7185,162.781 65.5,153C 57.3188,144.986 49.3188,136.819 41.5,128.5C 61.6527,107.847 81.9861,87.3471 102.5,67C 111.582,60.8816 121.249,59.8816 131.5,64C 144.46,73.9171 146.96,86.0837 139,100.5C 131.833,107.667 124.667,114.833 117.5,122C 138.893,122.044 151.726,111.544 156,90.5C 156.442,68.8872 146.275,55.0539 125.5,49C 112.803,46.9218 101.803,50.2552 92.5,59C 86.6667,64.8333 80.8333,70.6667 75,76.5C 63.5,65 52,53.5 40.5,42C 50.2305,31.5999 60.5639,21.9333 71.5,13C 82.7423,6.20074 94.7423,1.70074 107.5,-0.5 Z"/>
+                    <path class="logo-text" d="M 649.5,76.5 C 649.5,82.1667 649.5,87.8333 649.5,93.5C 640.846,129.635 617.846,147.135 580.5,146C 552.923,141.09 535.59,125.09 528.5,98C 514.833,97.6667 501.167,97.3333 487.5,97C 480.994,93.8341 478.494,88.6674 480,81.5C 480.979,78.3749 482.813,75.8749 485.5,74C 498.401,72.538 511.401,72.038 524.5,72.5C 521.764,64.5453 516.764,58.3786 509.5,54C 488.763,45.1354 472.596,50.3021 461,69.5C 453.601,90.9824 459.767,107.149 479.5,118C 492.365,122.56 504.198,120.727 515,112.5C 519.225,119.939 523.725,127.272 528.5,134.5C 511.022,146.856 492.022,149.689 471.5,143C 466.51,141.335 462.01,138.835 458,135.5C 457.502,138.817 457.335,142.15 457.5,145.5C 448.833,145.5 440.167,145.5 431.5,145.5C 431.667,123.497 431.5,101.497 431,79.5C 426.715,61.265 415.215,51.265 396.5,49.5C 377.785,51.265 366.285,61.265 362,79.5C 361.5,101.497 361.333,123.497 361.5,145.5C 352.833,145.5 344.167,145.5 335.5,145.5C 335.5,129.5 335.5,113.5 335.5,97.5C 322.163,97.6666 308.829,97.4999 295.5,97C 287.991,92.8092 285.824,86.6426 289,78.5C 290.663,76.0833 292.829,74.25 295.5,73C 307.829,72.5001 320.162,72.3335 332.5,72.5C 327.027,58.2227 316.527,50.556 301,49.5C 282.085,51.1142 270.419,61.1142 266,79.5C 264.719,101.205 274.553,114.705 295.5,120C 303.532,121.06 311.032,119.56 318,115.5C 318.667,124.833 318.667,134.167 318,143.5C 289.265,150.965 266.265,142.631 249,118.5C 233.274,88.8088 237.108,61.9755 260.5,38C 285.142,19.8768 310.476,18.8768 336.5,35C 340.981,38.3143 344.981,42.1476 348.5,46.5C 369.825,23.1077 395.158,17.6077 424.5,30C 432.127,34.3166 438.794,39.8166 444.5,46.5C 465.825,23.1077 491.158,17.6077 520.5,30C 528.127,34.3166 534.794,39.8166 540.5,46.5C 561.825,23.1077 587.158,17.6077 616.5,30C 634.762,40.3615 645.762,55.8615 649.5,76.5 Z M 583.5,49.5 C 610.442,49.9416 623.609,63.6083 623,90.5C 619.82,107.013 609.987,116.846 593.5,120C 572.335,120.831 559.169,110.998 554,90.5C 552.92,68.7752 562.753,55.1085 583.5,49.5 Z"/>
+                    <path fill="#1a7ad4" d="M -0.5,87.5 C -0.5,85.8333 -0.5,84.1667 -0.5,82.5C 10.1734,71.9931 21.0067,61.6598 32,51.5C 43.9725,62.3055 55.4725,73.6388 66.5,85.5C 55.5,97.1667 44.1667,108.5 32.5,119.5C 21.4793,108.812 10.4793,98.1453 -0.5,87.5 Z"/>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn" data-nav-toggle="dropdown" aria-expanded="false" aria-controls="nav-om-menu">Om Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <ul id="nav-om-menu" class="nav-submenu" hidden>
+                        <li><a href="om-eneo.html">Om Eneo</a></li>
+                        <li><a href="tidslinje.html">Historik</a></li>
+                        <li><a href="samarbetsforum.html">Samarbete</a></li>
+                        <li><a href="vanliga-fragor.html">FAQ</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn nav-active" data-nav-toggle="dropdown" aria-expanded="false" aria-controls="nav-anv-menu">Använda Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <ul id="nav-anv-menu" class="nav-submenu" hidden>
+                        <li><a href="anvandningsfall.html">Användningsfall</a></li>
+                        <li><a href="integrationer.html" aria-current="page">Integrera med Eneo</a></li>
+                    </ul>
+                </li>
+                <li><a href="utbildningar.html">Utbildningar</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="versioner.html">Versioner</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="nyheter.html">Nyheter</a></li>
+                <li><a href="jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" onclick="Eneo.toggleTheme()" aria-label="Byt tema">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Meny" onclick="Eneo.toggleMobileMenu()">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-nav" class="mobile-nav">
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-toggle" data-nav-toggle="mobile" aria-expanded="false" aria-controls="mobile-om-menu">Om Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div id="mobile-om-menu" class="mobile-nav-sub" hidden>
+                    <a href="om-eneo.html">Om Eneo</a>
+                    <a href="tidslinje.html">Historik</a>
+                    <a href="samarbetsforum.html">Samarbete</a>
+                    <a href="vanliga-fragor.html">FAQ</a>
+                </div>
+            </div>
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-toggle" data-nav-toggle="mobile" aria-expanded="false" aria-controls="mobile-anv-menu">Använda Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div id="mobile-anv-menu" class="mobile-nav-sub" hidden>
+                    <a href="anvandningsfall.html">Användningsfall</a>
+                    <a href="integrationer.html" aria-current="page">Integrera med Eneo</a>
+                </div>
+            </div>
+            <a href="utbildningar.html">Utbildningar</a>
+            <a href="docs.html">Docs</a>
+            <a href="versioner.html">Versioner</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="nyheter.html">Nyheter</a>
+            <a href="jul-med-eneo.html" class="nav-jul"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main id="main-content" class="int-page">
+
+        <!-- ============ HERO ============ -->
+        <section class="int-hero" aria-labelledby="int-title">
+            <div class="container int-hero-grid">
+                <div class="int-hero-text">
+                    <p class="int-badge"><span class="dot" aria-hidden="true"></span> Användningsfall · Integrera med Eneo</p>
+                    <h1 id="int-title">Eneo är mer än en chatt. <em>Det är motorn för AI i era tjänster.</em></h1>
+                    <p class="int-lead">Eneo tar emot data från era system och lämnar svar tillbaka dit de behövs. Det som gör en assistent användbar och trygg byggs på ett ställe och används sedan överallt.</p>
+                    <div class="int-actions">
+                        <a href="#fyra-satt" class="btn btn-primary"><span>Fyra sätt att integrera</span></a>
+                        <a href="#exempel" class="int-btn-ghost">Följ ett exempel <span aria-hidden="true">→</span></a>
+                    </div>
+                    <ul class="int-trust" aria-label="Kännetecken">
+                        <li>Öppna API:er</li>
+                        <li>Öppen källkod (AGPL)</li>
+                        <li>Samma regler i alla tjänster</li>
+                    </ul>
+                </div>
+
+                <!-- Illustration: data in i Eneo, data ut ur Eneo -->
+                <figure class="int-hv">
+                    <svg class="int-hv-svg" viewBox="0 0 520 260" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="int-hv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#055594"/><stop offset="1" stop-color="#1a7ad4"/></linearGradient>
+                        </defs>
+                        <path class="int-hv-line k-source" d="M56 50 C130 50 140 130 200 130 M56 130 C130 130 140 130 200 130 M56 210 C130 210 140 130 200 130"/>
+                        <path class="int-hv-flow k-source" d="M56 50 C130 50 140 130 200 130 M56 130 C130 130 140 130 200 130 M56 210 C130 210 140 130 200 130"/>
+                        <path class="int-hv-line k-api" d="M320 130 C380 130 390 50 464 50 M320 130 C380 130 390 130 464 130 M320 130 C380 130 390 210 464 210"/>
+                        <path class="int-hv-flow k-api" d="M320 130 C380 130 390 50 464 50 M320 130 C380 130 390 130 464 130 M320 130 C380 130 390 210 464 210"/>
+                        <g class="int-hv-node k-source"><rect x="20" y="32" width="36" height="36" rx="9"/><path d="M30 44h16M30 50h16M30 56h10"/></g>
+                        <g class="int-hv-node k-source"><rect x="20" y="112" width="36" height="36" rx="9"/><path d="M30 124h16M30 130h16M30 136h10"/></g>
+                        <g class="int-hv-node k-source"><rect x="20" y="192" width="36" height="36" rx="9"/><path d="M30 204h16M30 210h16M30 216h10"/></g>
+                        <g class="int-hv-node k-api"><rect x="464" y="32" width="36" height="36" rx="9"/><path d="M474 44h16M474 50h16M474 56h10"/></g>
+                        <g class="int-hv-node k-api"><rect x="464" y="112" width="36" height="36" rx="9"/><path d="M474 124h16M474 130h16M474 136h10"/></g>
+                        <g class="int-hv-node k-api"><rect x="464" y="192" width="36" height="36" rx="9"/><path d="M474 204h16M474 210h16M474 216h10"/></g>
+                        <circle class="int-hv-halo" cx="260" cy="130" r="72"/>
+                        <circle class="int-hv-pulse" cx="260" cy="130" r="62"/>
+                        <circle cx="260" cy="130" r="60" fill="url(#int-hv-grad)"/>
+                        <text class="int-hv-name" x="260" y="130" text-anchor="middle" dominant-baseline="central">Eneo</text>
+                    </svg>
+                    <div class="int-hv-labels" aria-hidden="true">
+                        <span class="k-source"><span class="int-dot"></span>Data in</span>
+                        <span class="k-api">Data ut<span class="int-dot"></span></span>
+                    </div>
+                    <figcaption class="sr-only">Illustration: data flödar in i Eneo från flera källor, och ut från Eneo till flera tjänster.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ TVÅ RIKTNINGAR ============ -->
+        <section class="int-section int-section-raised" aria-labelledby="int-dir-title">
+            <div class="container">
+                <header class="int-section-head">
+                    <p class="int-eyebrow">Grundidén</p>
+                    <h2 id="int-dir-title">Integrationer går åt <em>två håll</em></h2>
+                    <p>Antingen hämtar Eneo något från era system, eller så använder era tjänster Eneo. Det är hela poängen med en underliggande motor: det som gör en assistent användbar och trygg byggs och förvaltas en gång, och används sedan överallt.</p>
+                </header>
+                <div class="int-dir">
+                    <article class="int-card int-dir-card">
+                        <p class="int-dir-label"><span aria-hidden="true">→</span> In i Eneo</p>
+                        <h3>Assistenten blir klokare</h3>
+                        <p>Eneo hämtar kunskap från dokument och webbplatser, och kan fråga andra system om aktuella uppgifter just när frågan ställs.</p>
+                        <ul class="int-mini">
+                            <li><span class="int-dot k-source" aria-hidden="true"></span>Kunskapskällor</li>
+                            <li><span class="int-dot k-source" aria-hidden="true"></span>Integration</li>
+                            <li><span class="int-dot k-source" aria-hidden="true"></span>Webbskrapning</li>
+                            <li><span class="int-dot k-mcp" aria-hidden="true"></span>MCP</li>
+                        </ul>
+                    </article>
+                    <div class="int-dir-core" aria-hidden="true">
+                        <span>Eneo</span>
+                    </div>
+                    <article class="int-card int-dir-card">
+                        <p class="int-dir-label">Ut från Eneo <span aria-hidden="true">→</span></p>
+                        <h3>Fler kan använda den</h3>
+                        <p>Era e-tjänster, system och webbplatser ställer frågor till samma assistenter och visar svaret där användaren redan är.</p>
+                        <ul class="int-mini">
+                            <li><span class="int-dot k-api" aria-hidden="true"></span>Eneos API</li>
+                            <li><span class="int-dot k-widget" aria-hidden="true"></span>Webbwidget</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="int-note">När en regel ändras, en kunskapskälla uppdateras eller en modell byts ut gäller det överallt där assistenten används. Alla tjänster omfattas av samma säkerhetsklassning, loggning och gränser, i stället för att varje system får en egen AI-lösning med egna villkor.</p>
+            </div>
+        </section>
+
+        <!-- ============ FYRA SÄTT ============ -->
+        <section id="fyra-satt" class="int-section" aria-labelledby="int-ways-title">
+            <div class="container">
+                <header class="int-section-head">
+                    <p class="int-eyebrow">Fyra sätt</p>
+                    <h2 id="int-ways-title">Välj ingång efter <em>vad som behövs</em></h2>
+                    <p>Varje sätt löser en egen sak. De flesta lösningar kombinerar flera av dem.</p>
+                </header>
+                <div class="int-grid-2">
+                    <article class="int-card int-way k-source">
+                        <div class="int-way-top">
+                            <div class="int-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                            </div>
+                            <p class="int-way-dir">In i Eneo</p>
+                        </div>
+                        <h3>Kunskapskällor</h3>
+                        <p class="int-way-lead">Era dokument och webbsidor blir kunskap som assistenten söker i och hänvisar till.</p>
+                        <dl class="int-facts">
+                            <div><dt>Varifrån</dt><dd>Mappar i SharePoint och OneDrive, uppladdade dokument och webbplatser via Eneos crawler.</dd></div>
+                            <div><dt>Hålls aktuellt</dt><dd>SharePoint synkroniseras. Crawlern läser in webbplatsen varje dag, varannan dag eller varje vecka.</dd></div>
+                            <div><dt>Passar när</dt><dd>Svaret finns i text som någon redan underhåller.</dd></div>
+                        </dl>
+                    </article>
+                    <article class="int-card int-way k-mcp">
+                        <div class="int-way-top">
+                            <div class="int-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+                            </div>
+                            <p class="int-way-dir">In i Eneo</p>
+                        </div>
+                        <h3>MCP – verktyg i andra system</h3>
+                        <p class="int-way-lead">Med Model Context Protocol kan assistenten använda verktyg som ett annat system erbjuder.</p>
+                        <dl class="int-facts">
+                            <div><dt>Varifrån</dt><dd>Ett verksamhetssystem med en MCP-server, till exempel ett bokningssystem.</dd></div>
+                            <div><dt>Ni styr</dt><dd>En administratör ansluter systemet och väljer vilka verktyg assistenten får använda. Verktygen syns innan kopplingen slås på.</dd></div>
+                            <div><dt>Passar när</dt><dd>Svaret ändras hela tiden och måste hämtas just när frågan ställs.</dd></div>
+                        </dl>
+                    </article>
+                    <article class="int-card int-way k-api">
+                        <div class="int-way-top">
+                            <div class="int-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>
+                            </div>
+                            <p class="int-way-dir">Ut från Eneo</p>
+                        </div>
+                        <h3>Eneos API</h3>
+                        <p class="int-way-lead">Era egna system ställer frågor till en assistent och visar svaret där användaren redan är.</p>
+                        <dl class="int-facts">
+                            <div><dt>Var</dt><dd>E-tjänster, ärendesystem och andra verksamhetssystem.</dd></div>
+                            <div><dt>Ni styr</dt><dd>Tjänsten bestämmer själv vilka uppgifter som skickas med, och sköter inloggningen.</dd></div>
+                            <div><dt>Passar när</dt><dd>AI-stödet ska finnas mitt i ett befintligt arbetsflöde.</dd></div>
+                        </dl>
+                    </article>
+                    <article class="int-card int-way k-widget">
+                        <div class="int-way-top">
+                            <div class="int-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg>
+                            </div>
+                            <p class="int-way-dir">Ut från Eneo</p>
+                        </div>
+                        <h3>Webbwidget</h3>
+                        <p class="int-way-lead">En publicerad assistent visas som en chatt på er webbplats. Besökaren behöver inget Eneo-konto.</p>
+                        <dl class="int-facts">
+                            <div><dt>Var</dt><dd>Den publika webbplatsen. Webbteamet lägger in en kort kodsnutt.</dd></div>
+                            <div><dt>Ni styr</dt><dd>Vilka webbplatser som får visa chatten och hur mycket den får användas per dag.</dd></div>
+                            <div><dt>Passar när</dt><dd>Besökare har frågor innan de loggat in någonstans.</dd></div>
+                        </dl>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ EXEMPEL: FÖLJ FRÅGAN ============ -->
+        <section id="exempel" class="int-band" aria-labelledby="int-ex-title">
+            <div class="container">
+                <header class="int-section-head">
+                    <p class="int-eyebrow">Praktiskt exempel</p>
+                    <h2 id="int-ex-title">Följ en fråga <em>genom motorn.</em></h2>
+                    <p>En idrottshall kan vara öppen hela dagen och ändå vara fullbokad. För att ge ett användbart svar behöver assistenten veta både vilka regler som gäller och vilka tider som finns kvar. Vi följer den fiktiva Björkhallen.</p>
+                </header>
+
+                <div class="int-ex">
+                    <div class="int-ex-chat" role="group" aria-labelledby="int-ex-chat-label">
+                        <p id="int-ex-chat-label" class="int-ex-chat-label">Så kan samtalet se ut</p>
+                        <p class="int-bubble int-bubble-user"><span class="sr-only">Besökaren frågar: </span>Kan jag som privatperson hyra Björkhallen på annandagen mellan klockan 11 och 12?</p>
+                        <div class="int-bubble int-bubble-ai">
+                            <p><span class="sr-only">Assistenten svarar: </span>Tiden 11–12 är upptagen. Just nu är 10–11 och 13–14 lediga. Du kan boka en av tiderna i e-tjänsten.</p>
+                            <ul class="int-sources" aria-label="Källor som svaret bygger på">
+                                <li class="k-source">Lovschema jul · SharePoint</li>
+                                <li class="k-source">Björkhallen · webbplatsen</li>
+                                <li class="k-mcp">Lediga tider · bokningssystemet</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <ol class="int-trace" aria-label="Var uppgifterna i svaret kommer ifrån">
+                        <li class="k-source">
+                            <span class="int-trace-tag">Kunskapskälla · SharePoint</span>
+                            <strong>Får privatpersoner hyra? När är det öppet?</strong>
+                            <span>Uthyrningsregler och lovschema ligger i SharePoint, där medarbetaren redan uppdaterar dem. Lovschemat säger 10–16.</span>
+                        </li>
+                        <li class="k-source">
+                            <span class="int-trace-tag">Kunskapskälla · Crawler</span>
+                            <strong>Var ligger hallen och vad kostar den?</strong>
+                            <span>Hallsidorna på webbplatsen läses in på nytt enligt schema. Ändrar webbredaktören priset följer assistenten med.</span>
+                        </li>
+                        <li class="k-mcp">
+                            <span class="int-trace-tag">MCP · Bokningssystemet</span>
+                            <strong>Vilka tider är lediga just nu?</strong>
+                            <span>Assistenten frågar bokningssystemet när frågan ställs. Verktyget får bara visa lediga tider, inget mer.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <p class="int-band-note">Det är samma två steg som en medarbetare hade tagit: läsa reglerna och kolla bokningssystemet. Skillnaden är att assistenten gör det på några sekunder och hänvisar till källan.</p>
+            </div>
+        </section>
+
+        <!-- ============ ÅT ANDRA HÅLLET ============ -->
+        <section class="int-section" aria-labelledby="int-out-title">
+            <div class="container">
+                <header class="int-section-head">
+                    <p class="int-eyebrow">Åt andra hållet</p>
+                    <h2 id="int-out-title">AI där användaren <em>redan är</em></h2>
+                    <p>Hittills har Eneo hämtat uppgifter. Med API:t och webbwidgeten är det i stället era tjänster som använder Eneo.</p>
+                </header>
+
+                <div class="int-grid-2 int-out">
+                    <!-- API -->
+                    <article class="int-card int-out-card k-api">
+                        <figure class="int-mock" aria-labelledby="int-mock-api-cap">
+                            <figcaption id="int-mock-api-cap" class="sr-only">Skiss av bokningsformuläret i e-tjänsten: vald tid 13–14 i Björkhallen, ett val om materialrum och knappen ”Vad ingår i hyran?” som visar svaret direkt i formuläret.</figcaption>
+                            <div class="int-mock-bar" aria-hidden="true"><span></span><span></span><span></span><em>E-tjänst · Boka hall</em></div>
+                            <div class="int-mock-body" aria-hidden="true">
+                                <div class="int-form-row"><span>Hall</span><b>Björkhallen</b></div>
+                                <div class="int-form-row"><span>Tid</span><b>26 dec · 13–14</b></div>
+                                <div class="int-form-row"><span>Materialrum</span><b class="int-check">Boka till</b></div>
+                                <span class="int-ask">Vad ingår i hyran?</span>
+                                <p class="int-answer">Bollar, mål och tidtagarur ingår. Materialrum behövs bara för egen utrustning.</p>
+                            </div>
+                        </figure>
+                        <p class="int-way-dir">Eneos API</p>
+                        <h3>En knapp i bokningstjänsten</h3>
+                        <p>Besökaren trycker på ”Vad ingår i hyran?”. E-tjänsten skickar hallens namn och frågan till en assistent som har utrustningslistan, och visar svaret direkt i formuläret. Besökaren behöver inte ange hallen igen, och bara det som behövs skickas till Eneo.</p>
+                    </article>
+
+                    <!-- Widget -->
+                    <article class="int-card int-out-card k-widget">
+                        <figure class="int-mock" aria-labelledby="int-mock-w-cap">
+                            <figcaption id="int-mock-w-cap" class="sr-only">Skiss av kommunens webbsida om idrottshallar med en chattruta från webbwidgeten i hörnet, där en besökare frågar vilken hall som har läktare.</figcaption>
+                            <div class="int-mock-bar" aria-hidden="true"><span></span><span></span><span></span><em>Webbplatsen · Idrottshallar</em></div>
+                            <div class="int-mock-body int-mock-page" aria-hidden="true">
+                                <span class="int-line w70"></span>
+                                <span class="int-line w90"></span>
+                                <span class="int-line w60"></span>
+                                <div class="int-widget">
+                                    <p class="int-widget-head">Fråga om hallarna</p>
+                                    <p class="int-wq">Vilken hall har läktare?</p>
+                                    <p class="int-wa">Björkhallen har läktare för 200 personer.</p>
+                                </div>
+                            </div>
+                        </figure>
+                        <p class="int-way-dir">Webbwidget</p>
+                        <h3>En chatt på webbplatsen</h3>
+                        <p>Den som jämför hallar har kanske inte öppnat e-tjänsten än. Med widgeten kan besökaren fråga direkt på sidan. En redaktör förhandsgranskar och testar chatten i Eneo innan webbteamet lägger in den.</p>
+                    </article>
+                </div>
+
+                <!-- Inloggning -->
+                <div class="int-login">
+                    <div class="int-login-text">
+                        <p class="int-eyebrow">Vem frågar?</p>
+                        <h3>Tjänsten sköter inloggningen. Eneo får veta vem som frågar.</h3>
+                        <p>Invånaren har redan legitimerat sig i e-tjänsten, till exempel med BankID. E-tjänsten skickar med den uppgiften, och assistenten kan använda den när den frågar bokningssystemet – för att visa invånarens egna bokningar eller lägga en ny bokning på rätt person.</p>
+                        <p>Assistentens instruktioner och verktygens behörigheter avgör vad som får göras i invånarens namn. Bokningssystemet kan dessutom kräva att uppgiften finns med innan en bokning läggs.</p>
+                    </div>
+                    <ol class="int-relay" aria-label="Hur uppgiften om vem som frågar följer med">
+                        <li><span class="int-relay-num" aria-hidden="true">1</span><div><strong>E-tjänsten</strong><span>Invånaren loggar in med BankID</span></div></li>
+                        <li class="k-api"><span class="int-relay-num" aria-hidden="true">2</span><div><strong>Eneos API</strong><span>Frågan skickas med uppgift om vem som frågar</span></div></li>
+                        <li class="k-mcp"><span class="int-relay-num" aria-hidden="true">3</span><div><strong>MCP mot bokningssystemet</strong><span>Bokningen läggs på rätt person, inom verktygets behörighet</span></div></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ KONTROLL ============ -->
+        <section class="int-section int-section-raised" aria-labelledby="int-ctrl-title">
+            <div class="container">
+                <header class="int-section-head">
+                    <p class="int-eyebrow">Kontrollen på ett ställe</p>
+                    <h2 id="int-ctrl-title">Fler ingångar, <em>samma regler</em></h2>
+                    <p>Varje integration är något ni slår på och avgränsar själva. Det här ser och styr ni i Eneo.</p>
+                </header>
+                <div class="int-grid-3">
+                    <article class="int-card int-card-sm">
+                        <h3>Synkronisering i klartext</h3>
+                        <p>För varje SharePoint-källa syns hur långt synkroniseringen har kommit och vilka dokument som är sökbara. Under Aktivitet finns tidigare synkroniseringar.</p>
+                    </article>
+                    <article class="int-card int-card-sm">
+                        <h3>Crawlern håller ordning</h3>
+                        <p>Sidor som inte ändrats bearbetas inte om, och gamla versioner tas bort. Under Administration › Crawler finns alla inläsningar samlade.</p>
+                    </article>
+                    <article class="int-card int-card-sm">
+                        <h3>Minsta möjliga behörighet</h3>
+                        <p>Ge assistenten precis de MCP-verktyg uppgiften kräver. Att visa lediga tider är inte samma sak som att få boka.</p>
+                    </article>
+                    <article class="int-card int-card-sm">
+                        <h3>Olika assistenter för olika publik</h3>
+                        <p>Besökarnas assistent får offentliga regler och hallsidor. Interna rutiner, som nyckelhantering, ligger kvar hos medarbetarnas assistent.</p>
+                    </article>
+                    <article class="int-card int-card-sm">
+                        <h3>Gränser för widgeten</h3>
+                        <p>Ni anger vilka webbplatser som får visa chatten och sätter en daglig gräns för användningen.</p>
+                    </article>
+                    <article class="int-card int-card-sm">
+                        <h3>Ingen tredje part på webben</h3>
+                        <p>Widgeten sätter inga kakor innan besökaren skickar sitt första meddelande, och skyddet mot robotar körs i er egen Eneo-installation.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FLÖDEN (KOMMANDE) ============ -->
+        <section class="int-section int-section-tight-b" aria-labelledby="int-flow-title">
+            <div class="container">
+                <div class="int-soon">
+                    <div class="int-soon-text">
+                        <p class="int-soon-label">Kommer i början av 2027</p>
+                        <h2 id="int-flow-title">Flöden: Eneo driver <em>hela processer</em></h2>
+                        <p>Ett flöde är en kedja av steg som ni själva sätter ihop, utan kod, där varje steg gör en avgränsad sak och lämnar över till nästa. Då blir Eneo motorn även i processer som ingen chattar med – helt automatiserat, eller med en paus där en människa läser och godkänner.</p>
+                        <p>Flöden gör det också möjligt att driva tal till text i andra tjänster: en inspelning går in, och ett protokollutkast, en anteckning eller strukturerad data går ut till rätt system.</p>
+                    </div>
+                    <ol class="int-chain" aria-label="Exempel på ett flöde">
+                        <li><strong>Transkribera</strong><span>Inspelning in</span></li>
+                        <li><strong>Sammanfatta</strong><span>Språkmodell</span></li>
+                        <li class="is-pause"><strong>Granska</strong><span>En person godkänner</span></li>
+                        <li><strong>Fyll mall</strong><span>Word-mall</span></li>
+                        <li class="is-final"><strong>Skicka vidare</strong><span>Till ärendesystemet</span></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GRUNDEN ============ -->
+        <section class="int-section" aria-labelledby="int-base-title">
+            <div class="container">
+                <header class="int-section-head">
+                    <p class="int-eyebrow">Innan ni börjar</p>
+                    <h2 id="int-base-title">Grunden för en <em>bra assistent</em></h2>
+                    <p>En assistent blir aldrig bättre än informationen den har tillgång till. Fyra saker gör stor skillnad.</p>
+                </header>
+                <ul class="int-grid-2 int-base">
+                    <li class="int-card int-card-sm">
+                        <h3>Aktuell information</h3>
+                        <p>Låt Eneo hämta kunskapen där den redan underhålls, i SharePoint, OneDrive eller på webbplatsen. Då följer assistenten med när informationen ändras, utan dubbelarbete.</p>
+                    </li>
+                    <li class="int-card int-card-sm">
+                        <h3>Läsbar information</h3>
+                        <p>Dokument och webbsidor med riktig text, tydliga rubriker och tabeller i textform går att söka i och hänvisa till. Inskannade dokument och text i bilder gör det inte.</p>
+                    </li>
+                    <li class="int-card int-card-sm">
+                        <h3>Moderna integrationsgränssnitt</h3>
+                        <p>Interna system behöver ett API och gärna en MCP-server. Ställ krav på det när ni upphandlar eller utvecklar system.</p>
+                    </li>
+                    <li class="int-card int-card-sm">
+                        <h3>Tydliga behörigheter och inloggning</h3>
+                        <p>Ge assistenten precis det som behövs för uppgiften, och låt tjänsten där användaren är inloggad skicka med vem som frågar.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ KOM IGÅNG ============ -->
+        <section id="kom-igang" class="int-section int-section-raised" aria-labelledby="int-start-title">
+            <div class="container">
+                <header class="int-section-head int-center">
+                    <p class="int-eyebrow">Kom igång</p>
+                    <h2 id="int-start-title">Börja med <em>en återkommande fråga</em></h2>
+                </header>
+                <ol class="int-grid-3 int-start">
+                    <li class="int-card">
+                        <span class="int-start-num" aria-hidden="true">1</span>
+                        <h3>Välj en fråga</h3>
+                        <p>Något som ofta kommer in: vilka kurser som har lediga platser, eller när en beställd vara väntas komma.</p>
+                    </li>
+                    <li class="int-card">
+                        <span class="int-start-num" aria-hidden="true">2</span>
+                        <h3>Se hur den besvaras i dag</h3>
+                        <p>Be en kollega visa. Vilka dokument läses, vilket system kontrolleras, och var behöver den som frågar få svaret?</p>
+                    </li>
+                    <li class="int-card">
+                        <span class="int-start-num" aria-hidden="true">3</span>
+                        <h3>Koppla in en sak i taget</h3>
+                        <p>Börja med kunskapskällan och låt medarbetare testa. Nästa steg kan vara att koppla in systemet via MCP, eller att ta ut assistenten i en e-tjänst.</p>
+                    </li>
+                </ol>
+                <div class="int-actions int-center">
+                    <a href="docs.html" class="btn btn-primary"><span>Teknisk dokumentation</span></a>
+                    <a href="mailto:digitalisering@sundsvall.se" class="int-btn-ghost">Kontakta oss <span class="sr-only">via e-post till digitalisering@sundsvall.se</span></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ SAJTENS FOOTER ============ -->
+    <footer class="v2-footer">
+        <div class="container">
+            <div class="footer-intro">
+                <div class="footer-logo">
+                    <svg role="img" aria-label="Eneo logotyp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 172" style="height:22px;width:auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality;fill-rule:evenodd;clip-rule:evenodd;">
+                        <path fill="#1a7ad4" d="M 107.5,-0.5 C 114.833,-0.5 122.167,-0.5 129.5,-0.5C 176.816,9.15707 202.149,38.1571 205.5,86.5C 203.389,125.423 184.389,152.257 148.5,167C 142.419,168.71 136.419,170.21 130.5,171.5C 123.5,171.5 116.5,171.5 109.5,171.5C 93.3852,168.947 78.7185,162.781 65.5,153C 57.3188,144.986 49.3188,136.819 41.5,128.5C 61.6527,107.847 81.9861,87.3471 102.5,67C 111.582,60.8816 121.249,59.8816 131.5,64C 144.46,73.9171 146.96,86.0837 139,100.5C 131.833,107.667 124.667,114.833 117.5,122C 138.893,122.044 151.726,111.544 156,90.5C 156.442,68.8872 146.275,55.0539 125.5,49C 112.803,46.9218 101.803,50.2552 92.5,59C 86.6667,64.8333 80.8333,70.6667 75,76.5C 63.5,65 52,53.5 40.5,42C 50.2305,31.5999 60.5639,21.9333 71.5,13C 82.7423,6.20074 94.7423,1.70074 107.5,-0.5 Z"/>
+                        <path class="logo-text" d="M 649.5,76.5 C 649.5,82.1667 649.5,87.8333 649.5,93.5C 640.846,129.635 617.846,147.135 580.5,146C 552.923,141.09 535.59,125.09 528.5,98C 514.833,97.6667 501.167,97.3333 487.5,97C 480.994,93.8341 478.494,88.6674 480,81.5C 480.979,78.3749 482.813,75.8749 485.5,74C 498.401,72.538 511.401,72.038 524.5,72.5C 521.764,64.5453 516.764,58.3786 509.5,54C 488.763,45.1354 472.596,50.3021 461,69.5C 453.601,90.9824 459.767,107.149 479.5,118C 492.365,122.56 504.198,120.727 515,112.5C 519.225,119.939 523.725,127.272 528.5,134.5C 511.022,146.856 492.022,149.689 471.5,143C 466.51,141.335 462.01,138.835 458,135.5C 457.502,138.817 457.335,142.15 457.5,145.5C 448.833,145.5 440.167,145.5 431.5,145.5C 431.667,123.497 431.5,101.497 431,79.5C 426.715,61.265 415.215,51.265 396.5,49.5C 377.785,51.265 366.285,61.265 362,79.5C 361.5,101.497 361.333,123.497 361.5,145.5C 352.833,145.5 344.167,145.5 335.5,145.5C 335.5,129.5 335.5,113.5 335.5,97.5C 322.163,97.6666 308.829,97.4999 295.5,97C 287.991,92.8092 285.824,86.6426 289,78.5C 290.663,76.0833 292.829,74.25 295.5,73C 307.829,72.5001 320.162,72.3335 332.5,72.5C 327.027,58.2227 316.527,50.556 301,49.5C 282.085,51.1142 270.419,61.1142 266,79.5C 264.719,101.205 274.553,114.705 295.5,120C 303.532,121.06 311.032,119.56 318,115.5C 318.667,124.833 318.667,134.167 318,143.5C 289.265,150.965 266.265,142.631 249,118.5C 233.274,88.8088 237.108,61.9755 260.5,38C 285.142,19.8768 310.476,18.8768 336.5,35C 340.981,38.3143 344.981,42.1476 348.5,46.5C 369.825,23.1077 395.158,17.6077 424.5,30C 432.127,34.3166 438.794,39.8166 444.5,46.5C 465.825,23.1077 491.158,17.6077 520.5,30C 528.127,34.3166 534.794,39.8166 540.5,46.5C 561.825,23.1077 587.158,17.6077 616.5,30C 634.762,40.3615 645.762,55.8615 649.5,76.5 Z M 583.5,49.5 C 610.442,49.9416 623.609,63.6083 623,90.5C 619.82,107.013 609.987,116.846 593.5,120C 572.335,120.831 559.169,110.998 554,90.5C 552.92,68.7752 562.753,55.1085 583.5,49.5 Z"/>
+                        <path fill="#1a7ad4" d="M -0.5,87.5 C -0.5,85.8333 -0.5,84.1667 -0.5,82.5C 10.1734,71.9931 21.0067,61.6598 32,51.5C 43.9725,62.3055 55.4725,73.6388 66.5,85.5C 55.5,97.1667 44.1667,108.5 32.5,119.5C 21.4793,108.812 10.4793,98.1453 -0.5,87.5 Z"/>
+                    </svg>
+                </div>
+                <p>Ett initiativ från Sundsvalls kommun och Ånge kommun för hela offentliga Sverige.</p>
+            </div>
+            <div class="footer-grid">
+                <div class="footer-box">
+                    <p class="footer-heading">Kontakt</p>
+                    <a href="mailto:digitalisering@sundsvall.se">digitalisering@sundsvall.se</a>
+                </div>
+                <div class="footer-box">
+                    <p class="footer-heading">Ladda ned</p>
+                    <a href="https://github.com/eneo-ai/eneo" target="_blank" rel="noopener">Källkod<span class="sr-only"> (öppnas i ny flik)</span></a>
+                    <a href="grafiskprofil/">Grafisk profil</a>
+                </div>
+                <div class="footer-box">
+                    <p class="footer-heading">Tillgänglighet</p>
+                    <a href="tillganglighetsredogorelse.html">Tillgänglighetsredogörelse</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© Sundsvalls kommun och Ånge kommun</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js?v=7"></script>
+</body>
+</html>

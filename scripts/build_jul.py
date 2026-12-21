@@ -30,6 +30,17 @@ ea = lambda s: html.escape(s, quote=True)
 # Varje klapp: nyaste överst. "points" är (rubrik, text); "terms" ger en ordlista i stället.
 # Det finns ingen förplanerad kalender: "day" sätts till den dag i december då klappen läggs till.
 GIFTS = [
+    # Lansering av den långsiktiga sidan integrationer.html (under Använda Eneo i menyn).
+    dict(id="integrera-med-eneo", day=21, kind="Ny sida", scene="integration",
+         title="Integrera med Eneo",
+         lead="Eneo är mer än chatt och assistenter. Med dagens klapp kommer du ett steg närmare att använda Eneo som den underliggande motorn för AI i era egna tjänster och system.",
+         points=[
+             ("Data in", "Kunskapskällor, integrationer och webbskrapning fyller på assistentens kunskap."),
+             ("Aktuella uppgifter", "Med MCP kan assistenten fråga andra system just när frågan ställs."),
+             ("Svar ut", "Via Eneos API och webbwidgeten svarar samma assistent i e-tjänster och på webbplatser."),
+             ("Samma regler överallt", "Modeller, behörigheter och loggning sköts på ett ställe."),
+         ],
+         href="integrationer.html", link="Läs Integrera med Eneo", ext=False),
     # Önskelistan är en tillfällig klapp utan permanent hem: formuläret skickar till formulärtjänsten
     # (repot eneo-formular, formuläret jul-onskningar-2026, stänger 6 januari 2027). Se wish_html().
     dict(id="onska-av-tomten", day=15, kind="Önskelista",
@@ -401,8 +412,8 @@ def shell(title, desc, url, image, image_alt, prefix):
     # Mobilmenyns länk (den som återstår) markeras också som aktuell sida
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul" aria-current="page">', 1)
-    bottom = BOTTOM.replace('<script src="js/main.js?v=4"></script>',
-                            '<script src="js/main.js?v=4"></script>\n    <script src="js/jul-med-eneo.js?v=3"></script>')
+    bottom = BOTTOM.replace('<script src="js/main.js?v=7"></script>',
+                            '<script src="js/main.js?v=7"></script>\n    <script src="js/jul-med-eneo.js?v=3"></script>')
     assert "jul-med-eneo.css" in top and top.count("nav-active") == 1 and "jul-med-eneo.js" in bottom
     assert f'{SITE}{image}' in top and ea(image_alt) in top
     if prefix:
@@ -480,6 +491,26 @@ def santa_portrait():
     return re.search(r'<svg[^>]*>(.*)</svg>', SANTA_CURIOUS, re.S).group(1)
 
 
+def letter(x, y, rot):
+    """Ett litet önskebrev (kuvert med rött sigill), 22×15, för integrationsscenen."""
+    return (f'<g transform="translate({x} {y}) rotate({rot})"><rect width="22" height="15" rx="2" fill="#fff" stroke="#b8c7da" stroke-width="1"/>'
+            '<path d="M1 1.5 11 9 21 1.5" fill="none" stroke="#b8c7da" stroke-width="1.2"/><circle cx="11" cy="9" r="2.6" fill="#c0504d"/></g>')
+
+
+def mini_parcel(x, y, color, ribbon="#e9b44c"):
+    """En liten klapp på väg ut (12×10) med en rosett i samma skala."""
+    return (f'<g transform="translate({x} {y})"><rect width="12" height="10" rx="1.5" fill="{color}"/>'
+            f'<path d="M6 0V10M0 4.5H12" stroke="{ribbon}" stroke-width="2"/>'
+            f'<path d="M6 0c-2.5-4.5-6.5-3.5-6-1s3.5 2 6 1ZM6 0c2.5-4.5 6.5-3.5 6-1s-3.5 2-6 1Z" fill="{ribbon}"/></g>')
+
+def house(x, y, roof="#a8544f"):
+    """Ett litet hus med snö på taket, skorsten och tänt fönster. (x, y) = husets nedre vänstra hörn."""
+    return (f'<g transform="translate({x} {y})"><rect x="18" y="-34" width="5" height="10" fill="#7a5a3c"/>'
+            '<rect x="0" y="-20" width="30" height="20" rx="1.5" fill="#f3dfb8"/>'
+            f'<path d="M-3-19 15-33 33-19Z" fill="{roof}"/><path d="M-3-19 15-33 33-19 31-17 15-29-1-17Z" fill="#fff"/>'
+            '<rect x="6" y="-14" width="7" height="7" rx="1" fill="#f6d58a"/><rect x="18" y="-12" width="7" height="12" rx="1" fill="#7a5a3c"/></g>')
+
+
 def gift_scene(i, scene=None):
     """En liten julscen till ett klappkort: kvällshimmel, snö, ett stort paket och en figur bredvid.
     scene="santa" ställer jultomten med ett önskebrev bredvid paketet (önskelistan)."""
@@ -490,14 +521,31 @@ def gift_scene(i, scene=None):
     decor = (f'<defs><linearGradient id="jul-kort-sky-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky}"/>'
              f'<stop offset="1" stop-color="{sky2}"/></linearGradient></defs>'
              f'<rect width="320" height="180" fill="url(#jul-kort-sky-{i})"/>'
-             '<circle cx="270" cy="40" r="46" fill="#fff" opacity=".28"/><circle cx="270" cy="40" r="26" fill="#fffbe8" opacity=".85"/>'
+             + ('' if scene == "integration" else '<circle cx="270" cy="40" r="46" fill="#fff" opacity=".28"/><circle cx="270" cy="40" r="26" fill="#fffbe8" opacity=".85"/>')
              + star4(40, 36, 7, 1) + star4(196, 30, 4.5, 0.9) + star4(118, 56, 3.5, 0.8)
              + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity="{o}"/>' for x, y, r, o in
                        [(66, 74, 3, .95), (150, 46, 2.4, .9), (232, 92, 3, .95), (304, 112, 2.4, .85), (18, 112, 2.6, .9),
                         (180, 104, 2.2, .85), (96, 30, 2.2, .9), (226, 14, 2.2, .85), (20, 58, 2, .85), (136, 86, 2, .8)]))
     # Paketets plats; i tomtescenen är paketet mindre och åt sidan, så att tomten står i fokus
     parcel_at = "translate(44 28) scale(1.38)"
-    if scene == "santa":
+    overlay = ""
+    if scene == "integration":
+        # Integrationsmönstret som julsaga: önskebrev flyger in (data in) till det stora blå paketet
+        # märkt Eneo (motorn), och små klappar åker ut längs spåren till husen på kullen (data ut).
+        parcel_at = "translate(112 69.6) scale(.8)"
+        trail = 'fill="none" stroke="#0d64b3" stroke-opacity=".45" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 7"'
+        prop = ('<path d="M196 180Q236 52 320 58V180Z" fill="#f4f8fc"/>'
+                + f'<path d="M44 54C92 54 100 104 134 110M38 90C84 90 100 114 134 116M46 126C90 126 104 120 134 122" {trail}/>'
+                + f'<path d="M186 110C218 108 222 70 252 66M186 116C222 116 232 106 262 104M186 122C216 122 226 140 252 142" {trail}/>'
+                + letter(22, 47, -8) + letter(16, 83, 6) + letter(24, 119, -4)
+                + house(256, 74, "#c0504d") + house(266, 112, "#0d64b3") + house(256, 150, "#2f8f72")
+                + mini_parcel(212, 80, "#c0504d") + mini_parcel(222, 102, "#e9b44c", "#c0504d")
+                + mini_parcel(214, 126, "#2f8f72"))
+        # namnlapp på det stora paketet, ritas ovanpå paketet
+        overlay = ('<g transform="translate(184 96) rotate(12)"><path d="M0 0 4-4" stroke="#8a6a45" stroke-width="1"/>'
+                  '<path d="M4-10H30V2H4L0-4Z" fill="#fff" stroke="#b8c7da" stroke-width="1"/>'
+                  '<text class="gift-sign-text" x="17" y="-1" text-anchor="middle" style="font-size:9px;fill:#0b4f8f">Eneo</text></g>')
+    elif scene == "santa":
         # Inzoomat på tomtens ansikte: luvan når nästan upp till kanten och rocken försvinner bakom snödrivan
         parcel_at = "translate(4 78) scale(.8)"
         prop = (tree(306, 92, 0.24)
@@ -521,7 +569,8 @@ def gift_scene(i, scene=None):
             + glow(gid) + decor
             + '<path d="M0 150Q70 122 160 140T320 128V180H0Z" fill="#eaf2fa"/>'
             + prop
-            + f'<g transform="{parcel_at}"><g class="gift-parcel">{parcel_body((i * 2 + 1) % 5)}</g></g>'
+            + f'<g transform="{parcel_at}"><g class="gift-parcel">{parcel_body(0 if scene == "integration" else (i * 2 + 1) % 5)}</g></g>'
+            + overlay
             + '<path d="M0 162Q90 146 190 158T320 152V180H0Z" fill="#fff"/>'
             + '</svg>')
 

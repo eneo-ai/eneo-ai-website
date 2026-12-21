@@ -258,6 +258,25 @@
     color: var(--brand-light);
 }
 
+/* Undermeny "Om Eneo" i mobilmenyn */
+.mobile-nav-group { display: flex; flex-direction: column; gap: 0.25rem; }
+.mobile-nav-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 0.5rem; padding: 0.875rem 1rem; border: 0; border-radius: var(--radius);
+    background: none; cursor: pointer; text-align: left;
+    font-family: var(--font-body); font-weight: var(--font-weight-medium); font-size: 1.125rem;
+    color: var(--text-muted); transition: all var(--transition-smooth);
+}
+.mobile-nav-toggle:hover,
+.mobile-nav-toggle:focus-visible,
+.mobile-nav-toggle[aria-expanded="true"] { color: var(--text); background: var(--brand-dim); }
+.mobile-nav-toggle svg { transition: transform 0.2s; flex-shrink: 0; }
+.mobile-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mobile-nav-sub { display: flex; flex-direction: column; gap: 0.25rem; margin-left: 1.25rem; border-left: 2px solid var(--border-hover); }
+.mobile-nav-sub[hidden] { display: none; }
+.mobile-nav-sub a { font-size: 1rem; }
+.mobile-nav a[aria-current="page"] { color: var(--brand-light); }
+
 /* ============================================
    Footer
    ============================================ */
@@ -495,6 +514,67 @@
 .nav-cta:hover,
 .nav-active:hover { background: rgba(5,85,148,0.22); border-color: rgba(5,85,148,0.45); }
 
+/* Undermeny "Om Eneo" (disclosure-mönster: knapp + lista, styrs av js/main.js) */
+/* Statisk: undermenyn positioneras mot hela sidhuvudet (.v2-nav), inte mot knappen */
+.nav-dropdown { position: static; }
+.nav-dropdown-btn {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 0.84rem; font-weight: 500; color: var(--text-muted);
+    transition: color 0.2s;
+}
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn[aria-expanded="true"] { color: var(--text); }
+.nav-dropdown-btn:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; border-radius: 4px; }
+.nav-dropdown-btn svg { transition: transform 0.2s; flex-shrink: 0; }
+.nav-dropdown-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-dropdown-btn.nav-active { min-height: 0; padding: 0.42rem 0.95rem; font-size: 0.8rem; font-weight: 600; }
+/* Behåll ljus bakgrund vid hover/öppen så att texten håller 4.5:1 */
+.nav-dropdown-btn.nav-active:hover,
+.nav-dropdown-btn.nav-active[aria-expanded="true"] { background: var(--brand-dim); border-color: rgba(5,85,148,0.45); }
+/* Undermenyn är en vågrät rad under menyraden, över hela sidhuvudets bredd.
+   Den har en egen bakgrundston, är lägre än menyraden och har en pil upp mot
+   knappen. js/main.js sätter --nav-sub-start (där länkarna börjar, under
+   knappens text) och --nav-sub-arrow (knappens mitt). */
+.nav-submenu {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 110;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem;
+    margin: 0; list-style: none;
+    padding: 0 2rem 0 calc(var(--nav-sub-start, 2rem) - 0.75rem);
+    background: var(--nav-sub-bg);
+    border-top: 1px solid var(--border-hover);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+}
+/* Pil upp mot knappen */
+.nav-submenu::before {
+    content: '';
+    position: absolute; top: -7px; left: calc(var(--nav-sub-arrow, 3rem) - 6px);
+    width: 12px; height: 12px;
+    background: var(--nav-sub-bg);
+    border-top: 1px solid var(--border-hover);
+    border-left: 1px solid var(--border-hover);
+    transform: rotate(45deg);
+}
+.nav-submenu[hidden] { display: none; }
+.nav-links .nav-submenu a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0 0.75rem; border-radius: var(--radius);
+    font-size: 0.76rem; color: var(--text-muted); white-space: nowrap;
+}
+.nav-links .nav-submenu a:hover,
+.nav-links .nav-submenu a:focus-visible { color: var(--text); background: var(--brand-dim); }
+.nav-links .nav-submenu a:focus-visible { outline: 2px solid var(--brand-light); outline-offset: -2px; }
+.nav-links .nav-submenu a[aria-current="page"] {
+    color: var(--brand-light); font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--brand-light);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .nav-submenu:not([hidden]) { animation: navSubIn 0.18s ease-out; }
+}
+@keyframes navSubIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
 /* Säsongslänk: "Jul med Eneo" i rött med ett paket. Tas bort ur menyn efter jul.
    Länken ligger alltid i en ljusröd ruta, som en liten julklapp i menyn. På
    kampanjens egna sidor (aktiv länk) får rutan dessutom en röd ram. */
@@ -509,7 +589,7 @@
     transition: background 0.25s, border-color 0.25s;
 }
 .mobile-nav a.nav-jul { display: flex; }
-/* Elva länkar: något tätare så att menyn inte trycker mot logotypen */
+/* Med säsongslänken: något tätare så att menyn inte trycker mot logotypen */
 .nav-links:has(.nav-jul) { gap: 1.2rem; }
 .nav-jul svg { flex-shrink: 0; }
 .nav-links a.nav-jul:hover,
@@ -526,8 +606,9 @@
 }
 
 /* Hamburgermenyn tar över innan menyraden behöver brytas på två rader
-   (elva länkar, med säsongslänken, ryms på en rad först från ca 1200px) */
-@media (max-width: 1219px) {
+   (åtta poster med "Om Eneo" som undermeny och säsongslänken ryms på en rad
+   från ca 1000px; brytpunkten matchar resize-gränsen i js/main.js) */
+@media (max-width: 1079px) {
     .nav-links { display: none; }
     .mobile-menu-btn { display: flex; }
 }

@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Så kan ni koppla Eneo till era system - Jul med Eneo - Eneo.ai</title>
-    <meta name="description" content="Se hur ni kan använda SharePoint, MCP och Eneos API för att svara på frågor om lokalbokning. Läs också om planerade nyheter i Eneo 2.4.">
+    <title>Integrera med Eneo - Jul med Eneo - Eneo.ai</title>
+    <meta name="description" content="Eneo är mer än chatt och assistenter. Med dagens klapp kommer du ett steg närmare att använda Eneo som den underliggande motorn för AI i era egna tjänster och system.">
     <link rel="icon" type="image/x-icon" href="../public/favicon.ico">
-    <meta property="og:title" content="Så kan ni koppla Eneo till era system - Jul med Eneo - Eneo.ai" />
-    <meta property="og:description" content="Se hur ni kan använda SharePoint, MCP och Eneos API för att svara på frågor om lokalbokning. Läs också om planerade nyheter i Eneo 2.4." />
-    <meta property="og:image" content="https://eneo.ai/public/images/jul/jul-med-eneo-v2.png" />
+    <meta property="og:title" content="Integrera med Eneo - Jul med Eneo - Eneo.ai" />
+    <meta property="og:description" content="Eneo är mer än chatt och assistenter. Med dagens klapp kommer du ett steg närmare att använda Eneo som den underliggande motorn för AI i era egna tjänster och system." />
+    <meta property="og:image" content="https://eneo.ai/public/images/jul/integrera-med-eneo-v2.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jul med Eneo" />
-    <meta property="og:url" content="https://eneo.ai/jul/integrationer.html" />
+    <meta property="og:image:alt" content="Tidig julklapp från Eneo: Integrera med Eneo" />
+    <meta property="og:url" content="https://eneo.ai/jul/integrera-med-eneo.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eneo.ai" />
     <meta property="og:locale" content="sv_SE" />
@@ -27,48 +27,11 @@
     <link rel="stylesheet" href="../css/fonts.css?v=1">
 
     <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/v2-variables.css?v=4">
+    <link rel="stylesheet" href="../css/v2-variables.css?v=5">
     <link rel="stylesheet" href="../css/v2-base.css?v=3">
     <link rel="stylesheet" href="../css/v2-components.css?v=2">
-    <link rel="stylesheet" href="../css/v2-layout.css?v=6">
-    <link rel="stylesheet" href="../css/pages/jul-med-eneo.css?v=12">
-    <style>
-        /* Låt vintermotivet följa sidhuvudet även på långa artikelsidor. */
-        @media screen {
-            .jul-sky::before { height: 10rem; }
-            .gift-page { isolation: isolate; background: var(--jul-snow); }
-            .gift-page::after {
-                content: '';
-                position: absolute;
-                inset: 0 0 auto;
-                height: 40rem;
-                z-index: -1;
-                background: var(--jul-stars), var(--jul-sky);
-                pointer-events: none;
-            }
-            .jul-stage { position: relative; top: auto; }
-        }
-        @media screen and (max-width: 1239px) {
-            .gift-page::after { height: 24rem; mask-image: linear-gradient(#000 65%, transparent); }
-        }
-        .hall-story { color: var(--text); font-size: 1.075rem; line-height: 1.75; overflow-wrap: anywhere; }
-        .hall-story p { color: inherit; margin: 0 0 1.1em; }
-        .hall-story h2, .hall-story h3 { font-family: var(--font-display); margin: 1.6em 0 .55em; line-height: 1.16; text-wrap: balance; }
-        .hall-story h2 { font-size: clamp(1.7rem, 4vw, 2.15rem); }
-        .hall-story h3 { font-size: 1.45rem; }
-        .hall-story blockquote { margin: 1.6em 0; border-left: 4px solid #e9b44c; padding-left: 1em; font: 1.4rem/1.45 var(--font-display); }
-        .hall-test { margin: 2rem 0; padding: clamp(1rem, 4vw, 2rem); background: #edf5fb; color: #102d46; border-radius: 1rem; }
-        .hall-test h2 { margin-top: 0; color: inherit; }
-        .hall-test dl { margin-bottom: 1.4rem; }
-        .hall-test dt { font-weight: 700; font-size: .9rem; }
-        .hall-test dd { margin: 0 0 .7rem; }
-        .hall-test details { background: white; border: 1px solid #b1c8da; border-radius: .65rem; margin-top: .65rem; }
-        .hall-test summary { padding: .9rem 1rem; cursor: pointer; font-weight: 600; line-height: 1.5; }
-        .hall-test summary::marker { color: #a61b1b; }
-        .hall-test summary:focus-visible { outline: 3px solid #154c77; outline-offset: 2px; }
-        .hall-test details[open] summary, .hall-test summary:hover { color: #853027; }
-        .hall-test details p { padding: 0 1rem 1rem; margin: 0; }
-    </style>
+    <link rel="stylesheet" href="../css/v2-layout.css?v=10">
+    <link rel="stylesheet" href="../css/pages/jul-med-eneo.css?v=15">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
@@ -83,16 +46,27 @@
                 </svg>
             </a>
             <ul class="nav-links">
-                <li><a href="../om-eneo.html">Om</a></li>
-                <li><a href="../anvandningsfall.html">Användningsfall</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn" data-nav-toggle="dropdown" aria-expanded="false" aria-controls="nav-om-menu">Om Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <ul id="nav-om-menu" class="nav-submenu" hidden>
+                        <li><a href="../om-eneo.html">Om Eneo</a></li>
+                        <li><a href="../tidslinje.html">Historik</a></li>
+                        <li><a href="../samarbetsforum.html">Samarbete</a></li>
+                        <li><a href="../vanliga-fragor.html">FAQ</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn" data-nav-toggle="dropdown" aria-expanded="false" aria-controls="nav-anv-menu">Använda Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <ul id="nav-anv-menu" class="nav-submenu" hidden>
+                        <li><a href="../anvandningsfall.html">Användningsfall</a></li>
+                        <li><a href="../integrationer.html">Integrera med Eneo</a></li>
+                    </ul>
+                </li>
                 <li><a href="../utbildningar.html">Utbildningar</a></li>
-                <li><a href="../tidslinje.html">Historik</a></li>
-                <li><a href="../samarbetsforum.html">Samarbete</a></li>
                 <li><a href="../docs.html">Docs</a></li>
                 <li><a href="../versioner.html">Versioner</a></li>
                 <li><a href="../roadmap.html">Roadmap</a></li>
                 <li><a href="../nyheter.html">Nyheter</a></li>
-                <li><a href="../vanliga-fragor.html">FAQ</a></li>
                 <li><a href="../jul-med-eneo.html" class="nav-jul nav-active" aria-current="page"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a></li>
             </ul>
             <div class="nav-actions">
@@ -107,23 +81,34 @@
             </div>
         </div>
         <div id="mobile-nav" class="mobile-nav">
-            <a href="../om-eneo.html">Om</a>
-            <a href="../anvandningsfall.html">Användningsfall</a>
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-toggle" data-nav-toggle="mobile" aria-expanded="false" aria-controls="mobile-om-menu">Om Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div id="mobile-om-menu" class="mobile-nav-sub" hidden>
+                    <a href="../om-eneo.html">Om Eneo</a>
+                    <a href="../tidslinje.html">Historik</a>
+                    <a href="../samarbetsforum.html">Samarbete</a>
+                    <a href="../vanliga-fragor.html">FAQ</a>
+                </div>
+            </div>
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-toggle" data-nav-toggle="mobile" aria-expanded="false" aria-controls="mobile-anv-menu">Använda Eneo <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div id="mobile-anv-menu" class="mobile-nav-sub" hidden>
+                    <a href="../anvandningsfall.html">Användningsfall</a>
+                    <a href="../integrationer.html">Integrera med Eneo</a>
+                </div>
+            </div>
             <a href="../utbildningar.html">Utbildningar</a>
-            <a href="../tidslinje.html">Historik</a>
-            <a href="../samarbetsforum.html">Samarbete</a>
             <a href="../docs.html">Docs</a>
             <a href="../versioner.html">Versioner</a>
             <a href="../roadmap.html">Roadmap</a>
             <a href="../nyheter.html">Nyheter</a>
-            <a href="../vanliga-fragor.html">FAQ</a>
             <a href="../jul-med-eneo.html" class="nav-jul" aria-current="page"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Jul med Eneo</a>
         </div>
     </nav>
 
     <!-- Main Content -->
     <main id="main-content" class="jul jul-sky">
-        <section class="gift-page">
+        <section class="gift-page" data-publiceras="2026-12-21">
             <div class="gift-layout">
 
                 <div class="gift-main">
@@ -132,87 +117,39 @@
                     <button type="button" class="jul-snow-toggle" data-snow-toggle hidden>Pausa snöfallet</button>
                 </div>
 
+                <!-- Klappen. Testa andra datum: lägg till ?datum=2026-12-10 i adressen. -->
                 <article class="gift-card" id="gift-card">
                     <svg class="gift-snowcap" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 14Q2 2 16 3H304Q318 2 318 14Q316 24 304 20Q294 32 278 21Q260 13 242 23Q224 33 204 21Q186 12 166 21Q148 31 126 21Q108 12 90 23Q70 33 52 21Q36 12 20 21Q6 28 2 14Z" fill="#f7f9fc" stroke="#cdd8e6" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
                     <div class="gift-body">
-                        <p class="gift-kicker">Jul med Eneo</p>
-                        <p class="gift-kind">Integrationer · cirka 6 minuters läsning</p>
-                        <h1>Så kan ni koppla Eneo till era system</h1>
-                        <p class="gift-lead">En idrottshall kan vara öppen hela dagen och ändå vara fullbokad. För att ge den som vill boka ett användbart svar behöver en AI-assistent veta både vilka regler som gäller och vilka tider som finns kvar.</p>
-
-                        <div class="hall-story">
-                            <blockquote>Kan jag som privatperson hyra Björkhallen på annandagen mellan klockan 11 och 12?</blockquote>
-                            <p>Den som ansvarar för uthyrningen skulle förmodligen börja med att kontrollera om privatpersoner får hyra hallen under julhelgen. Därefter skulle medarbetaren öppna bokningssystemet och se om den önskade tiden är ledig.</p>
-                            <p>De två stegen ger en bra utgångspunkt för att förstå hur integrationer i Eneo fungerar. Uthyrningsreglerna kan assistenten läsa i ett dokument. För att se vilka tider som är lediga behöver den kunna fråga bokningssystemet när frågan ställs.</p>
-                            <p>I den här luckan använder vi den fiktiva Björkhallen för att visa hur ni kan kombinera olika integrationer i Eneo 2.3. Vi tittar också närmare på två planerade nyheter i 2.4 som gör det enklare att följa upp kunskapskällor och erbjuda hjälp på er webbplats.</p>
-
-                            <h2>SharePoint och OneDrive – från dokument till kunskap</h2>
-                            <p>I vårt exempel har de som sköter uthyrningen samlat uthyrningsregler, öppettider och information om utrustning i SharePoint. Inför varje skollov uppdaterar en medarbetare schemat för de hallar som har avvikande öppettider.</p>
-                            <p>Med den befintliga kopplingen till <strong>SharePoint och OneDrive</strong> kan ni välja vilka mappar som ska synkroniseras med Eneo. Ni kan sedan använda innehållet som kunskapskälla för er assistent.</p>
-                            <p>Medarbetaren fortsätter att uppdatera schemat i SharePoint. När Eneo har hämtat och bearbetat ändringen kan assistenten söka i det nya innehållet. På så sätt slipper ni hålla en separat kopia av schemat uppdaterad i Eneo.</p>
-                            <p>Ett bra sätt att kontrollera att kopplingen fungerar är att ställa en fråga där lovschemat och det ordinarie schemat ger olika svar. Om hallen normalt stänger klockan 22 men stänger redan klockan 16 under jullovet, vilken tid anger assistenten? Öppna gärna källan som den hänvisar till och kontrollera att det är årets lovschema.</p>
-
-                            <h3>Planerat för 2.4 · Bättre överblick över SharePoint-källor</h3>
-                            <p>Om assistenten anger den ordinarie stängningstiden är en första fråga om lovschemat över huvud taget går att söka i. Filen kan ligga i rätt mapp men ändå ha hoppats över, till exempel om den består av en inskannad bild utan läsbar text.</p>
-                            <p>I Eneo 2.4 planerar vi att göra det lättare att följa varje SharePoint-källa. Den som ansvarar för materialet kan se hur långt synkroniseringen har kommit och vilka dokument som är sökbara. Fliken <strong>Problem</strong> visar varför enskilda filer har hoppats över. Under <strong>Aktivitet</strong> går det att följa tidigare synkroniseringar.</p>
-                            <p>I vårt exempel kan medarbetaren ersätta den inskannade filen med ett dokument som innehåller sökbar text och sedan kontrollera att det nya schemat finns tillgängligt i Eneo.</p>
-
-                            <h2>MCP – hämta aktuella uppgifter från andra system</h2>
-                            <p>Hur länge kan man lita på en lista över lediga tider? En förening kan göra en bokning bara några sekunder efter att listan har hämtats. Därför är det värdefullt att kunna kontrollera tillgängligheten direkt i bokningssystemet när frågan ställs.</p>
-                            <p>Eneo har stöd för <strong>Model Context Protocol (MCP)</strong>. Det är en standard som gör det möjligt för en AI-assistent att använda verktyg som andra system tillhandahåller. Ett sådant verktyg skulle kunna ta emot hallens namn, datum och tidsintervall och returnera lediga tider.</p>
-                            <p>Vilka verktyg som finns tillgängliga beror på vilket system ni använder. Om leverantören redan erbjuder en MCP-server kan en administratör ansluta den till Eneo och granska verktygen. I annat fall kan ni eller leverantören behöva utveckla en koppling till bokningssystemets programmeringsgränssnitt, även kallat API.</p>
-                            <p>Här behöver ni ta ställning till <strong>vad assistenten ska få göra</strong>. För att besvara frågan om Björkhallen räcker det att kunna läsa lediga tider. Verktyget behöver varken lämna ut uppgifter om andra besökare eller ge assistenten möjlighet att genomföra bokningar.</p>
-
-                            <section class="hall-test" aria-labelledby="hall-question">
-                                <h2 id="hall-question">Vilket svar har assistenten stöd för?</h2>
-                                <p>En besökare vill hyra hallen klockan 11–12 på annandagen. Assistenten har tillgång till följande uppgifter.</p>
-                                <dl>
-                                    <dt>Öppettider enligt lovschemat</dt><dd>10–16</dd>
-                                    <dt>Lediga tider enligt bokningssystemet</dt><dd>10–11 och 13–14</dd>
-                                    <dt>Verktygets behörighet</dt><dd>Visa lediga tider</dd>
-                                </dl>
-                                <p>Välj ett svar för att läsa bedömningen.</p>
-                                <details>
-                                    <summary>”Ja, hallen är öppen klockan 11.”</summary>
-                                    <p>Öppettiden stämmer, men svaret kan uppfattas som att tiden går att boka. Den första lediga timmen slutar klockan 11.</p>
-                                </details>
-                                <details>
-                                    <summary>”Tiden 11–12 är upptagen. Jag har bokat 13–14 åt dig.”</summary>
-                                    <p>Assistenten kan se att tiden 13–14 är ledig. Den saknar behörighet att boka, och besökaren har heller inte bett om en annan tid.</p>
-                                </details>
-                                <details>
-                                    <summary>”Tiden 11–12 är upptagen. Just nu är 10–11 och 13–14 lediga. Du kan boka en av tiderna i e-tjänsten.”</summary>
-                                    <p>Det här svaret ger besked om den efterfrågade tiden, visar vilka alternativ som finns just nu och förklarar hur besökaren går vidare.</p>
-                                </details>
-                            </section>
-
-                            <h2>Eneos API – integrera AI i era egna tjänster</h2>
-                            <p>En integration kan också gå åt andra hållet. Hittills har Eneo hämtat uppgifter från bokningssystemet. Med <strong>Eneos API</strong> kan bokningstjänsten i sin tur ställa en fråga till en assistent och visa svaret direkt i bokningsformuläret.</p>
-                            <p>Anta att besökaren väljer tiden 13–14 och ska ta ställning till om ett materialrum behöver bokas. För att kunna göra det behöver personen veta vilken utrustning som redan ingår i hyran för Björkhallen.</p>
-                            <p>Ni skulle kunna lägga till knappen ”Vad ingår i hyran?” bredvid valet av materialrum. När besökaren trycker på knappen skickar e-tjänsten hallens namn och frågan till en assistent som har tillgång till hallens utrustningslista.</p>
-                            <p>Eftersom e-tjänsten redan vet vilken hall bokningen gäller slipper besökaren ange det igen. Ni kan också begränsa vilka uppgifter som skickas till Eneo. För just den här frågan räcker det med hallens namn och frågan om utrustning.</p>
-
-                            <h2>Planerat för 2.4 · Webbwidget – en AI-assistent på er webbplats</h2>
-                            <p>Den som fortfarande jämför olika hallar har kanske inte öppnat e-tjänsten än. Då kan det vara mer användbart att få ställa frågor direkt på sidan där hallarna presenteras.</p>
-                            <p>Inför Eneo 2.4 arbetar vi med en <strong>webbwidget</strong> som låter besökare chatta med en publicerad assistent utan att ha ett Eneo-konto. En redaktör kan förhandsgranska och testa chatten i Eneo innan webbteamet lägger in den på webbplatsen med en kort kodsnutt.</p>
-                            <p>Ni kan ange vilka webbplatser som får visa chatten och sätta en daglig gräns för användningen. Inför publiceringen behöver redaktören också granska vilka kunskapskällor och verktyg den valda assistenten har tillgång till.</p>
-                            <p>För Björkhallen skulle ni kunna skapa en särskild assistent för besökare. Den får tillgång till offentliga uthyrningsregler, lovschemat och verktyget som visar lediga tider. Interna rutiner för exempelvis nyckelhantering kan ligga kvar i en separat assistent för medarbetarna.</p>
-
-                            <h2>Var kan ni börja?</h2>
-                            <p>Välj en återkommande fråga i er verksamhet. Det kan handla om vilka kurser som har lediga platser eller när en beställd vara väntas komma. Be en kollega visa hur frågan besvaras i dag. Lägg märke till vilka dokument kollegan läser, vilka uppgifter som behöver kontrolleras i ett annat system och var den som frågar behöver få sitt svar.</p>
-                            <p>För den som ansvarar för Björkhallen kan ett första steg vara att koppla uthyrningsreglerna till en assistent och låta medarbetarna testa den inför jullovet. Om många frågor också gäller lediga tider finns det ett konkret underlag för nästa samtal med leverantören av bokningssystemet.</p>
-                            <p>Bestäm också hur assistenten ska svara när en uppgift saknas. Om assistenten tillfälligt tappar kontakten med bokningssystemet kan den fortfarande ge besked om öppettiderna.</p>
-                            <blockquote>Björkhallen är öppen för privatpersoner klockan 10–16 på annandagen. Just nu kan jag inte kontrollera om tiden 11–12 är ledig. I e-tjänsten kan du se lediga tider och boka hallen.</blockquote>
+                        <p class="gift-kicker">Tidig julklapp · 21 december</p>
+                        <p class="gift-kind">Ny sida</p>
+                        <h1>Integrera med Eneo</h1>
+                        <p class="gift-lead">Eneo är mer än chatt och assistenter. Med dagens klapp kommer du ett steg närmare att använda Eneo som den underliggande motorn för AI i era egna tjänster och system.</p>
+                        <ul class="gift-points">
+                            <li><strong>Data in</strong><span>Kunskapskällor, integrationer och webbskrapning fyller på assistentens kunskap.</span></li>
+                            <li><strong>Aktuella uppgifter</strong><span>Med MCP kan assistenten fråga andra system just när frågan ställs.</span></li>
+                            <li><strong>Svar ut</strong><span>Via Eneos API och webbwidgeten svarar samma assistent i e-tjänster och på webbplatser.</span></li>
+                            <li><strong>Samma regler överallt</strong><span>Modeller, behörigheter och loggning sköts på ett ställe.</span></li>
+                        </ul>
+                        <div class="gift-actions">
+                            <a class="gift-btn" href="../integrationer.html">Läs Integrera med Eneo</a>
                         </div>
                         <div class="gift-share">
                             <span class="gift-share-label">Dela klappen</span>
-                            <a class="gift-share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feneo.ai%2Fjul%2Fintegrationer.html" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (öppnas i ny flik)</span></a>
-                            <button type="button" class="gift-share-link" id="gift-copy" data-url="https://eneo.ai/jul/integrationer.html" hidden>Kopiera länk</button>
+                            <a class="gift-share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feneo.ai%2Fjul%2Fintegrera-med-eneo.html" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (öppnas i ny flik)</span></a>
+                            <button type="button" class="gift-share-link" id="gift-copy" data-url="https://eneo.ai/jul/integrera-med-eneo.html" hidden>Kopiera länk</button>
                             <span class="sr-only" id="gift-copy-live" aria-live="polite"></span>
                         </div>
                     </div>
                 </article>
 
+
+                <!-- Visas i stället för klappen om någon hittar hit före utdelningsdagen -->
+                <div class="gift-locked" id="gift-locked" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>
+                    <h1>Den här klappen är inte utdelad än</h1>
+                    <p>Den delas ut 21 december. Titta in igen då!</p>
+                </div>
 
                 <a class="gift-more-card" href="../jul-med-eneo.html">
                     <svg class="gift-more-art" viewBox="0 0 210 96" aria-hidden="true" focusable="false"><ellipse cx="105" cy="88" rx="100" ry="8" fill="#c9d6e6" opacity=".45"/><g transform="translate(-14 14) scale(.84)"><rect x="18" y="48" width="84" height="40" rx="4" fill="#c0504d"/><path d="M60 48V88M18 67H102" stroke="#f4f7fb" stroke-width="7"/><path d="M60 48c-7-13-19-10-17-3s10 6 17 3ZM60 48c7-13 19-10 17-3s-10 6-17 3Z" fill="#f4f7fb"/><circle cx="60" cy="48" r="4" fill="#f4f7fb"/></g><g transform="translate(50 0)"><rect x="30" y="38" width="60" height="50" rx="4" fill="#0d64b3"/><rect x="26" y="30" width="68" height="14" rx="4" fill="#2a86d8"/><path d="M60 30V88" stroke="#e9b44c" stroke-width="8"/><path d="M60 30c-7-13-19-10-17-3s10 6 17 3ZM60 30c7-13 19-10 17-3s-10 6-17 3Z" fill="#e9b44c"/><circle cx="60" cy="30" r="4" fill="#e9b44c"/></g><g transform="translate(124 14) scale(.84)"><rect x="36" y="24" width="48" height="64" rx="4" fill="#e9b44c"/><path d="M60 24V88M36 52H84" stroke="#c0504d" stroke-width="7"/><path d="M60 24c-7-13-19-10-17-3s10 6 17 3ZM60 24c7-13 19-10 17-3s-10 6-17 3Z" fill="#c0504d"/><circle cx="60" cy="24" r="4" fill="#c0504d"/></g></svg>
@@ -278,7 +215,7 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="../js/main.js?v=4"></script>
+    <script src="../js/main.js?v=7"></script>
     <script src="../js/jul-med-eneo.js?v=3"></script>
 </body>
 </html>
