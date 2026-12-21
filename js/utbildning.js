@@ -13,6 +13,8 @@
     const DATA = JSON.parse(dataEl.textContent);
     const W = DATA.width, H = DATA.height, S = DATA.steps, CH = DATA.chapters, N = S.length;
     const base = app.dataset.imgBase || '';
+    // Bildernas proportioner styr skärmbildsytan (css/utbildning.css)
+    app.style.setProperty('--ut-ratio', W / H);
     const $ = id => document.getElementById(id);
     let i = -1, zoom = false, active = -1;
     const seen = S.map(() => new Set()), doneStep = S.map(() => false);
@@ -52,6 +54,7 @@
     }
 
     function go(n, moveFocus) {
+        if (typeof videoMode !== 'undefined' && videoMode) { videoMode = false; pvid.pause(); stage.classList.remove('is-video'); player.hidden = true; }
         i = Math.max(-1, Math.min(N, n)); active = -1;
         $('ut-intro').hidden = i !== -1;
         // Kapitelraden och mätaren visas först när utbildningen har startat
@@ -65,6 +68,7 @@
             const idx = S.map((s, k) => s.ch === c ? k : -1).filter(k => k >= 0);
             b.classList.toggle('done', idx.every(k => doneStep[k]));
         });
+        updateUrl();
         const nDone = doneStep.filter(Boolean).length;
         $('ut-meter-bar').style.width = (nDone / N * 100) + '%';
         $('ut-meter-text').textContent = i < 0 ? 'Inte påbörjad' : i < N ? 'Steg ' + (i + 1) + ' av ' + N : nDone + ' av ' + N + ' steg klara';
@@ -125,12 +129,105 @@
             paintSpots();
         }
         $('ut-next').textContent = i === N - 1 ? 'Avsluta' : 'Nästa';
+        if ($('ut-video-step-text')) $('ut-video-step-text').textContent = 'Se det här i videon (' + fmt(s.v || 0) + ')';
         placeCallout();
+    }
+
+    // Delbar länk: adressen visar alltid var man står, t.ex. #steg-6 eller #steg-6-yta-2 (vald yta), #klar
+    function hashFor() {
+        if (i < 0) return '';
+        if (i >= N) return '#klar';
+        return '#steg-' + (i + 1) + (active >= 0 ? '-yta-' + (active + 1) : '');
+    }
+    function updateUrl() {
+        const h = hashFor();
+        if (location.hash === h || (!h && !location.hash)) return;
+        history.replaceState(null, '', h || location.pathname + location.search);
+    }
+    function readUrl() {
+        const h = location.hash;
+        if (h === '#klar') return { step: N, spot: -1 };
+        const m = /^#steg-(\d+)(?:-yta-(\d+))?$/.exec(h);
+        if (!m) return null;
+        const step = Math.min(Math.max(parseInt(m[1], 10) - 1, 0), N - 1);
+        const spot = m[2] && S[step].spots ? Math.min(parseInt(m[2], 10) - 1, S[step].spots.length - 1) : -1;
+        return { step, spot };
+    }
+    function openFromUrl(moveFocus) {
+        const t = readUrl();
+        if (!t) return false;
+        go(t.step, moveFocus);
+        if (t.spot >= 0) pick(t.spot);
+        return true;
+    }
+    window.addEventListener('hashchange', () => { if (hashFor() !== location.hash) openFromUrl(true); });
+
+    // Knappen Kopiera länk
+    const copyBtn = $('ut-copy');
+    if (copyBtn) copyBtn.onclick = async () => {
+        const url = location.href;
+        let ok = false;
+        try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
+            const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
+            try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+            ta.remove();
+        }
+        const st = $('ut-copy-status');
+        st.textContent = ok ? 'Länken till ' + (i < N ? 'steg ' + (i + 1) : 'slutet') + ' är kopierad' : 'Kunde inte kopiera. Kopiera adressen i webbläsaren.';
+        clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => { st.textContent = ''; }, 4000);
+    };
+
+    // Videoläge: videon tar över skärmbildens yta. Knappen ovanpå leder tillbaka till
+    // det steg som videon har kommit till, så att man kan växla mellan video och utbildning.
+    const stage = $('ut-stage'), player = $('ut-player'), pvid = $('ut-player-video');
+    const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+    let videoMode = false;
+    const stepAt = t => { let k = 0; S.forEach((st, n) => { if ((st.v || 0) <= t + 0.5) k = n; }); return k; };
+    function updateBack() {
+        const k = stepAt(pvid.currentTime || 0);
+        $('ut-player-back-text').innerHTML = 'Tillbaka<span class="ut-long"> till utbildningen</span>, steg ' + (k + 1);
+    }
+    function openVideo(t) {
+        if (!player) return;
+        if (i < 0 || i >= N) go(stepAt(t), false);
+        videoMode = true;
+        stage.classList.add('is-video');
+        player.hidden = false;
+        alignPlayer();
+        $('ut-zoom').hidden = true;
+        const start = () => { try { pvid.currentTime = t; } catch (e) { /* metadata saknas än */ } updateBack(); pvid.play().catch(() => {}); };
+        if (pvid.readyState >= 1) start();
+        else { pvid.preload = 'metadata'; pvid.addEventListener('loadedmetadata', start, { once: true }); pvid.load(); }
+        updateBack();
+        $('ut-player-back').focus({ preventScroll: true });
+    }
+    // Spelaren läggs exakt över skärmbilden (på smala skärmar ligger bubblan under bilden)
+    function alignPlayer() { player.style.top = $('ut-view').offsetTop + 'px'; }
+    window.addEventListener('resize', () => { if (videoMode) alignPlayer(); });
+    function closeVideo(toStep) {
+        if (!videoMode) return;
+        videoMode = false;
+        pvid.pause();
+        stage.classList.remove('is-video');
+        player.hidden = true;
+        if (toStep) { go(stepAt(pvid.currentTime || 0), true); }
+    }
+    if (player) {
+        pvid.addEventListener('timeupdate', updateBack);
+        pvid.addEventListener('seeked', updateBack);
+        $('ut-player-back').onclick = () => closeVideo(true);
+        $('ut-video-step').onclick = () => openVideo(S[i].v || 0);
+        document.querySelectorAll('[data-ut-video]').forEach(b => {
+            b.onclick = () => { go(0, false); openVideo(parseFloat(b.dataset.utVideo) || 0); };
+        });
+        // Esc lämnar videoläget (utom i helskärm, där webbläsaren hanterar Esc)
+        document.addEventListener('keydown', e => { if (videoMode && e.key === 'Escape' && !document.fullscreenElement) closeVideo(true); });
     }
 
     function setHint(text, cls) { const h = $('ut-hint'); h.className = 'ut-hint' + (cls ? ' ' + cls : ''); h.textContent = text; }
     function pick(k) {
-        active = k; seen[i].add(k);
+        active = k; seen[i].add(k); updateUrl();
         if (seen[i].size === S[i].spots.length) doneStep[i] = true;
         const sp = S[i].spots[k];
         // Bubblan flyttar till ytan och visar vad den visar
@@ -184,6 +281,8 @@
         if (ax - gap - cw >= minL) cand.push({ side: 'left', left: ax - gap - cw, top: vTop });
         cand.push({ side: 'below', left: hLeft, top: ay + ah + gap });
         if (ay - gap - chh >= minT) cand.push({ side: 'above', left: hLeft, top: ay - gap - chh });
+        // Reserv: under hela bilden, där bubblan aldrig täcker en yta
+        cand.push({ side: 'below', left: hLeft, top: Math.max(sr.height, ay + ah) + gap });
         const overlap = o => others.reduce((sum, r) => {
             const w = Math.min(o.left + cw, r.r) - Math.max(o.left, r.l), h = Math.min(o.top + chh, r.b) - Math.max(o.top, r.t);
             return sum + (w > 0 && h > 0 ? w * h : 0);
@@ -227,10 +326,10 @@
     $('ut-review').onclick = () => go(0, true);
     // Piltangenterna bläddrar mellan stegen, utom när fokus ligger i en lista eller kapitelraden
     document.addEventListener('keydown', e => {
-        if (i < 0 || i >= N || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('.ut-chips, .ut-rail')) return;
+        if (i < 0 || i >= N || videoMode || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('.ut-chips, .ut-rail, video')) return;
         if (e.key === 'ArrowRight') go(i + 1, true);
         if (e.key === 'ArrowLeft') go(i - 1, true);
     });
 
-    go(-1, false);
+    if (!openFromUrl(false)) go(-1, false);
 })();

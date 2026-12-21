@@ -248,10 +248,10 @@
 /* ── Lektion: skärmbilden över hela bredden och en pratbubbla vid ytan ── */
 .ut-lesson { display: block; }
 /* Skärmbilden får så stor yta som möjligt utan att behöva skrollas */
-.ut-stage { position: relative; width: 100%; max-width: calc((100vh - var(--ut-banner) - 6rem) * 1902 / 906); min-width: min(100%, 760px); margin: 0 auto; }
+.ut-stage { position: relative; width: 100%; max-width: calc((100vh - var(--ut-banner) - 6rem) * var(--ut-ratio, 1.7277)); min-width: min(100%, 760px); margin: 0 auto; }
 .ut-view {
     position: relative;
-    aspect-ratio: 1902 / 906;
+    aspect-ratio: var(--ut-ratio, 1.7277);
     overflow: hidden;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
@@ -355,6 +355,69 @@
 .ut-nav .ut-btn { flex: 1; white-space: nowrap; }
 .ut-zoom { font-weight: 500; font-size: 0.85rem; margin-left: auto; }
 .ut-zoom + .ut-meter { margin-left: 0; }
+.ut-copy { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ut-copy + .ut-copy-status + .ut-zoom { margin-left: 0; }
+.ut-copy-status { font-size: 0.85rem; font-weight: 600; color: var(--ut-ok); }
+.ut-copy-status:empty { display: none; }
+
+/* ── Video ── */
+.ut-intro-video {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: center;
+    text-align: center;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+}
+.ut-intro-video h2 { font-size: 1.25rem; margin: 0; }
+.ut-intro-video p { font-size: 0.92rem; }
+.ut-intro-video video { display: block; width: 100%; height: auto; max-width: 46rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: #fff; }
+.ut-video-link {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 0.2rem;
+    border: none; background: none;
+    color: var(--brand-light);
+    font: inherit; font-size: 0.88rem; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+    cursor: pointer;
+}
+.ut-video-link:hover { text-decoration-thickness: 2px; }
+.ut-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--brand-dim);
+}
+.ut-cta h2 { font-size: 1.15rem; margin: 0 0 0.2rem; }
+.ut-cta p { margin: 0; font-size: 0.92rem; }
+.ut-cta .ut-btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+/* Videoläget: videon ligger exakt över skärmbilden */
+.ut-player { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--ut-ratio, 1.7277); z-index: 6; }
+.ut-player video { display: block; width: 100%; height: 100%; border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-md); }
+.ut-stage.is-video .ut-callout,
+.ut-stage.is-video .ut-view { visibility: hidden; }
+.ut-player-back {
+    position: absolute; left: 0.75rem; top: 0.75rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-height: 44px; padding: 0 1rem;
+    border: none; border-radius: 99px;
+    background: rgba(11, 31, 58, 0.88); color: #fff;
+    font: inherit; font-size: 0.9rem; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(11, 31, 58, 0.3);
+    cursor: pointer;
+}
+.ut-player-back:hover { background: #0b5ea8; }
+@media (max-width: 600px) {
+    .ut-player-back { left: 0.4rem; top: 0.4rem; padding: 0 0.75rem; font-size: 0.8rem; }
+    .ut-player-back .ut-long { display: none; }
+}
+.ut-player-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #0b5ea8; }
+@media (prefers-reduced-motion: no-preference) {
+    .ut-player:not([hidden]) { animation: utFade 0.25s ease-out; }
+}
+@keyframes utFade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ── Slutvy ── */
 .ut-done {
@@ -367,6 +430,7 @@
     gap: 1.1rem;
 }
 .ut-done h1 { font-size: 1.8rem; margin: 0.35rem 0 0; }
+.ut-done h1:focus { outline: none; }
 .ut-done ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; max-width: 65ch; color: var(--text-muted); }
 .ut-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .ut-row a.ut-btn { display: inline-flex; align-items: center; }
