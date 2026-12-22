@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:10:12.491Z",
+  "generatedAt": "2026-12-22T00:30:46.804Z",
   "source": {
     "owner": "eneo-ai",
     "project": "5",
@@ -180,6 +180,20 @@
       "startDate": "",
       "targetDate": "",
       "sponsor": "",
+      "group": "later"
+    },
+    {
+      "number": 1688,
+      "url": "https://github.com/eneo-ai/eneo/issues/1688",
+      "title": "Svar från kunskapskällor använder rätt textavsnitt och visar varifrån de kommer",
+      "summary": "När en assistent svarar utifrån en organisations egna dokument ska svaret bygga på rätt delar av dem. En läsare ska också kunna kontrollera det: vilket dokument, vilken sida och, där det hjälper, vilken figur.\n\nEn genomgång av hela kedjan, från uppladdad fil till svar med källhänvisning, identifierade två typer av arbete:\n\n- **Fel som tappar bort eller förändrar innehåll på vägen.** I en lång konversation kan den aktuella frågan falla bort ur sökningen. En tabell i en PowerPoint-fil blir aldrig sökbar. Två textavsnitt kan sammanfogas så att en siffra förändras.\n- **Förbättringar som inte kräver något nytt av dem som använder Eneo.** Ingen ska behöva välja en sökmetod, ange ett antal textavsnitt eller ladda upp sina dokument på nytt.",
+      "status": "Todo",
+      "roadmapVersion": "Unscheduled",
+      "area": "Backend",
+      "priority": "P2",
+      "startDate": "_No response_",
+      "targetDate": "_No response_",
+      "sponsor": "_No response_",
       "group": "later"
     },
     {

@@ -130,6 +130,11 @@
       "hash": "f5a05be1c034cb3720ecc44b965f987e8a25ee38da57d3b48a0e932df3209016",
       "title": "Mät synkroniseringsfördröjningar i SharePoint och håll äldre arbete i rörelse mellan tenanter",
       "summary": ""
+    },
+    "1688": {
+      "hash": "8fb4ebc069075b0bc1edab5c0e33a8fb19696d68dd920aca8be2642e9fb0a447",
+      "title": "Svar från kunskapskällor använder rätt textavsnitt och visar varifrån de kommer",
+      "summary": "När en assistent svarar utifrån en organisations egna dokument ska svaret bygga på rätt delar av dem. En läsare ska också kunna kontrollera det: vilket dokument, vilken sida och, där det hjälper, vilken figur.\n\nEn genomgång av hela kedjan, från uppladdad fil till svar med källhänvisning, identifierade två typer av arbete:\n\n- **Fel som tappar bort eller förändrar innehåll på vägen.** I en lång konversation kan den aktuella frågan falla bort ur sökningen. En tabell i en PowerPoint-fil blir aldrig sökbar. Två textavsnitt kan sammanfogas så att en siffra förändras.\n- **Förbättringar som inte kräver något nytt av dem som använder Eneo.** Ingen ska behöva välja en sökmetod, ange ett antal textavsnitt eller ladda upp sina dokument på nytt."
     }
   }
 }
