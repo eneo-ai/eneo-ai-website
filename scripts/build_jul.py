@@ -30,6 +30,27 @@ ea = lambda s: html.escape(s, quote=True)
 # Varje klapp: nyaste överst. "points" är (rubrik, text); "terms" ger en ordlista i stället.
 # Det finns ingen förplanerad kalender: "day" sätts till den dag i december då klappen läggs till.
 GIFTS = [
+    # Lansering av de två första klickbara utbildningarna i gränssnittet som kommer med Eneo 2.4
+    # (utbildning/personlig-assistent.html och utbildning/skapa-skill.html), den nya utbildningssidan
+    # och guiden för den som vill bidra (skapa-utbildningar.html). Punkter med en tredje del (href)
+    # får en länk i rubriken.
+    dict(id="nya-utbildningar", day=22, kind="Utbildningar", scene="learn",
+         title="Nya utbildningar",
+         lead="Dagens klapp är två nya utbildningar i Eneos nya gränssnitt, som kommer med version 2.4, och en ny utbildningssida. Utbildningarna är också ett test av ett nytt sätt att lära: du klickar dig själv igenom ett riktigt arbetsflöde i din egen takt.",
+         points_heading="Det här ingår",
+         points=[
+             ("Personlig assistent i Eneo", "Från en budgetfil i Excel till en färdig rapport i Word: analysera filen, skapa ett dokument med en graf, jämför med SKR:s ekonomirapport och exportera.",
+              "utbildning/personlig-assistent.html"),
+             ("Skapa en skill i Eneo", "Skapa en skill för klarspråk, koppla den till en assistent och testa den på en strategi i PDF.",
+              "utbildning/skapa-skill.html"),
+             ("Ett nytt koncept", "Klicka dig igenom stegen i din egen takt, eller titta på flödet som video med uppläst berättarröst och textning."),
+             ("En ny utbildningssida", "Alla utbildningar samlas på en ny sida, som fylls på löpande. Där finns också snabbkursen AI på 10 minuter.",
+              "utbildningar.html"),
+             ("Bidra med egna utbildningar", "Konceptet är öppet för alla. Spela in ett flöde i Eneo, så hjälper Claude Code dig att göra en utbildning av det och föreslå den för eneo.ai.",
+              "skapa-utbildningar.html"),
+         ],
+         href="utbildningar.html", link="Till utbildningarna", ext=False,
+         secondary=("skapa-utbildningar.html", "Så skapar du en egen utbildning")),
     # Lansering av den långsiktiga sidan integrationer.html (under Använda Eneo i menyn).
     dict(id="integrera-med-eneo", day=21, kind="Ny sida", scene="integration",
          title="Integrera med Eneo",
@@ -101,10 +122,6 @@ OG_VERSION = "v2"
 OVERVIEW_TITLE = "Jul med Eneo - Eneo.ai"
 OVERVIEW_DESC = ("Jul med Eneo: under december delar vi ut tidiga julklappar med guider, tips och roliga inslag "
                  "om Eneo och AI. Titta in då och då och öppna en ny klapp.")
-
-GIFT_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
-             'stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 '
-             '2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>')
 
 # ── Julscener vid sidan av klappen (ren dekoration, egna illustrationer) ──
 def tomte(x, y, hat="#c0504d", coat="#5b6b82"):
@@ -390,9 +407,9 @@ template = (repo / "utbildningar.html").read_text(encoding="utf-8")
 head_end = template.index('<main id="main-content">')
 main_end = template.index("</main>") + len("</main>")
 TOP, BOTTOM = template[:head_end], template[main_end:]
-OLD_TITLE = "Utbildningar - Lär dig använda Eneo.ai"
-OLD_DESC = ("Utbildningar inom Eneo.ai för alla nivåer - från introduktion till avancerad "
-            "användning. Videokurser, exempel och praktiska tips för offentlig sektor.")
+# Mallens egen titel och beskrivning läses ur sidan, så att utbildningssidan kan ändras fritt
+OLD_TITLE = re.search(r"<title>(.*?)</title>", TOP).group(1)
+OLD_DESC = re.search(r'<meta name="description" content="([^"]*)"', TOP).group(1)
 assert TOP.count(OLD_TITLE) == 2 and TOP.count(OLD_DESC) == 2
 assert 'class="nav-jul"' in TOP, "menylänken Jul med Eneo saknas i mallen"
 
@@ -404,8 +421,8 @@ def shell(title, desc, url, image, image_alt, prefix):
     top = top.replace('content="https://eneo.ai/public/og-image.png"', f'content="{SITE}{image}"')
     top = top.replace('<meta property="og:image:alt" content="Eneo AI" />',
                       f'<meta property="og:image:alt" content="{ea(image_alt)}" />')
-    top = top.replace('<link rel="stylesheet" href="css/pages/utbildningar.css?v=13">',
-                      '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=15">')
+    top = re.sub(r'<link rel="stylesheet" href="css/pages/utbildningar\.css\?v=\d+">',
+                 '<link rel="stylesheet" href="css/pages/jul-med-eneo.css?v=16">', top)
     top = top.replace('<a href="utbildningar.html" class="nav-active">', '<a href="utbildningar.html">')
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul nav-active" aria-current="page">', 1)
@@ -413,7 +430,7 @@ def shell(title, desc, url, image, image_alt, prefix):
     top = top.replace('<a href="jul-med-eneo.html" class="nav-jul">',
                       '<a href="jul-med-eneo.html" class="nav-jul" aria-current="page">', 1)
     bottom = BOTTOM.replace('<script src="js/main.js?v=7"></script>',
-                            '<script src="js/main.js?v=7"></script>\n    <script src="js/jul-med-eneo.js?v=3"></script>')
+                            '<script src="js/main.js?v=7"></script>\n    <script src="js/jul-med-eneo.js?v=4"></script>')
     assert "jul-med-eneo.css" in top and top.count("nav-active") == 1 and "jul-med-eneo.js" in bottom
     assert f'{SITE}{image}' in top and ea(image_alt) in top
     if prefix:
@@ -511,6 +528,23 @@ def house(x, y, roof="#a8544f"):
             '<rect x="6" y="-14" width="7" height="7" rx="1" fill="#f6d58a"/><rect x="18" y="-12" width="7" height="12" rx="1" fill="#7a5a3c"/></g>')
 
 
+def checklist_board(x, y):
+    """En liten tavla på stativ med tre steg: två avbockade och det tredje markerat med den orange
+    klickramen och en muspekare, som i de klickbara utbildningarna. (x, y) = tavlans övre vänstra hörn (88×66)."""
+    check = lambda cy: (f'<circle cx="12" cy="{cy}" r="5.5" fill="#2f8f72"/>'
+                        f'<path d="M9.4 {cy}l1.8 1.8 3.4-3.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+    row = lambda cy, w: f'<path d="M23 {cy}H{23 + w}" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round"/>'
+    return (f'<g transform="translate({x} {y})">'
+            '<path d="M18 64 10 92M70 64 78 92M44 64V88" stroke="#7a5a3c" stroke-width="3.2" stroke-linecap="round"/>'
+            '<rect x="0" y="0" width="88" height="66" rx="5" fill="#fff" stroke="#8a6a45" stroke-width="3"/>'
+            + check(15) + row(15, 46) + check(31) + row(31, 38)
+            + '<circle cx="12" cy="47" r="5" fill="none" stroke="#b8c7da" stroke-width="1.6"/>' + row(47, 42)
+            # orange klickram runt det tredje steget och en muspekare på väg dit
+            + '<rect x="4" y="38" width="72" height="18" rx="3" fill="none" stroke="#e8772e" stroke-width="2.2"/>'
+            '<path d="M58 50l0 13 3.4-3.2 2.6 5.4 2.4-1.1-2.6-5.4 4.6-.2Z" fill="#14213a" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/>'
+            '</g>')
+
+
 def gift_scene(i, scene=None, with_sky=True):
     """En liten julscen till ett klappkort: kvällshimmel, snö, ett stort paket och en figur bredvid.
     scene="santa" ställer jultomten med ett önskebrev bredvid paketet (önskelistan)."""
@@ -521,7 +555,7 @@ def gift_scene(i, scene=None, with_sky=True):
     decor = (f'<defs><linearGradient id="jul-kort-sky-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky}"/>'
              f'<stop offset="1" stop-color="{sky2}"/></linearGradient></defs>'
              + (f'<rect width="320" height="180" fill="url(#jul-kort-sky-{i})"/>' if with_sky else '')
-             + ('' if scene == "integration" else '<circle cx="270" cy="40" r="46" fill="#fff" opacity=".28"/><circle cx="270" cy="40" r="26" fill="#fffbe8" opacity=".85"/>')
+             + ('' if scene == "integration" or not with_sky else '<circle cx="270" cy="40" r="46" fill="#fff" opacity=".28"/><circle cx="270" cy="40" r="26" fill="#fffbe8" opacity=".85"/>')
              + star4(40, 36, 7, 1) + star4(196, 30, 4.5, 0.9) + star4(118, 56, 3.5, 0.8)
              + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity="{o}"/>' for x, y, r, o in
                        [(66, 74, 3, .95), (150, 46, 2.4, .9), (232, 92, 3, .95), (304, 112, 2.4, .85), (18, 112, 2.6, .9),
@@ -529,6 +563,7 @@ def gift_scene(i, scene=None, with_sky=True):
     # Paketets plats; i tomtescenen är paketet mindre och åt sidan, så att tomten står i fokus
     parcel_at = "translate(44 28) scale(1.38)"
     overlay = ""
+    front = ""
     if scene == "integration":
         # Integrationsmönstret som julsaga: önskebrev flyger in (data in) till det stora blå paketet
         # märkt Eneo (motorn), och små klappar åker ut längs spåren till husen på kullen (data ut).
@@ -545,6 +580,15 @@ def gift_scene(i, scene=None, with_sky=True):
         overlay = ('<g transform="translate(184 96) rotate(12)"><path d="M0 0 4-4" stroke="#8a6a45" stroke-width="1"/>'
                   '<path d="M4-10H30V2H4L0-4Z" fill="#fff" stroke="#b8c7da" stroke-width="1"/>'
                   '<text class="gift-sign-text" x="17" y="-1" text-anchor="middle" style="font-size:9px;fill:#0b4f8f">Eneo</text></g>')
+    elif scene == "learn":
+        # Tomten lär sig något nytt: med läsglasögonen på studerar han tavlan bredvid, som visar stegen
+        # han har gjort, med den orange klickramen från de klickbara utbildningarna.
+        # Klappen står framför tavlans vänstra ben; granen och snögubben i bakgrunden till höger
+        parcel_at = "translate(0 122) scale(.44)"
+        prop = (tree(300, 40, 0.38) + tree(254, 66, 0.22)
+                + f'<g transform="translate(290 154) scale(.46) translate(0 -564)">{SNOWMAN}</g>'
+                + f'<g transform="translate(14 46) scale(1.22)">{checklist_board(0, 0)}</g>'
+                + f'<g class="gift-scene-santa" transform="translate(186 96) rotate(-3) scale(.98)">{santa_portrait()}</g>')
     elif scene == "santa":
         # Inzoomat på tomtens ansikte: luvan når nästan upp till kanten och rocken försvinner bakom snödrivan
         parcel_at = "translate(4 78) scale(.8)"
@@ -572,6 +616,7 @@ def gift_scene(i, scene=None, with_sky=True):
             + f'<g transform="{parcel_at}"><g class="gift-parcel">{parcel_body(0 if scene == "integration" else (i * 2 + 1) % 5)}</g></g>'
             + overlay
             + '<path d="M0 162Q90 146 190 158T320 152V180H0Z" fill="#fff"/>'
+            + front
             + '</svg>')
 
 
@@ -593,7 +638,7 @@ SNOWCAP = ('<svg class="gift-snowcap" viewBox="0 0 320 34" preserveAspectRatio="
 def overview_card(i, g):
     # Kortet är en vanlig ruta med en rubrik. Länken ligger i rubriken och sträcks ut över hela
     # kortet med CSS, så att skärmläsare får ett kort länknamn och klapparna går att nå via rubriker.
-    return f"""                    <li class="gift" data-publiceras="{YEAR}-12-{g['day']:02d}">
+    return f"""                    <li class="gift">
                         <div class="gift-link-card">
                             <span class="gift-scene-wrap" style="background:{SCENE_SKIES[i % 5][0]}">{gift_scene(i, g.get("scene"))}</span>
                             {SNOWCAP}
@@ -665,9 +710,7 @@ def build_overview():
                     Så lägger du till en klapp:
                     1. Skapa klappens egen sida i jul/ (kopiera en befintlig) och en delningsbild i public/images/jul/.
                     2. Kopiera ett <li class="gift"> här och lägg det överst i listan (före rutan "Fler klappar är på väg").
-                    data-publiceras="ÅÅÅÅ-MM-DD" gör att klappen visas först det datumet (svensk tid).
-                    Utelämna attributet för att visa klappen direkt.
-                    Testa andra datum: lägg till ?datum=2026-12-10 i adressen.
+                    Klappen visas direkt. Det finns ingen datumspärr: en klapp läggs till och pushas den dag den delas ut.
                 -->
                 <ul class="gifts-grid" id="gifts-grid" data-year="{YEAR}">
 {cards}
@@ -705,7 +748,10 @@ def body_html(g, prefix):
         rows = "\n".join(f"                            <div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>" for t, d in g["terms"])
         parts.append(f'                        <dl class="gift-points">\n{rows}\n                        </dl>')
     else:
-        rows = "\n".join(f"                            <li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in g["points"])
+        def point(p):
+            title = e(p[0]) if len(p) < 3 else f'<a class="gift-point-link" href="{ea(local(p[2], prefix))}">{e(p[0])}</a>'
+            return f"                            <li><strong>{title}</strong><span>{e(p[1])}</span></li>"
+        rows = "\n".join(point(p) for p in g["points"])
         parts.append(f'                        <ul class="gift-points">\n{rows}\n                        </ul>')
     return "\n".join(parts)
 
@@ -727,8 +773,8 @@ def build_gift(i, g):
         content = wish_html()
         top = top.replace('    <meta charset="UTF-8">\n',
                           f'    <meta charset="UTF-8">\n    <meta http-equiv="Content-Security-Policy" content="{WISH_CSP}">\n', 1)
-        bottom = bottom.replace('<script src="../js/jul-med-eneo.js?v=3"></script>',
-                                '<script src="../js/jul-med-eneo.js?v=3"></script>\n    <script src="../js/jul-onskelista.js?v=2"></script>')
+        bottom = bottom.replace('<script src="../js/jul-med-eneo.js?v=4"></script>',
+                                '<script src="../js/jul-med-eneo.js?v=4"></script>\n    <script src="../js/jul-onskelista.js?v=2"></script>')
         # CSP:n tillåter inga inline-händelsehanterare: temaknappen och mobilmenyn kopplas i stället
         # in från js/jul-onskelista.js
         for handler in (' onclick="Eneo.toggleTheme()"', ' onclick="Eneo.toggleMobileMenu()"'):
@@ -741,7 +787,7 @@ def build_gift(i, g):
                    f'{secondary_html(g)}                        </div>')
     share = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(SITE + url, safe="")
     main = f"""<main id="main-content" class="jul jul-sky">
-        <section class="gift-page" data-publiceras="{YEAR}-12-{g['day']:02d}">
+        <section class="gift-page">
             <div class="gift-layout">
 
                 <div class="gift-main">
@@ -750,7 +796,7 @@ def build_gift(i, g):
                     {SNOW_TOGGLE}
                 </div>
 
-                <!-- Klappen. Testa andra datum: lägg till ?datum=2026-12-10 i adressen. -->
+                <!-- Klappen -->
                 <article class="gift-card" id="gift-card">
                     {SNOWCAP}
                     <div class="gift-body">
@@ -769,12 +815,6 @@ def build_gift(i, g):
                 </article>
 
 {lightbox_html(g)}
-                <!-- Visas i stället för klappen om någon hittar hit före utdelningsdagen -->
-                <div class="gift-locked" id="gift-locked" hidden>
-                    {GIFT_ICON}
-                    <h1>Den här klappen är inte utdelad än</h1>
-                    <p>Den delas ut {g['day']} december. Titta in igen då!</p>
-                </div>
 
                 <a class="gift-more-card" href="../jul-med-eneo.html">
                     {more_art()}
@@ -845,6 +885,9 @@ body {{ width: 1200px; height: 630px; overflow: hidden; position: relative; font
 .gift-og-scene {{ position: absolute; right: -20px; bottom: 0; width: 720px; height: 405px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 70px); }}
 .gift-og-scene svg {{ width: 100%; height: 100%; }}
+/* Tomtens miner styrs annars av jul-med-eneo.css: visa bara den nyfikna */
+.gift-scene-santa [class*="wish-mood-"] {{ display: none; }}
+.gift-scene-santa .wish-mood-curious {{ display: inline; }}
 .gift-sign-text {{ font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }}
 .text {{ position: absolute; left: 80px; width: 620px; top: 150px; }}
 .label {{ font-size: 23px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3262d; margin-bottom: 20px; }}
@@ -868,9 +911,9 @@ async def build_images():
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(__file__).with_name("og-tmp.html")
     jobs = [("jul-med-eneo", "December 2026", "Tidiga julklappar från Eneo", None)]
-    # En klapp med egen scen (scene="integration") får scenen i delningsbilden; övriga får granen med tomten
+    # En klapp med egen scen (integration eller learn) får scenen i delningsbilden; övriga får granen med tomten
     jobs += [(g["id"], f"Tidig julklapp · {g['kind']}", g["title"],
-              gift_scene(i, g["scene"], with_sky=False) if g.get("scene") == "integration" else None)
+              gift_scene(i, g["scene"], with_sky=False) if g.get("scene") in ("integration", "learn") else None)
              for i, g in enumerate(GIFTS) if "og_image" not in g]
     only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--image=")]
     if only:
@@ -886,9 +929,10 @@ async def build_images():
             await pg.goto(tmp.as_uri())
             await pg.evaluate("document.fonts.ready")
             await pg.screenshot(path=str(out / f"{name}-{OG_VERSION}.png"))
+            # FASTOCTREE behåller små färgytor (gröna bockar, guldstjärnor) som MEDIANCUT slår ihop med större ytor
             # Minska filstorleken (ca 650 kB -> ca 100 kB) utan synlig skillnad
             from PIL import Image
-            Image.open(out / f"{name}-{OG_VERSION}.png").convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out / f"{name}-{OG_VERSION}.png", optimize=True)
+            Image.open(out / f"{name}-{OG_VERSION}.png").convert("RGB").quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(out / f"{name}-{OG_VERSION}.png", optimize=True)
         await b.close()
     tmp.unlink()
 

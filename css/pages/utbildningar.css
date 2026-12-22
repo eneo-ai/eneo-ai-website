@@ -103,3 +103,156 @@
 
 @media (max-width: 960px) and (min-width: 769px) { .area-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .area-card, .area-card::after { transition: none; } .area-card:hover, .area-card:focus-visible, .area-card:hover::after, .area-card:focus-visible::after { transform: none; } }
+
+/* ── Klickbara utbildningar (Eneo 2.4) ──
+   Kortet är klickbart i sin helhet: länken i rubriken sträcks ut över kortet med ::after,
+   så att skärmläsare får ett kort länknamn. */
+.click-trainings { padding: 4.5rem 2rem; border-top: 1px solid var(--border); }
+.ct-intro { max-width: 46rem; margin-bottom: 2.25rem; }
+.ct-intro h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; margin-bottom: 0.8rem; }
+.ct-intro p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+.ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.ct-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.ct-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.6rem; }
+.ct-body h3 { font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.6rem; }
+.ct-link { color: var(--text); text-decoration: none; }
+.ct-link::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+.ct-body p { color: var(--text-muted); font-size: 0.97rem; line-height: 1.65; }
+.ct-facts { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.1rem 0 1.3rem; padding: 0; }
+.ct-facts li { padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--border-hover); font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.ct-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--brand-light); }
+.ct-cta span { transition: transform 0.2s; }
+.ct-card:hover { border-color: var(--brand-bright); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.ct-card:hover .ct-cta span { transform: translateX(3px); }
+.ct-card:focus-within { border-color: var(--brand-bright); }
+.ct-link:focus-visible { outline: none; }
+.ct-link:focus-visible::after { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+    .ct-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .click-trainings { padding: 3rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ct-card, .ct-cta span { transition: none; }
+    .ct-card:hover { transform: none; }
+}
+
+/* Kortens omslag: en egen illustration per utbildning i stället för en skärmbild */
+.ct-cover { --ct-bg1: #e3effc; --ct-bg2: #f3f8fe; --ct-fg: #0d64b3; --ct-soft: #b8d4f2; --ct-accent: #1a7ad4;
+    background: linear-gradient(135deg, var(--ct-bg1), var(--ct-bg2)); border-bottom: 1px solid var(--border); }
+.ct-cover-green { --ct-bg1: #dff3ea; --ct-bg2: #f1faf6; --ct-fg: #1f7a5c; --ct-soft: #b5e0cd; --ct-accent: #2f8f72; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ct-cover { --ct-bg1: #11325a; --ct-bg2: #0c2340; --ct-fg: #8ec8ff; --ct-soft: #2c5a8c; --ct-accent: #4aa3f0; }
+    :root:not([data-theme="light"]) .ct-cover-green { --ct-bg1: #0f3a2e; --ct-bg2: #0b2a22; --ct-fg: #7fd6b4; --ct-soft: #2a6a55; --ct-accent: #4fb394; }
+}
+:root[data-theme="dark"] .ct-cover { --ct-bg1: #11325a; --ct-bg2: #0c2340; --ct-fg: #8ec8ff; --ct-soft: #2c5a8c; --ct-accent: #4aa3f0; }
+:root[data-theme="dark"] .ct-cover-green { --ct-bg1: #0f3a2e; --ct-bg2: #0b2a22; --ct-fg: #7fd6b4; --ct-soft: #2a6a55; --ct-accent: #4fb394; }
+.ct-art { display: block; width: 100%; height: auto; aspect-ratio: 320 / 150; }
+.ct-art-dot { fill: var(--ct-soft); }
+.ct-art-tile { fill: var(--ct-fg); }
+.ct-art-doc { fill: var(--bg-card); stroke: var(--ct-soft); stroke-width: 2; }
+.ct-art-line { fill: none; stroke: var(--ct-soft); stroke-width: 5; stroke-linecap: round; }
+.ct-art-line-in { stroke: rgba(255, 255, 255, 0.85); }
+.ct-art-bar { fill: var(--ct-soft); }
+.ct-art-accent { fill: var(--ct-accent); }
+.ct-art-fold { fill: none; stroke: var(--ct-soft); stroke-width: 2; }
+.ct-art-check { fill: var(--ct-accent); }
+.ct-art-checkmark { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.ct-art-link { fill: none; stroke: var(--ct-accent); stroke-width: 3; stroke-dasharray: 2 5; stroke-linecap: round; }
+
+/* "Fler utbildningar på väg": ett lugnare kort utan länk */
+.ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ct-card-more { border-style: dashed; background: transparent; }
+.ct-card-more:hover { border-color: var(--border); box-shadow: none; transform: none; }
+.ct-more { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.5rem; height: 100%; padding: 2rem 1.6rem; }
+.ct-more-icon { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--brand-dim); color: var(--brand-light); font-size: 1.5rem; font-weight: 600; margin-bottom: 0.4rem; }
+.ct-more h3 { font-size: 1.15rem; }
+.ct-more p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+/* Länken till arkivet längst ned */
+.click-trainings .archive-link { margin-top: 1.5rem; }
+.archive-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: 1.5rem 1.8rem; border-radius: 16px; border: 1px solid var(--border);
+    background: var(--bg-raised); color: var(--text); text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+.archive-link-text { display: flex; flex-direction: column; gap: 0.3rem; }
+.archive-link-title { font-size: 1.2rem; line-height: 1.3; margin: 0; }
+.archive-link-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+.archive-link-arrow { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border-hover); color: var(--brand-light); font-size: 1.1rem; transition: transform 0.2s; }
+.archive-link:hover, .archive-link:focus-visible { border-color: var(--brand-bright); background: var(--brand-dim); }
+.archive-link:hover .archive-link-arrow { transform: translateX(3px); }
+.archive-link:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+
+/* Arkivsidan: länk tillbaka */
+.archive-back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-bottom: 1rem; color: var(--brand-light); font-weight: 600; text-decoration: none; }
+.archive-back:hover, .archive-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.hero-text a { color: var(--brand-light); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) { .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .ct-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .archive-link, .archive-link-arrow { transition: none; } .archive-link:hover .archive-link-arrow { transform: none; } }
+
+/* ── Bidra med en utbildning: egen sektion i samma form som Grunderna inom AI ── */
+.contribute { padding: 4.5rem 2rem; background: var(--ai-basics-bg); border-top: 1px solid var(--border); }
+.contribute-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+.contribute-intro h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; margin-bottom: 0.8rem; }
+.contribute-intro p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; max-width: 34rem; margin-bottom: 1.7rem; }
+.contribute-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.contribute-steps::before { content: ''; position: absolute; left: 17px; top: 22px; bottom: 22px; width: 2px; background: var(--border-hover); }
+.contribute-steps li { position: relative; display: flex; align-items: flex-start; gap: 0.9rem; font-size: 1rem; line-height: 1.55; color: var(--text-muted); }
+.contribute-steps strong { color: var(--text); font-weight: 600; }
+.contribute-num { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--ai-basics-bg); border: 2px solid var(--brand-bright); color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: -0.35rem; }
+@media (max-width: 860px) {
+    .contribute-panel { grid-template-columns: 1fr; gap: 2.25rem; }
+}
+@media (max-width: 600px) {
+    .contribute { padding: 3rem 1.2rem; }
+}
+
+/* Arkivet: videorna öppnas på YouTube i stället för att bäddas in (inga anrop till Google från sidan) */
+.lesson-video-link {
+    flex-direction: column;
+    gap: 0.7rem;
+    background: var(--ai-basics-bg);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.lesson-play {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: var(--brand);
+    position: relative;
+    transition: transform 0.2s, background 0.2s;
+}
+.lesson-play::after {
+    content: '';
+    position: absolute;
+    left: 54%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 0.6rem 0 0.6rem 1rem;
+    border-color: transparent transparent transparent #fff;
+}
+.lesson-video-text { color: var(--brand-light); }
+.lesson-video-link:hover, .lesson-video-link:focus-visible { border-color: var(--brand-bright); }
+.lesson-video-link:hover .lesson-play, .lesson-video-link:focus-visible .lesson-play { transform: scale(1.06); background: var(--brand-bright); }
+.lesson-video-link:hover .lesson-video-text { text-decoration: underline; text-underline-offset: 3px; }
+.lesson-video-link:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .lesson-play { transition: none; } .lesson-video-link:hover .lesson-play { transform: none; } }

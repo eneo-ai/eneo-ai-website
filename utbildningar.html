@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Utbildningar - Lär dig använda Eneo.ai</title>
-    <meta name="description" content="Utbildningar inom Eneo.ai för alla nivåer - från introduktion till avancerad användning. Videokurser, exempel och praktiska tips för offentlig sektor.">
+    <meta name="description" content="Utbildningar i Eneo: snabbkursen AI på 10 minuter och klickbara utbildningar i Eneos nya gränssnitt, med video och berättarröst. Nya utbildningar läggs till löpande.">
     <link rel="icon" type="image/x-icon" href="public/favicon.ico">
     <meta property="og:title" content="Utbildningar - Lär dig använda Eneo.ai" />
-    <meta property="og:description" content="Utbildningar inom Eneo.ai för alla nivåer - från introduktion till avancerad användning. Videokurser, exempel och praktiska tips för offentlig sektor." />
+    <meta property="og:description" content="Utbildningar i Eneo: snabbkursen AI på 10 minuter och klickbara utbildningar i Eneos nya gränssnitt, med video och berättarröst. Nya utbildningar läggs till löpande." />
     <meta property="og:image" content="https://eneo.ai/public/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/v2-base.css?v=3">
     <link rel="stylesheet" href="css/v2-components.css?v=2">
     <link rel="stylesheet" href="css/v2-layout.css?v=10">
-    <link rel="stylesheet" href="css/pages/utbildningar.css?v=13">
+    <link rel="stylesheet" href="css/pages/utbildningar.css?v=18">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
@@ -108,12 +108,11 @@
 
     <!-- Main Content -->
     <main id="main-content">
-        <!-- Page Hero -->
         <section class="page-hero">
             <div class="container">
                 <span class="label">Utbildningar</span>
-                <h1>Lär dig använda Eneo <em>på bästa sätt</em></h1>
-                <p class="hero-text">Våra utbildningar är indelade i tre områden som täcker allt från grundläggande introduktion till avancerad administration. Varje område innehåller videor, praktiska exempel och konkreta tips.</p>
+                <h1>Lär dig Eneo <em>genom att göra</em></h1>
+                <p class="hero-text">Börja med grunderna inom AI och lär dig sedan Eneos nya gränssnitt i klickbara utbildningar, där du klickar dig igenom riktiga arbetsflöden i din egen takt. Nya utbildningar läggs till löpande.</p>
             </div>
         </section>
 
@@ -146,138 +145,113 @@
             </div>
         </section>
 
-        <!-- Area Picker -->
-        <section class="area-picker">
+        <!-- Klickbara utbildningar. Nyaste först. Nya utbildningar byggs med skillen ny-utbildning
+             (se skapa-utbildningar.html) och läggs till som ett nytt kort här. -->
+        <section class="click-trainings" aria-labelledby="click-trainings-title">
             <div class="container">
-                <div class="area-intro">
-                    <span class="label">Utbildningar i Eneo</span>
-                    <h2>Tre områden – välj var du vill börja</h2>
+                <div class="ct-intro">
+                    <span class="label">Utbildningar</span>
+                    <h2 id="click-trainings-title">Klickbara utbildningar</h2>
+                    <p>Varje utbildning följer ett riktigt arbetsflöde från början till slut. Skärmbilderna visar Eneo, och du klickar där du skulle ha klickat själv.</p>
                 </div>
-                <div class="area-grid">
-                    <a href="#introduktion" class="area-card">
-                        <h3>Introduktion till Eneo</h3>
-                        <p>Lär dig grunderna om vad Eneo är och hur det kan hjälpa din organisation.</p>
-                    </a>
-                    <a href="#funktioner" class="area-card">
-                        <h3>Funktioner i Eneo</h3>
-                        <p>Upptäck och lär dig använda Eneos olika funktioner och verktyg i praktiken.</p>
-                    </a>
-                    <a href="#admin" class="area-card">
-                        <h3>Administrera Eneo</h3>
-                        <p>Lär dig avancerade administrativa funktioner och systemhantering.</p>
-                    </a>
-                </div>
+                <ul class="ct-grid">
+                    <li class="ct-card">
+                        <div class="ct-cover ct-cover-blue">
+                        <svg class="ct-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                            <circle class="ct-art-dot" cx="40" cy="30" r="5"/><circle class="ct-art-dot" cx="286" cy="118" r="7"/><circle class="ct-art-dot" cx="270" cy="26" r="4"/>
+                            <!-- pratbubbla från assistenten -->
+                            <rect class="ct-art-tile" x="58" y="44" width="92" height="58" rx="14"/>
+                            <path class="ct-art-tile" d="M76 100 70 118 92 102Z"/>
+                            <path class="ct-art-line ct-art-line-in" d="M76 64H132M76 76H120M76 88H104"/>
+                            <!-- dokument med stapeldiagram -->
+                            <rect class="ct-art-doc" x="166" y="22" width="96" height="112" rx="10"/>
+                            <path class="ct-art-line" d="M182 42H230M182 54H246"/>
+                            <rect class="ct-art-bar" x="184" y="92" width="14" height="28" rx="3"/>
+                            <rect class="ct-art-bar" x="206" y="78" width="14" height="42" rx="3"/>
+                            <rect class="ct-art-bar ct-art-accent" x="228" y="66" width="14" height="54" rx="3"/>
+                        </svg>
+                        </div>
+                        <div class="ct-body">
+                            <h3><a href="utbildning/personlig-assistent.html" class="ct-link">Personlig assistent i Eneo</a></h3>
+                            <p>Från en budgetfil i Excel till en färdig rapport i Word: analysera filen, skapa ett dokument med en graf, jämför med SKR:s ekonomirapport och exportera.</p>
+                            <ul class="ct-facts" aria-label="Om utbildningen">
+                                <li>6 kapitel</li>
+                                <li>18 steg</li>
+                                <li>Cirka 10 minuter</li>
+                            </ul>
+                            <span class="ct-cta" aria-hidden="true">Starta utbildningen <span>→</span></span>
+                        </div>
+                    </li>
+                    <li class="ct-card">
+                        <div class="ct-cover ct-cover-green">
+                        <svg class="ct-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                            <circle class="ct-art-dot" cx="44" cy="118" r="6"/><circle class="ct-art-dot" cx="280" cy="28" r="5"/><circle class="ct-art-dot" cx="58" cy="26" r="4"/>
+                            <!-- uppslagen bok med bock: en skill -->
+                            <path class="ct-art-doc" d="M96 40Q128 30 160 44Q192 30 224 40V120Q192 110 160 124Q128 110 96 120Z"/>
+                            <path class="ct-art-fold" d="M160 44V124"/>
+                            <path class="ct-art-line" d="M110 58H146M110 70H142M110 82H138"/>
+                            <circle class="ct-art-check" cx="192" cy="78" r="18"/>
+                            <path class="ct-art-checkmark" d="M183 78l6 6 12-13"/>
+                            <!-- kopplas till en assistent -->
+                            <rect class="ct-art-tile" x="242" y="60" width="44" height="36" rx="10"/>
+                            <path class="ct-art-line ct-art-line-in" d="M252 74H276M252 84H268"/>
+                            <path class="ct-art-link" d="M224 78H242"/>
+                        </svg>
+                        </div>
+                        <div class="ct-body">
+                            <h3><a href="utbildning/skapa-skill.html" class="ct-link">Skapa en skill i Eneo</a></h3>
+                            <p>Skapa en skill för klarspråk, koppla den till en assistent och testa den på en strategi i PDF. Se sedan i svaret att skillen användes.</p>
+                            <ul class="ct-facts" aria-label="Om utbildningen">
+                                <li>4 kapitel</li>
+                                <li>21 steg</li>
+                                <li>Cirka 10 minuter</li>
+                            </ul>
+                            <span class="ct-cta" aria-hidden="true">Starta utbildningen <span>→</span></span>
+                        </div>
+                    </li>
+                    <li class="ct-card ct-card-more">
+                        <div class="ct-more">
+                            <span class="ct-more-icon" aria-hidden="true">+</span>
+                            <h3>Fler utbildningar på väg</h3>
+                            <p>Samlingen fylls på löpande med nya arbetsflöden i Eneo.</p>
+                        </div>
+                    </li>
+                </ul>
+                <!-- Arkivet: videorna från tidigare versioner av Eneo -->
+                <a class="archive-link" href="utbildningar-arkiv.html">
+                    <div class="archive-link-text">
+                        <h3 class="archive-link-title">Arkiv: tidigare utbildningar</h3>
+                        <span class="archive-link-desc">Videor om introduktion, funktioner och administration från tidigare versioner av Eneo.</span>
+                    </div>
+                    <span class="archive-link-arrow" aria-hidden="true">→</span>
+                </a>
             </div>
         </section>
 
-        <!-- Introduktion -->
-        <section id="introduktion" class="training-section">
+        <!-- Bidra med en utbildning: vem som helst kan föreslå en ny klickbar utbildning -->
+        <section class="contribute" aria-labelledby="contribute-title">
             <div class="container">
-                <div class="ts-header">
-                    <div class="ts-heading">
-                        <span class="label">Område 1 av 3</span>
-                        <h2>Introduktion till Eneo</h2>
-                        <p>Perfekt för dig som är ny med Eneo och vill förstå vad plattformen är och hur den fungerar.</p>
+                <div class="contribute-panel">
+                    <div class="contribute-intro">
+                        <span class="label">Bidra</span>
+                        <h2 id="contribute-title">Bidra med en utbildning</h2>
+                        <p>Utbildningarna byggs från en skärminspelning, och vem som helst kan föreslå en ny. Du behöver inte vara utvecklare: Claude Code gör arbetet, och du granskar resultatet.</p>
+                        <a href="skapa-utbildningar.html" class="btn btn-primary"><span>Så skapar du en utbildning</span></a>
                     </div>
-                </div>
-                <div class="lesson-grid">
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/B1DcnSBWVxw" title="Vad är Eneo?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Vad är Eneo?</h3>
-                        <p>En grundläggande introduktion där vi förklarar vad Eneo är, dess syfte och hur det kan hjälpa offentliga organisationer att implementera AI-lösningar på ett säkert och transparent sätt.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Funktioner -->
-        <section id="funktioner" class="training-section">
-            <div class="container">
-                <div class="ts-header">
-                    <div class="ts-heading">
-                        <span class="label">Område 2 av 3</span>
-                        <h2>Funktioner i Eneo</h2>
-                        <p>Här lär du dig att praktiskt använda Eneos olika funktioner och verktyg.</p>
-                    </div>
-                </div>
-                <div class="lesson-grid">
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/47yYp88k_y4" title="Personlig chatt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Personlig chatt</h3>
-                        <p>Lär dig hur du kan använda den personliga chatten för att snabbt få stöd av AI.</p>
-                    </div>
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/--1T5MherJg" title="Assistent med kunskap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Assistent med kunskap</h3>
-                        <p>Se en praktisk demonstration av hur man skapar en AI-tjänst i Eneo från början till slut. Följ med steg för steg och få en fördjupad förståelse för plattformens funktionalitet.</p>
-                    </div>
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/ujMxEjDzKXA" title="Appar" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Appar</h3>
-                        <p>Lär dig hur du kan använda appar för mer dedikerade uppgifter, som att transkribera och sammanfatta möten.</p>
-                    </div>
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/Q_J73Ehd08g" title="Delade ytor" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Delade ytor</h3>
-                        <p>Lär dig hur du kan använda delade ytor i Eneo för att samarbeta med andra i din organisation vid utveckling av AI-tjänster.</p>
-                    </div>
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/OSkt4JO4kLI" title="Organisationsgemensam kunskap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Organisationsgemensam kunskap</h3>
-                        <p>Lär dig hur du i Eneo kan dela viss kunskap som ska kunna användas av alla användare i plattformen.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Admin -->
-        <section id="admin" class="training-section" style="padding-bottom:7rem;">
-            <div class="container">
-                <div class="ts-header">
-                    <div class="ts-heading">
-                        <span class="label">Område 3 av 3</span>
-                        <h2>Administrera Eneo</h2>
-                        <p>För dig som ansvarar för administration och systemhantering av Eneo.</p>
-                    </div>
-                </div>
-                <div class="lesson-grid">
-                    <div class="lesson-card">
-                        <div class="lesson-video">
-                            <iframe src="https://www.youtube.com/embed/TKr9w-ba_QM" title="Promptguiden" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <h3>Promptguiden</h3>
-                        <p>En genomgång av funktionen Promptguiden i Eneo, både ur ett administratörsperspektiv och ett användarperspektiv.</p>
-                    </div>
-                    <div class="lesson-card soon">
-                        <span class="coming-soon">Kommer snart</span>
-                        <div class="lesson-video">▶</div>
-                        <h3>Användarhantering och behörigheter</h3>
-                        <p>Lär dig att hantera användare, grupper och behörigheter i Eneo. Vi går igenom hur du skapar säkra arbetsmiljöer och hanterar åtkomst till olika funktioner och data.</p>
-                    </div>
-                    <div class="lesson-card soon">
-                        <span class="coming-soon">Kommer snart</span>
-                        <div class="lesson-video">▶</div>
-                        <h3>Säkerhet och compliance</h3>
-                        <p>Fördjupa dig i säkerhetsaspekter, datahantering och compliance-funktioner i Eneo. Lär dig att implementera robusta säkerhetspolicies och uppfylla regulatoriska krav.</p>
-                    </div>
-                    <div class="lesson-card soon">
-                        <span class="coming-soon">Kommer snart</span>
-                        <div class="lesson-video">▶</div>
-                        <h3>Systemoptimering och underhåll</h3>
-                        <p>Lär dig att optimera prestanda, hantera systemuppdateringar och utföra löpande underhåll av din Eneo-installation för bästa möjliga användarupplevelse.</p>
-                    </div>
+                    <ol class="contribute-steps">
+                        <li>
+                            <span class="contribute-num" aria-hidden="true">1</span>
+                            <span><strong>Spela in</strong> ett arbetsflöde i Eneo med påhittade uppgifter.</span>
+                        </li>
+                        <li>
+                            <span class="contribute-num" aria-hidden="true">2</span>
+                            <span><strong>Låt Claude Code bygga</strong> stegen, sidan och videon med berättarröst.</span>
+                        </li>
+                        <li>
+                            <span class="contribute-num" aria-hidden="true">3</span>
+                            <span><strong>Skicka in förslaget</strong> till eneo.ai, där Eneo-teamet granskar och publicerar.</span>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>

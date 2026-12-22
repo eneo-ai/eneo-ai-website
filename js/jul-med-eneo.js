@@ -137,13 +137,6 @@
     // ── Sidan för en enskild klapp ──
     var page = document.querySelector('.gift-page');
     if (page) {
-        var card = document.getElementById('gift-card');
-        var locked = document.getElementById('gift-locked');
-        if (card && locked && !isOut(page, today)) {
-            card.hidden = true;
-            locked.hidden = false;
-        }
-
         var copyBtn = document.getElementById('gift-copy');
         var copyLive = document.getElementById('gift-copy-live');
         if (copyBtn && navigator.clipboard && navigator.clipboard.writeText) {

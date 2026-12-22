@@ -168,7 +168,6 @@
 .gift-sign-text { font-family: var(--font-body); font-size: 10.5px; font-weight: 800; fill: #4a3320; letter-spacing: -0.01em; }
 .gift-teaser-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--text); line-height: 1.18; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
 .gift-teaser-text { font-size: 0.92rem; line-height: 1.55; }
-.gift-locked svg { width: 36px; height: 36px; color: var(--brand-light); margin-bottom: 0.4rem; }
 
 /* ── Sidan för en enskild klapp ── */
 /* Hela sidan är ett vinterlandskap med snöfall och en skog där illustrationerna står.
@@ -235,7 +234,7 @@
 
 /* Klappen: ett kort med en snödriva över kanten. Julscenen finns i sidans bakgrund. */
 .gift-card { position: relative; margin-top: 1.1rem; border-radius: 20px; background: var(--bg-card); border: 1px solid rgba(233, 180, 76, 0.5); box-shadow: var(--shadow-lg); }
-.gift-card[hidden], .gift-locked[hidden] { display: none; }
+.gift-card[hidden] { display: none; }
 .gift-card .gift-snowcap { top: -11px; left: -9px; width: calc(100% + 18px); height: 40px; }
 
 .gift-body { position: relative; padding: 2.8rem 2.6rem 2.2rem; }
@@ -318,8 +317,6 @@
 .gift-more-card:hover .gift-more-cta::after, .gift-more-card:focus-visible .gift-more-cta::after { transform: translateX(4px); }
 
 /* Före utdelningsdagen */
-.gift-locked { margin-top: 0.75rem; padding: 4rem 2rem; border-radius: 18px; background: var(--bg-card); border: 1px dashed var(--border-hover); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-.gift-locked h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; line-height: 1.2; }
 
 @keyframes julSnow { to { background-position: 20px 580px, 70px 770px; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -497,3 +494,8 @@
 /* Önskelistans tomte i klappkortets scen: bara den nyfikna minen */
 .gift-scene-santa [class*="wish-mood-"] { display: none; }
 .gift-scene-santa .wish-mood-curious { display: inline; }
+
+/* Länk i en klapps punktrubrik (punkter med href i GIFTS) */
+.gift-points .gift-point-link { color: var(--brand-light); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gift-points .gift-point-link:hover { text-decoration-thickness: 2px; }
+.gift-points .gift-point-link:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; border-radius: 3px; }

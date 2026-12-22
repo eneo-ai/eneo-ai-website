@@ -6,7 +6,6 @@
     <title>Skapa en skill i Eneo - Utbildning - Eneo.ai</title>
     <meta name="description" content="Klickbar utbildning i Skills i Eneo: skapa en skill för klarspråk, koppla den till en assistent och testa den på en strategi i PDF. Fyra kapitel med 21 steg.">
     <!-- Dold sida: ska inte indexeras eller länkas från menyer ännu -->
-    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/x-icon" href="../public/favicon.ico">
 
     <!-- OG Meta Tags -->
@@ -33,7 +32,7 @@
     <link rel="stylesheet" href="../css/v2-variables.css?v=5">
     <link rel="stylesheet" href="../css/v2-base.css?v=3">
     <link rel="stylesheet" href="../css/v2-layout.css?v=10">
-    <link rel="stylesheet" href="../css/utbildning.css?v=16">
+    <link rel="stylesheet" href="../css/utbildning.css?v=24">
 </head>
 <body class="ut-page">
     <a class="skip-link" href="#main-content">Hoppa till utbildningen</a>
@@ -66,22 +65,36 @@
 
             <!-- Start: förklarar konceptet och hur man gör -->
             <section class="ut-intro" id="ut-intro" aria-labelledby="ut-intro-title">
+                <!-- Start: rubrik, kort beskrivning och en tydlig startknapp -->
                 <div class="ut-intro-card">
                 <header class="ut-intro-head">
                     <p class="ut-eyebrow">Klickbar utbildning</p>
                     <h1 id="ut-intro-title" tabindex="-1">Skapa en skill i Eneo</h1>
                     <p class="ut-lead">Lär dig genom att göra. Du klickar dig igenom hur en skill skapas i Eneo, från ett tomt formulär till en assistent som skriver om en strategi till klarspråk.</p>
-                    <p class="ut-meta">4 kapitel · 21 steg · cirka 10 minuter</p>
+                    <p class="ut-device"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Utbildningen är gjord för dator eller större skärm. På en mobil fungerar den, men inte optimalt.</span></p>
+                    <div class="ut-intro-go">
+                        <p class="ut-go-meta">4 kapitel · 21 steg · cirka 10 minuter</p>
+                        <button type="button" class="ut-btn ut-btn-primary ut-btn-large" data-ut-start>Starta utbildningen <span aria-hidden="true">→</span></button>
+                        <p>Allt är skärmbilder. Du kan inte göra fel, och du kan börja om när du vill.</p>
+                    </div>
                 </header>
-                <h2 class="sr-only">Så gör du</h2>
+                </div>
+
+                <!-- Sekundärt, i samma nivå: hur utbildningen fungerar, och hela flödet som video -->
+                <div class="ut-intro-more">
+                <section class="ut-guide" aria-labelledby="ut-guide-title">
+                <h2 class="ut-guide-title" id="ut-guide-title">Så fungerar det</h2>
                 <ol class="ut-guide-steps">
                     <li class="ut-guide-card">
                         <div class="ut-demo ut-demo-layout" aria-hidden="true">
                             <div class="ut-demo-shot"><span>Skärmbild</span></div>
+                            <span class="ut-demo-target"></span>
                             <div class="ut-demo-panel"><i></i><i></i><i class="short"></i><b>Nästa</b></div>
                         </div>
-                        <h3><span class="ut-guide-n" aria-hidden="true">1</span>Läs vad som händer</h3>
-                        <p>Skärmbilden visar Eneo. Panelen bredvid berättar vad som händer.</p>
+                        <div class="ut-guide-text">
+                            <h3><span class="ut-guide-n" aria-hidden="true">1</span>Läs vad som händer</h3>
+                            <p>Skärmbilden visar Eneo. En ruta på bilden berättar vad som händer och vad du ska göra.</p>
+                        </div>
                     </li>
                     <li class="ut-guide-card">
                         <div class="ut-demo ut-demo-click" aria-hidden="true">
@@ -90,26 +103,25 @@
                             <svg class="ut-demo-cursor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3l14 8-6 1.6L10 19z" fill="#14213a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
                             <span class="ut-demo-ok">Rätt!</span>
                         </div>
-                        <h3><span class="ut-guide-n" aria-hidden="true">2</span>Klicka i ramen</h3>
-                        <p>Den orange ramen visar var du ska klicka. Klickar du rätt går du vidare.</p>
+                        <div class="ut-guide-text">
+                            <h3><span class="ut-guide-n" aria-hidden="true">2</span>Klicka i ramen</h3>
+                            <p>Den orange ramen visar var du ska klicka. Klickar du rätt går du vidare.</p>
+                        </div>
                     </li>
                     <li class="ut-guide-card">
                         <div class="ut-demo ut-demo-explore" aria-hidden="true">
                             <div class="ut-demo-msgs"><span class="m1"><b>1</b></span><span class="m2"><b>2</b></span></div>
                             <div class="ut-demo-list"><span class="seen"><b>1</b>Din fråga</span><span><b>2</b>Statusrad</span></div>
                         </div>
-                        <h3><span class="ut-guide-n" aria-hidden="true">3</span>Utforska ytorna</h3>
-                        <p>Klicka på de numrerade ytorna för att läsa mer. Gå sedan vidare med Nästa.</p>
+                        <div class="ut-guide-text">
+                            <h3><span class="ut-guide-n" aria-hidden="true">3</span>Utforska ytorna</h3>
+                            <p>Klicka på de numrerade ytorna för att läsa mer. Gå sedan vidare med Nästa.</p>
+                        </div>
                     </li>
                 </ol>
-                <div class="ut-intro-go">
-                    <button type="button" class="ut-btn ut-btn-primary ut-btn-large" data-ut-start>Starta utbildningen <span aria-hidden="true">→</span></button>
-                    <p>Allt är skärmbilder. Du kan inte göra fel, och du kan börja om när du vill.</p>
-                </div>
-                </div>
+                </section>
 
-                <!-- Alternativet: hela flödet som video, i en mörk ruta som skiljer sig från utbildningen ovanför -->
-                <div class="ut-intro-video">
+                <div class="ut-intro-video" aria-labelledby="ut-video-title" role="region">
                     <div class="ut-intro-video-text">
                         <p class="ut-video-eyebrow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg> Video · 2 minuter · med speakerröst och textning</p>
                         <h2 id="ut-video-title">Hellre titta? Se hela flödet som video</h2>
@@ -120,6 +132,7 @@
                         <track kind="captions" src="../public/video/utbildning/skapa-skill.sv.vtt?v=2" srclang="sv" label="Svenska" default>
                         <a href="../public/video/utbildning/skapa-skill.mp4?v=2">Ladda ned videon (mp4, 4 MB)</a>
                     </video>
+                </div>
                 </div>
             </section>
 
