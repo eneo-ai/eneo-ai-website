@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="css/v2-base.css?v=3">
     <link rel="stylesheet" href="css/v2-components.css?v=2">
     <link rel="stylesheet" href="css/v2-layout.css?v=10">
-    <link rel="stylesheet" href="css/pages/skapa-utbildningar.css?v=9">
+    <link rel="stylesheet" href="css/pages/skapa-utbildningar.css?v=11">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
@@ -137,6 +137,27 @@
             </div>
         </section>
 
+        <!-- ============ TIPS: LÅT AI SÄTTA UPP ALLT ============ -->
+        <section id="tips" class="su-tip-section" aria-labelledby="su-tip-title">
+            <div class="container">
+                <div class="su-tip">
+                    <div class="su-tip-text">
+                        <h2 id="su-tip-title"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>Tips! Låter det krångligt att sätta upp allt?</h2>
+                        <p>Låt AI göra jobbet. Starta Claude Code eller Codex och klistra in den här texten. Länken till den här sidan är redan med.</p>
+                    </div>
+                    <div class="su-copy">
+                        <p class="su-copy-title">Klistra in detta</p>
+                        <pre class="su-code su-prompt" tabindex="0" aria-label="Text att skriva till Claude Code eller Codex"><code id="su-tip-prompt">Läs https://eneo.ai/skapa-utbildningar.html. Jag vill att du sätter upp allt som krävs för att bygga utbildningar till Eneo. För de steg som kräver att jag agerar vill jag att du guidar mig genom processen.</code></pre>
+                        <button type="button" class="su-copy-btn" data-copy="su-tip-prompt" data-copy-join="space" hidden>
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                            <span class="su-copy-label">Kopiera</span>
+                        </button>
+                        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ KONCEPTET ============ -->
         <section id="konceptet" class="su-section su-section-raised" aria-labelledby="su-concept-title">
             <div class="container">
@@ -182,6 +203,7 @@
                         <h3 class="su-h3">Peka Claude Code hit</h3>
                         <p>Den här sidan innehåller allt Claude Code behöver för att hjälpa dig hela vägen: verktygen, webbplatsens repo, skillen som bygger utbildningen och hur förslaget skickas in. Öppna Claude Code och skriv till exempel:</p>
                         <div class="su-copy">
+                            <p class="su-copy-title">Skriv till Claude Code</p>
                             <pre class="su-code su-prompt" tabindex="0" aria-label="Exempel på vad du kan skriva till Claude Code"><code id="su-prompt-text">Läs https://eneo.ai/skapa-utbildningar.html och hjälp mig att skapa en utbildning för Eneo från min skärminspelning. Videon ligger här: D:\inspelningar\mitt-flode.mp4</code></pre>
                             <!-- Visas av js/skapa-utbildningar.js när webbläsaren kan kopiera -->
                             <button type="button" class="su-copy-btn" data-copy="su-prompt-text" data-copy-join="space" hidden>
@@ -255,6 +277,7 @@
                             <h4>Installera ElevenLabs i Claude Code</h4>
                             <p>Kör de här kommandona i terminalen. De lägger till ElevenLabs plugin och kopplar det till ditt konto.</p>
                             <div class="su-copy">
+                                <p class="su-copy-title">Kör i terminalen</p>
                                 <pre class="su-code" tabindex="0" aria-label="Kommandon för att installera ElevenLabs i Claude Code"><code id="su-el-cmd">claude plugin marketplace add elevenlabs/plugin
 claude plugin install elevenlabs@elevenlabs
 claude mcp login plugin:elevenlabs:elevenlabs</code></pre>
@@ -418,6 +441,7 @@ claude
                         <h3 class="su-h3">Säg till när du är nöjd</h3>
                         <p>När du har granskat utbildningen och lyssnat på videon skriver du till exempel:</p>
                         <div class="su-copy">
+                            <p class="su-copy-title">Skriv till Claude Code</p>
                             <pre class="su-code su-prompt" tabindex="0" aria-label="Exempel på hur du ber Claude Code skicka in utbildningen"><code id="su-pr-prompt">Utbildningen är klar. Skicka in den som ett förslag till eneo.ai.</code></pre>
                             <button type="button" class="su-copy-btn" data-copy="su-pr-prompt" data-copy-join="space" hidden>
                                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
