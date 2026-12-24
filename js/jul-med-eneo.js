@@ -1,4 +1,4 @@
-// Jul med Eneo: tidiga julklappar som delas ut då och då under december.
+// Jul med Eneo: julklappar som delades ut under december 2026.
 //
 // Används av översikten (jul-med-eneo.html) och av sidorna för varje klapp (jul/*.html).
 // data-publiceras="ÅÅÅÅ-MM-DD" anger vilken dag en klapp delas ut (svensk tid).
@@ -83,11 +83,8 @@
         // Klapparna står med nyaste överst i HTML-filen: den första utdelade är den senaste
         if (out.length) out[0].classList.add('is-latest');
 
-        // "Fler klappar är på väg" visas till och med julafton, eller så länge något är schemalagt
         var seasonOver = today > year + '-12-24';
-        var allOut = seasonOver || (upcoming === 0 && today >= year + '-12-24');
-        var teaser = document.getElementById('gifts-teaser');
-        if (teaser) teaser.classList.toggle('is-visible', !allOut);
+        var allOut = seasonOver || upcoming === 0;
 
         var statusEl = document.getElementById('gifts-status');
         if (statusEl) {

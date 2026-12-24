@@ -1,4 +1,4 @@
-/* Eneo Wrapped: bläddring mellan korten och musikspelaren i listen överst. */
+/* Året med Eneo: bläddring mellan korten och musikspelaren i listen överst. */
 (function () {
     var $ = function (id) { return document.getElementById(id); };
     var deck = $('deck'), slides = Array.prototype.slice.call(deck.children);
@@ -125,7 +125,7 @@
     audio.addEventListener('timeupdate', paint);
     audio.addEventListener('loadedmetadata', function () { seek.max = Math.floor(audio.duration); paint(); });
     if ('mediaSession' in navigator && window.MediaMetadata) {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Går det i Eneo?', artist: 'Eneo', album: 'Eneo Wrapped 2026' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Går det i Eneo?', artist: 'Eneo', album: 'Året med Eneo 2026' });
     }
 
     paint();

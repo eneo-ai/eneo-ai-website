@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Året med Eneo 2026 - Eneo.ai</title>
+    <meta name="description" content="Året med Eneo 2026: en årssammanfattning av utvecklingen av Eneo, användarträffen och intresset för plattformen, med egen låt.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.eneo.ai; connect-src 'self' https://analytics.eneo.ai; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+    <meta name="theme-color" content="#060c17">
+    <link rel="icon" type="image/x-icon" href="../public/favicon.ico">
+
+    <!-- OG Meta Tags -->
+    <meta property="og:title" content="Året med Eneo 2026 - Eneo.ai" />
+    <meta property="og:description" content="Året med Eneo 2026: en årssammanfattning av utvecklingen av Eneo, användarträffen och intresset för plattformen, med egen låt." />
+    <meta property="og:image" content="https://eneo.ai/public/images/aret-med-eneo/delning-aret-med-eneo-2026.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Texten Året med Eneo 2026 på mörk bakgrund, bredvid ett blått stapeldiagram över årets tolv månader." />
+    <meta property="og:url" content="https://eneo.ai/2026/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eneo.ai" />
+    <meta property="og:locale" content="sv_SE" />
+
+    <!-- Analytics -->
+    <script defer src="https://analytics.eneo.ai/script.js" data-website-id="50c055f0-8d28-4e1e-9d62-0d12a7c5dd57"></script>
+
+    <!-- Typsnitt (självhostat, förladdat) -->
+    <link rel="preload" href="../public/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/fonts.css?v=1">
+    <link rel="stylesheet" href="../css/pages/aret-med-eneo.css?v=1">
+</head>
+<body>
+<header class="topbar">
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="player" role="group" aria-label="Musikspelare">
+        <button class="pb" id="play" type="button" aria-label="Spela låten" title="Spela">
+            <svg class="a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>
+            <svg class="b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z"/></svg>
+        </button>
+        <div class="song">
+            <p><span>Går det i Eneo?</span><span id="time">0:00 / 4:09</span></p>
+            <input id="seek" type="range" min="0" max="249" step="1" value="0" aria-label="Spola i låten">
+        </div>
+        <button class="pb" id="mute" type="button" aria-label="Stäng av ljudet" title="Stäng av ljudet">
+            <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></svg>
+            <svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6M22 9l-6 6"/></svg>
+        </button>
+        <a class="pb pb-dl" href="../public/audio/gar-det-i-eneo.mp3" download="Går det i Eneo.mp3" title="Ladda ned låten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>Ladda ned låten</span></a>
+    </div>
+    <audio id="song" src="../public/audio/gar-det-i-eneo.mp3" preload="none" loop></audio>
+</header>
+
+<main class="deck" id="deck" tabindex="0" aria-label="Året med Eneo 2026, bläddra sidledes">
+
+<section class="s c1"><div class="sc"><div class="in">
+<h1>Året med <span class="hi">Eneo</span> 2026</h1>
+<p class="lead">Eneo AI är en öppen AI-plattform för offentlig sektor. Så här såg utvecklingen ut under 2026.</p>
+<p class="note">Siffrorna om koden kommer från Eneos öppna kodförråd på GitHub, 1 januari till 19 december 2026. Användarträffen och besöksstatistiken kommer från eneo.ai. Bläddra med knapparna, piltangenterna eller svep.</p>
+<div class="start">
+<button class="btn" id="start-music" type="button" data-next><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Starta med musik</button>
+<button class="btn ghost" id="start-silent" type="button" data-next>Starta utan musik</button>
+</div>
+</div></div></section>
+
+<section class="s c2"><div class="sc"><div class="in">
+<p class="eye">Årets volym</p>
+<div class="big">815</div>
+<h2>förändringar i Eneos kod</h2>
+<p class="lead">De gjordes under 202 av årets dagar. Det är i snitt fyra ändringar varje dag som någon arbetade med koden.</p>
+</div></div></section>
+
+<section class="s c3"><div class="sc"><div class="in">
+<p class="eye">Månad för månad</p>
+<h2>Hösten var en <span class="hi">högsäsong</span> för Eneos utveckling</h2>
+<div class="bars" role="img" aria-label="Ändringar per månad: jan 46, feb 49, mar 35, apr 38, maj 37, jun 71, jul 76, aug 48, sep 113, okt 137, nov 115, dec 50">
+<i class="" style="height:34%"><em>46</em></i><i class="" style="height:36%"><em>49</em></i><i class="" style="height:26%"><em>35</em></i><i class="" style="height:28%"><em>38</em></i><i class="" style="height:27%"><em>37</em></i><i class="" style="height:52%"><em>71</em></i><i class="" style="height:55%"><em>76</em></i><i class="" style="height:35%"><em>48</em></i><i class="" style="height:82%"><em>113</em></i><i class="top" style="height:100%"><em>137</em></i><i class="" style="height:84%"><em>115</em></i><i class="" style="height:36%"><em>50</em></i>
+</div>
+<div class="ax"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+<p class="lead">Oktober toppade med 137 förändringar i koden. September till november stod för 45 % av hela året.</p>
+<p class="note">December räknas till och med den 19:e.</p>
+</div></div></section>
+
+<section class="s c4"><div class="sc"><div class="in">
+<p class="eye">Utvecklingens rytm</p>
+<h2>Tisdag är utvecklarnas <span class="hi">Eneo-dag</span></h2>
+<div class="bars" style="height:130px" role="img" aria-label="Ändringar per veckodag: mån 155, tis 253, ons 120, tor 139, fre 124, lör 11, sön 13">
+<i class="" style="height:61%"><em>155</em></i><i class="top" style="height:100%"><em>253</em></i><i class="" style="height:47%"><em>120</em></i><i class="" style="height:55%"><em>139</em></i><i class="" style="height:49%"><em>124</em></i><i class="" style="height:4%"><em>11</em></i><i class="" style="height:5%"><em>13</em></i>
+</div>
+<div class="ax"><span>Mån</span><span>Tis</span><span>Ons</span><span>Tor</span><span>Fre</span><span>Lör</span><span>Sön</span></div>
+<p class="lead">253 ändringar, 31 % av året, gjordes på en tisdag. Helgerna fick ”bara” 24 😂</p>
+<p class="eye" style="margin-top:6px">Timme på dygnet</p>
+<div class="bars thin" role="img" aria-label="Ändringar per timme, flest klockan 13 och 14 med 84 vardera">
+<i class="" style="height:2%"></i><i class="" style="height:2%"></i><i class="" style="height:2%"></i><i class="" style="height:2%"></i><i class="" style="height:5%"></i><i class="" style="height:7%"></i><i class="" style="height:51%"></i><i class="" style="height:46%"></i><i class="" style="height:63%"></i><i class="" style="height:67%"></i><i class="" style="height:77%"></i><i class="" style="height:77%"></i><i class="" style="height:79%"></i><i class="top" style="height:100%"></i><i class="top" style="height:100%"></i><i class="" style="height:65%"></i><i class="" style="height:45%"></i><i class="" style="height:39%"></i><i class="" style="height:35%"></i><i class="" style="height:18%"></i><i class="" style="height:32%"></i><i class="" style="height:35%"></i><i class="" style="height:20%"></i><i class="" style="height:4%"></i>
+</div>
+<div class="ax"><span style="text-align:left">00</span><span>06</span><span>12</span><span>18</span><span style="text-align:right">23</span></div>
+<p class="note">Flest mellan 13 och 15. Åtta ändringar gjordes före klockan fem på morgonen. Tiderna är utvecklarens lokala tid.</p>
+</div></div></section>
+
+<section class="s c1"><div class="sc"><div class="in">
+<p class="eye">Årets dag</p>
+<div class="big">32</div>
+<h2>ändringar på en enda dag: 3 november</h2>
+<div class="heat" role="img" aria-label="Värmekarta över ändringar per dag under 2026">
+<i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i class="l1"></i><i></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i></i><i></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i></i><i></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i></i><i class="l3"></i><i></i><i class="l2"></i><i class="l2"></i><i></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i></i><i></i><i></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i></i><i class="l4"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l3"></i><i></i><i></i><i class="l1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i></i><i class="l2"></i><i></i><i></i><i></i><i></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i></i><i></i><i class="l1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i></i><i class="l2"></i><i></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l4"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i></i><i></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="row">
+<div class="stat"><b>10</b><span>dagar i rad, längsta sviten, från 21 juli</span></div>
+<div class="stat"><b>8 juni</b><span>näst största dagen, 21 ändringar</span></div>
+</div>
+</div></div></section>
+
+<section class="s c6"><div class="sc"><div class="in">
+<p class="eye">Versioner</p>
+<h2>Från 1.6 till <span class="hi">2.3</span></h2>
+<div class="tl">
+<div><b>1.6</b><span>20 jan</span></div><div><b>1.7</b><span>9 feb</span></div><div><b>1.8</b><span>16 mar</span></div><div><b>1.9</b><span>7 apr</span></div>
+<div class="maj"><b>2.0</b><span>29 maj</span></div><div><b>2.1</b><span>12 jun</span></div><div><b>2.2</b><span>7 okt</span></div><div><b>2.3</b><span>2 nov</span></div>
+</div>
+<div class="row">
+<div class="stat"><b>29</b><span>färdiga versioner släpptes</span></div>
+<div class="stat"><b>30</b><span>testversioner inför släpp</span></div>
+<div class="stat"><b>8</b><span>versioner med nya funktioner</span></div>
+</div>
+<p class="note">Version 1.8 och 2.2 krävde flest varv innan de släpptes, sju testversioner var.</p>
+</div></div></section>
+
+<section class="s c2"><div class="sc"><div class="in">
+<p class="eye">21 december</p>
+<div class="big" style="font-size:clamp(64px,19vw,120px);white-space:nowrap">2.4 RC</div>
+<h2>Året avslutades med en testversion, precis innan tomten kom 🎅</h2>
+<p class="lead">Version 2.4 testas nu inför släpp.</p>
+</div></div></section>
+
+<section class="s c5"><div class="sc"><div class="in">
+<p class="eye">Alla som bidrog</p>
+<div class="big">27</div>
+<h2>personer bidrog med kod, förslag eller felrapporter</h2>
+<div class="row">
+<div class="stat"><b>17</b><span>lämnade in minst ett ändringsförslag till koden</span></div>
+<div class="stat"><b>20</b><span>skrev minst ett förslag eller en felrapport</span></div>
+<div class="stat"><b>10</b><span>gjorde både och</span></div>
+</div>
+<p class="lead">Tio av dem skrev ingen kod alls. De syns aldrig i kodhistoriken men formade vad som byggdes.</p>
+<p class="note">Bland dem finns Örebro kommun, Borlänge kommun, Sundsvalls kommun och Försäkringskassan. Räknat på konton på GitHub. Enstaka personer kan ha två konton, och automatiska konton är inte medräknade.</p>
+</div></div></section>
+
+<section class="s c4"><div class="sc"><div class="in">
+<p class="eye">Paus i statistiken</p>
+<h2 style="font-size:clamp(44px,13vw,72px)">Nog om <span class="hi">kod.</span></h2>
+<p class="lead">Allt som hände Eneo under 2026 syns inte i kodhistoriken. En tisdag i november fylldes ett helt Folkets hus av människorna som använder plattformen.</p>
+<p><button class="cta" type="button" data-next>Följ med till Solna<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22h30M24 10l12 12-12 12"/></svg></button></p>
+</div></div></section>
+
+<section class="s c2"><div class="sc"><div class="in">
+<p class="eye">Utanför koden · 17 november</p>
+<div class="big">125</div>
+<h2>deltagare på Eneos första användarträff</h2>
+<p class="lead">En heldag i Folkets hus i Solna, med folk från kommuner, regioner och myndigheter. Självklart en tisdag.</p>
+<div class="row">
+<div class="stat"><b>2</b><span>spår: ett om införande, juridik och tillämpningar, ett för utvecklare</span></div>
+<div class="stat"><b>ca 30</b><span>i teknikspåret, där flödesmodulen visades</span></div>
+<div class="stat"><b>ca 40</b><span>offentliga organisationer använder Eneo</span></div>
+</div>
+<p class="note">Källa: <a href="../nyheter/2026-11-20-anvandartraff-eneo-reportage.html">reportaget på eneo.ai</a>, publicerat 20 november 2026.</p>
+</div></div></section>
+
+<section class="s c3"><div class="sc"><div class="in">
+<p class="eye">Användarträffen · önskelistan</p>
+<div class="big">86</div>
+<h2>önskemål skickades in under dagen</h2>
+<ol class="list">
+<li><span class="n">1</span><span class="t">Klassa och maska känslig information</span></li>
+<li><span class="n">2</span><span class="t">Dela assistenter mellan kommuner</span></li>
+<li><span class="n">3</span><span class="t">Styrning, behörigheter och regelkrav</span></li>
+<li><span class="n">4</span><span class="t">Eneo som tjänst och gemensam drift</span></li>
+<li><span class="n">5</span><span class="t">Agenter och orkestrering</span></li>
+</ol>
+<p class="lead">På scen delade Herrljunga, Borlänge, Skellefteå, Helsingborg, Sundsvall, Region Västerbotten och KBLab med sig av sina erfarenheter.</p>
+<p class="note">De fem områdena är arrangörernas sortering av önskemålen, utan inbördes rangordning. Källa: eneo.ai.</p>
+</div></div></section>
+
+<section class="s c4"><div class="sc"><div class="in">
+<p class="eye">Intresset för Eneo</p>
+<h2 style="font-size:clamp(44px,13vw,72px)">Fler och fler <span class="hi">hittar hit.</span></h2>
+<p class="lead">Under 2026 växte nyfikenheten på Eneo, både på webbplatsen eneo.ai och i användarnas eget forum. Så här ser året ut i besökssiffror.</p>
+<p><button class="cta" type="button" data-next>Se siffrorna<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22h30M24 10l12 12-12 12"/></svg></button></p>
+</div></div></section>
+
+<section class="s c5"><div class="sc"><div class="in">
+<p class="eye">eneo.ai · intresset över tid</p>
+<h2>Besökarna på eneo.ai <span class="hi">nästan tredubblades</span> från januari till november</h2>
+<div class="bars" role="img" aria-label="Unika besökare på eneo.ai per månad: jan 720, feb 1082, mar 936, apr 729, maj 1048, jun 877, jul 340, aug 837, sep 1688, okt 1906, nov 2047, dec 1527">
+<i class="" style="height:35%"><em>0,7</em></i><i class="" style="height:53%"><em>1,1</em></i><i class="" style="height:46%"><em>0,9</em></i><i class="" style="height:36%"><em>0,7</em></i><i class="" style="height:51%"><em>1,0</em></i><i class="" style="height:43%"><em>0,9</em></i><i class="" style="height:17%"><em>0,3</em></i><i class="" style="height:41%"><em>0,8</em></i><i class="" style="height:82%"><em>1,7</em></i><i class="" style="height:93%"><em>1,9</em></i><i class="top" style="height:100%"><em>2,0</em></i><i class="" style="height:75%"><em>1,5</em></i>
+</div>
+<div class="ax"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+<p class="lead">Från 720 besökare i januari till 2 047 i november. Visade sidor gick samtidigt från 3 068 till 9 446 i månaden.</p>
+<p class="note">Staplarna visar tusental unika besökare per månad. Juli var semesterstilla med 340. December är inte en hel månad än.</p>
+</div></div></section>
+
+<section class="s c6"><div class="sc"><div class="in">
+<p class="eye">eneo.ai · hela året</p>
+<div class="big" style="font-size:clamp(56px,17vw,104px);white-space:nowrap">60 477</div>
+<h2>visade sidor på eneo.ai under 2026</h2>
+<div class="row">
+<div class="stat"><b>24 234</b><span>besök under året</span></div>
+<div class="stat"><b>2 047</b><span>unika besökare i november, årets toppmånad</span></div>
+</div>
+<p class="lead">September till november stod för 42 % av årets visade sidor.</p>
+<p class="note">Ett besök är ett tillfälle då någon är inne på webbplatsen, och samma person kan göra flera. Unika besökare räknas per månad och går inte att summera till ett årstal.</p>
+</div></div></section>
+
+<section class="s c2"><div class="sc"><div class="in">
+<p class="eye">forum.eneo.ai · användarforumet</p>
+<div class="big" style="font-size:clamp(64px,19vw,120px);white-space:nowrap">3 880</div>
+<h2>besök i Eneos användarforum</h2>
+<p class="lead">I forumet byter användare erfarenheter och ställer frågor till varandra.</p>
+<div class="bars" style="height:120px" role="img" aria-label="Unika besökare i forumet per månad: jan 100, feb 142, mar 156, apr 170, maj 191, jun 136, jul 61, aug 146, sep 224, okt 259, nov 273, dec 200">
+<i class="" style="height:37%"><em>100</em></i><i class="" style="height:52%"><em>142</em></i><i class="" style="height:57%"><em>156</em></i><i class="" style="height:62%"><em>170</em></i><i class="" style="height:70%"><em>191</em></i><i class="" style="height:50%"><em>136</em></i><i class="" style="height:22%"><em>61</em></i><i class="" style="height:53%"><em>146</em></i><i class="" style="height:82%"><em>224</em></i><i class="" style="height:95%"><em>259</em></i><i class="top" style="height:100%"><em>273</em></i><i class="" style="height:73%"><em>200</em></i>
+</div>
+<div class="ax"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+<div class="row">
+<div class="stat"><b>16 370</b><span>visade sidor under året</span></div>
+<div class="stat"><b>273</b><span>unika besökare i november, mot 100 i januari</span></div>
+</div>
+<p class="note">Staplarna visar unika besökare per månad.</p>
+</div></div></section>
+
+<section class="s c5"><div class="sc"><div class="in">
+<p class="eye">forum.eneo.ai · mest besökt</p>
+<h2>Det här ville användarna <span class="hi">prata om</span></h2>
+<ol class="list">
+<li><span class="n">1</span><span class="t">Kunskapsutbyte</span><span class="v">324</span></li>
+<li><span class="n">2</span><span class="t">Användningsfall</span><span class="v">321</span></li>
+<li><span class="n">3</span><span class="t">Användarförening</span><span class="v">302</span></li>
+<li><span class="n">4</span><span class="t">Nyheter</span><span class="v">157</span></li>
+</ol>
+<p class="lead">Årets mest besökta tråd handlade om Sundsvalls kommuns användning av AI-modeller, med 127 besök.</p>
+<p class="note">Siffran är antal besök per forumkategori under året.</p>
+</div></div></section>
+
+<section class="s c4"><div class="sc"><div class="in">
+<p class="eye">Framåt</p>
+<h2 style="font-size:clamp(40px,12vw,68px)">Det var <span class="hi">backspegeln.</span></h2>
+<p class="lead">Ett år av förändringar i koden, en första användarträff och ett växande intresse. Men vad har Eneo framför sig?</p>
+<p><button class="cta" type="button" data-next>Blicka framåt<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22h30M24 10l12 12-12 12"/></svg></button></p>
+</div></div></section>
+
+<section class="s c1"><div class="sc"><div class="in">
+<p class="eye">Nästa år</p>
+<div class="big">2027</div>
+<h2>Det här väntar <span class="hi">Eneo</span> nästa år</h2>
+<ol class="list">
+<li><span class="n">1</span><span class="t">Flöden<small>assistenter och steg som kopplas ihop till hela arbetsflöden</small></span></li>
+<li><span class="n">2</span><span class="t">Tal till text<small>från inspelat samtal till färdig text</small></span></li>
+<li><span class="n">3</span><span class="t">Nya moduler<small>vilka de blir är inte bestämt än</small></span></li>
+<li><span class="n">4</span><span class="t">Svea-projektet<small>Svea blir öppen källkod. Självklart ser vi över vad vi kan ta in i Eneo.</small></span></li>
+</ol>
+<p class="lead">Dessutom ryktas det om en ny användarträff under 2027.</p>
+</div></div></section>
+
+<section class="s c2"><div class="sc"><div class="in">
+<p class="eye">Till sist</p>
+<h2 style="font-size:clamp(72px,22vw,128px)">Tack<span class="hi">.</span></h2>
+<p class="lead">Till alla som har bidragit till Eneo under 2026. Ni som har skrivit kod, men lika mycket ni som har testat, ställt frågor, delat erfarenheter, kommit med önskemål och berättat om Eneo för andra.</p>
+<h2>2027 skapar vi <span class="hi">tillsammans.</span></h2>
+<p><a class="btn" href="../public/audio/gar-det-i-eneo.mp3" download="Går det i Eneo.mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Ladda ned låten (mp3, 6 MB)</a></p>
+<details class="lyrics"><summary>Läs låttexten till ”Går det i Eneo?”</summary><p>Ho ho ho! (Eneo!)
+Ho ho ho! (Eneo!)</p><p>I januari åkte granen ut och önskningarna in.
+På en av alla lappar stod en fråga. Var det din?
+På tisdagar gick verkstan varm. Vi byggde rad för rad.
+När tomten räknat färdigt blev det – gissa vad?
+Åttahundrafemton ändringar!</p><p>Så tänd ett ljus och höj din pepparkaka.
+Vi sjunger först, så sjunger ni tillbaka!</p><p>Ho ho ho, Eneo!
+Hör bjällrorna, se snön som yr!
+Ho ho ho, Eneo!
+Vilket år, vilket äventyr!
+Från Helsingborg till Skellefteå
+hörs frågan vi älskar att få.
+Går det i Eneo? (Klart att det går!)
+Vi bygger tillsammans, år efter år!</p><p>I säcken låg det skills och diagram och dokument.
+En specialist kan viska råd till din assistent.
+Och SharePoint kom på släde med en mapp i varje hand.
+På webben letar chatten efter röda sidenband.</p><p>Ho ho ho, Eneo!
+Hör bjällrorna, se snön som yr!
+Ho ho ho, Eneo!
+Vilket år, vilket äventyr!
+Från Helsingborg till Skellefteå
+hörs frågan vi älskar att få.
+Går det i Eneo? (Klart att det går!)
+Vi bygger tillsammans, år efter år!</p><p>En tisdag i november, i Folkets hus i Solna,
+hundratjugofem i samma rum.
+Förut var du ett namn på skärmen.
+Nu känner jag igen ditt skratt.
+Och åttiosex nya önskningar
+fick plats i tomtens hatt.</p><p>Tack till dig som skrivit koden,
+tack till dig som testat den.
+Och du som skrev den där lilla lappen,
+får vi läsa den igen?
+Går det här att göra i Eneo?</p><p>Ho ho ho, Eneo!
+Hör klockorna, se snön som yr!
+Ho ho ho, Eneo!
+Nu väntar nya äventyr!
+Och önskelistan, den har växt.
+Nya flöden, tal som blir till text.
+Går det i Eneo? (Klart att det går!)
+Tack för att du byggt med oss i år!</p><p>Så ring, alla klockor, i by och i stad.
+Må julen bli varm, må julen bli glad.
+Ho ho ho! Ho ho ho!
+God jul och gott nytt år
+önskar Eneo!</p></details>
+<p class="note">Läs mer på <a href="../index.html">eneo.ai</a> och häng med i samtalet på <a href="https://forum.eneo.ai">forum.eneo.ai</a>.</p>
+</div></div></section>
+
+</main>
+
+<div class="nav" id="nav" hidden><button id="prev" type="button">Bakåt</button><button id="next" type="button">Nästa</button></div>
+<p class="sr-only" id="status" role="status"></p>
+<script src="../js/aret-med-eneo.js?v=1"></script>
+</body>
+</html>
