@@ -135,6 +135,11 @@
       "hash": "8fb4ebc069075b0bc1edab5c0e33a8fb19696d68dd920aca8be2642e9fb0a447",
       "title": "Svar från kunskapskällor använder rätt textavsnitt och visar varifrån de kommer",
       "summary": "När en assistent svarar utifrån en organisations egna dokument ska svaret bygga på rätt delar av dem. En läsare ska också kunna kontrollera det: vilket dokument, vilken sida och, där det hjälper, vilken figur.\n\nEn genomgång av hela kedjan, från uppladdad fil till svar med källhänvisning, identifierade två typer av arbete:\n\n- **Fel som tappar bort eller förändrar innehåll på vägen.** I en lång konversation kan den aktuella frågan falla bort ur sökningen. En tabell i en PowerPoint-fil blir aldrig sökbar. Två textavsnitt kan sammanfogas så att en siffra förändras.\n- **Förbättringar som inte kräver något nytt av dem som använder Eneo.** Ingen ska behöva välja en sökmetod, ange ett antal textavsnitt eller ladda upp sina dokument på nytt."
+    },
+    "1803": {
+      "hash": "ad8e9615f699565eca7154a177c02d36fe6182db6e6ddf21c7108fc25ca7295c",
+      "title": "Håll appresultat och Insights konsekventa vid överlappande förfrågningar",
+      "summary": "Den som öppnar en app ska kunna köra den även om tidigare resultat är långsamma. Den som byter assistenter, filter eller datum ska alltid kunna avgöra vad det visade svaret beskriver. I dag avgör flera delar av webbapparna oberoende av varandra vilken förfrågan som är aktuell, om ett tidigare svar får återanvändas och om personen kan återhämta sig efter ett fel. Det gör att åtgärder som var för sig är rimliga kan lämna en annan ordningsföljd av samma händelser trasig."
     }
   }
 }

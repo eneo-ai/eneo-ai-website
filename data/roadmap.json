@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T07:01:02.455Z",
+  "generatedAt": "2026-12-29T19:55:16.284Z",
   "source": {
     "owner": "eneo-ai",
     "project": "5",
@@ -194,6 +194,20 @@
       "startDate": "_No response_",
       "targetDate": "_No response_",
       "sponsor": "_No response_",
+      "group": "later"
+    },
+    {
+      "number": 1803,
+      "url": "https://github.com/eneo-ai/eneo/issues/1803",
+      "title": "Håll appresultat och Insights konsekventa vid överlappande förfrågningar",
+      "summary": "Den som öppnar en app ska kunna köra den även om tidigare resultat är långsamma. Den som byter assistenter, filter eller datum ska alltid kunna avgöra vad det visade svaret beskriver. I dag avgör flera delar av webbapparna oberoende av varandra vilken förfrågan som är aktuell, om ett tidigare svar får återanvändas och om personen kan återhämta sig efter ett fel. Det gör att åtgärder som var för sig är rimliga kan lämna en annan ordningsföljd av samma händelser trasig.",
+      "status": "Todo",
+      "roadmapVersion": "Unscheduled",
+      "area": "Frontend",
+      "priority": "P2",
+      "startDate": "",
+      "targetDate": "",
+      "sponsor": "",
       "group": "later"
     },
     {
